@@ -89,14 +89,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
-            gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          # --repo on every call: this job does not check the repository out, and gh needs to
+          # be told where to look rather than inferring it from a git remote that is not there.
+          repo="${GITHUB_REPOSITORY}"
+          if gh release view "${GITHUB_REF_NAME}" --repo "$repo" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/* --repo "$repo" --clobber
           else
-            gh release create "${GITHUB_REF_NAME}" dist/* \
+            gh release create "${GITHUB_REF_NAME}" dist/* --repo "$repo" \
               --title "undone ${GITHUB_REF_NAME}" \
               --notes "The corpus and the server at one version. The wheel and the sdist are attached. What changed: CHANGELOG.md. What the numbers support: docs/limits.md."
           fi
-          gh release view "${GITHUB_REF_NAME}" --json tagName,assets \
+          gh release view "${GITHUB_REF_NAME}" --repo "$repo" --json tagName,assets \
             --jq '"release \(.tagName): " + ([.assets[].name] | join(", "))'
 
   publish:
