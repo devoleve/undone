@@ -23,11 +23,23 @@ jobs:
 
   # The fast path on every supported interpreter: no network, no clones, seconds.
   matrix:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+        include:
+          # 3.9 has no build for the current ubuntu-latest image (26.04), so the leg that
+          # claims 3.9 runs on an image that still ships it. The claim stays; the image moves.
+          - python-version: "3.9"
+            os: ubuntu-22.04
+          - python-version: "3.10"
+            os: ubuntu-latest
+          - python-version: "3.11"
+            os: ubuntu-latest
+          - python-version: "3.12"
+            os: ubuntu-latest
+          - python-version: "3.13"
+            os: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,4 +61,4 @@ jobs:
           printf '%s\n' \
             '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
             '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"corpus_stats","arguments":{}}}' \
-            | /tmp/venv/bin/undone-mcp | tail -1 | grep -q '"reverted_changes": 68'
+            | /tmp/venv/bin/undone-mcp | tail -1 | python3 -c 'import json,sys; reply=json.load(sys.stdin); stats=json.loads(reply["result"]["content"][0]["text"]); assert stats["reverted_changes"]==68 and stats["clean_changes"]==54, stats'

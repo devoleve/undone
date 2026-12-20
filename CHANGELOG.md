@@ -12,8 +12,8 @@ into a clean environment outside the repository and speaks MCP to it from there,
 README as a stranger meets it in a fresh virtualenv. `corpus.yml` clones the eleven repositories
 at their pinned shas, re-derives every fixture from scratch, requires `68/68` and `54/54`, runs
 the scorers and fails if `results/` changes. `release.yml` builds the wheel and the sdist on a
-tag, checks the metadata with `twine`, serves the corpus from the installed wheel, and keeps both
-artifacts; publishing sits behind `publish: true` because PyPI needs a trusted publisher that
+tag, checks the metadata with `twine`, serves the corpus from the installed wheel, and publishes a GitHub
+release with both artifacts attached; publishing sits behind `publish: true` because PyPI needs a trusted publisher that
 only the account owner can configure (`docs/releasing.md`).
 
 Before this, nothing ran on a push. A commit that broke the corpus or the server landed silently

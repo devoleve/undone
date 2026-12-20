@@ -65,11 +65,39 @@ jobs:
           printf '%s\n' \
             '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
             '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"corpus_stats","arguments":{}}}' \
-            | /tmp/venv/bin/undone-mcp | tail -1 | grep -q '"reverted_changes": 68'
+            | /tmp/venv/bin/undone-mcp | tail -1 | python3 -c 'import json,sys; reply=json.load(sys.stdin); stats=json.loads(reply["result"]["content"][0]["text"]); assert stats["reverted_changes"]==68 and stats["clean_changes"]==54, stats'
       - uses: actions/upload-artifact@v4
         with:
           name: dist
           path: dist/*
+
+  # A tag is a release, not just a run: the wheel and the sdist are attached to it, so
+  # "download the wheel from the release" in docs/releasing.md is true.
+  attach:
+    needs: build
+    if: github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - name: Create the release, or add the artifacts to it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            gh release upload "${GITHUB_REF_NAME}" dist/* --clobber
+          else
+            gh release create "${GITHUB_REF_NAME}" dist/* \
+              --title "undone ${GITHUB_REF_NAME}" \
+              --notes "The corpus and the server at one version. The wheel and the sdist are attached. What changed: CHANGELOG.md. What the numbers support: docs/limits.md."
+          fi
+          gh release view "${GITHUB_REF_NAME}" --json tagName,assets \
+            --jq '"release \(.tagName): " + ([.assets[].name] | join(", "))'
 
   publish:
     needs: build

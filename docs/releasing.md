@@ -9,7 +9,8 @@ README's status line disagrees.
 
 Push a tag and `release.yml` runs. It builds the sdist and the wheel, checks the metadata with
 `twine`, installs the wheel into a clean environment, starts the server from it and calls
-`corpus_stats`, then keeps both artifacts on the run. That part needs nothing from PyPI.
+`corpus_stats`, then publishes a GitHub release named after the tag with both artifacts attached
+and prints their names in the log. That part needs nothing from PyPI.
 
 Publishing is the second job, and it is off unless the workflow is dispatched with
 `publish: true`. A tag therefore produces a green run with the artifacts attached, not a red one.
@@ -44,8 +45,8 @@ Until that exists, leave the publish job alone. Nothing in this repository is bl
 
 ## After the run
 
-- Download the wheel from the run's artifacts, or from the release, and install it into an empty
-  environment. `undone-mcp --version` must print the version you tagged.
+- Download the wheel from the release's assets (or from the run's artifacts, which hold the same
+  files), and install it into an empty environment. `undone-mcp --version` must print the version you tagged.
 - If publishing is switched on, check that https://pypi.org/project/undone-mcp/ serves that
   version, and only then add the PyPI install line to the README. `tests/test_readme_numbers.py`
   fails while a `pip install` line in the README names anything that is not a release URL, so a
