@@ -2,7 +2,9 @@
 
 ## Stated reasons and verified causes for merged-then-reverted changes
 
-**Status: protocol draft, 20 December 2026. No results yet. Every result in Section 5 is a placeholder with its expected shape stated.**
+**Status: protocol draft, revision 2, 20 December 2026. No results yet. Every result in Section 5 is a placeholder with its expected shape stated.**
+
+**Scope of this study.** 150 reverted changes, one labeller, a 60 minute time box per case. This is a small study that stands on its own, not a preliminary version of a larger one. Section 3.9 states what that costs and what it does not change.
 
 Author: Phanindra Sai Bollarapu (independent). Corpus: https://github.com/phanindrasai27/undone
 
@@ -14,7 +16,7 @@ Author: Phanindra Sai Bollarapu (independent). Corpus: https://github.com/phanin
 
 *Question.* For changes that a project merged and then reverted with a stated reason, how often does the stated reason match the cause that can actually be verified from the code, the tests, and the linked discussion, and what fraction of these reverts were never defects at all?
 
-*Method.* A hand-verified audit of N reverted changes sampled from popular open-source repositories. For each case a labeller records the stated reason from the revert and its linked discussion, then independently establishes the verified cause by checking out the reverted commit, running the project's test suite at the reverted commit and at its parent, running static checks, and reading the follow-up history. The two records are made blind to each other and compared.
+*Method.* A hand-verified audit of 150 reverted changes sampled from popular open-source repositories. For each case a labeller records the stated reason from the revert and its linked discussion, then independently establishes the verified cause by checking out the reverted commit, running the project's test suite at the reverted commit and at its parent, running static checks, and reading the follow-up history. The two records are made blind to each other and compared.
 
 *Analysis.* The primary outcome is the proportion of stated-reason reverts whose verified cause is not a defect, reported with a Wilson 95% interval. Secondary outcomes are a stated-reason by verified-cause contingency table, the catchability of each case by an automated check, and agreement between two labellers on an overlapping subsample.
 
@@ -92,7 +94,7 @@ None of the work above compares the stated reason with an independently verified
 
 The frame is public GitHub repositories that use a revert workflow with the standard revert body, are large enough to have a real review and CI gate, and span more than one language and era. The pilot corpus (68 reverted changes, 11 repositories) fixes the format but is too small to answer the question, and is used only to design the protocol.
 
-Target sample: 300 stated-reason reverts, that is cases in which R says something about why. Cases with a mechanical revert body only are recorded but are not part of the primary outcome, because there is no stated reason to compare. Sampling, stratification and the repository list are fixed in SOP-1 before collection starts; any change is logged as a deviation.
+Target sample: 150 stated-reason reverts, that is cases in which R says something about why. Cases with a mechanical revert body only are recorded but are not part of the primary outcome, because there is no stated reason to compare. Sampling, stratification and the repository list are fixed in SOP-1 before collection starts; any change is logged as a deviation.
 
 ### 3.3 Case discovery
 
@@ -109,7 +111,23 @@ For each case, in this order, with the evidence saved at every step (SOP-2 and S
 5. **Read the record.** Read R's message, R's pull request and discussion, and the issue R links, if any. Record the stated reason verbatim before writing any verified-cause field.
 6. **Trace the aftermath.** Search the repository's later history for a re-land of C, a follow-up fix naming the same code, or a revert of R. Record what happened; a re-land or a revert of R is evidence that the original revert was wrong or premature.
 7. **Decide the verified cause.** Apply the decision rules in Section 3.5 and record the code, the evidence paths, and a one-line justification.
-8. **Time box.** Ninety minutes per case. If the cause cannot be established, record `inconclusive` with what was tried. Inconclusive cases are reported, not dropped silently.
+8. **Time box.** Sixty minutes per case, starting from the generated packet (Section 3.4a). If the cause cannot be established, record `inconclusive` with what was tried. Inconclusive cases are reported, not dropped silently.
+
+### 3.4a The evidence packet
+
+Most of the work in an audit like this is mechanical, and a person doing it by hand burns an hour per case on commands that never change. `paper/packet.py` builds one folder per case containing:
+
+- the checkout, with the tree hash at the reverted commit and the clone's head;
+- the project's own test suite, run at the reverted commit and at its parent, with logs, return codes and the identifiers of failing tests at each;
+- a verdict on that pair: `suite_passed`, `fails_only_at_bad`, `same_failure_at_both`, or `fails_at_both`, the last two meaning nothing is attributable until the environment is rebuilt;
+- the project's own static checks over the changed files, and nothing the project does not configure;
+- the revert message, its pull request body, comments and reviews, and the text of any issue it names, all with URLs;
+- the diff summary and the patch;
+- the two label files, empty, in the schema of SOP-4, plus a README that says what to read and in what order.
+
+The labeller opens the packet, reads, and writes two labels. On the three cases used to build the tool, that read took about fifteen minutes. The packet is also the artifact a reviewer or a second coder would use, because it contains the commands, not a summary of them.
+
+What the packet cannot do, and what the labeller must still dig for, is stated in Section 6.
 
 ### 3.5 Labelling scheme
 
@@ -152,6 +170,14 @@ Rules that keep the two fields independent: the stated-reason field is written b
 - kappa below 0.6 on either field sends the codebook back for revision, and the revised codebook is re-applied to the overlap set before the rest of the sample is labelled.
 - Disagreements are resolved by discussion to a single adjudicated value, logged with the reason. Unresolved disagreements go to a third person; if none is available, the case is recorded as `disputed` and excluded from the primary outcome but reported in a sensitivity analysis.
 
+**Without a second labeller.** The plan above needs a person who is not the author. If none is available, the study runs as a single-coder audit and pays for it in three places, all of which are stated rather than hidden:
+
+1. There is no kappa, so reliability is asserted, not measured. The paper then reports a self-consistency check instead: 20 randomly chosen cases re-coded by the same coder at least four weeks later, blind to the first pass, with the disagreement count published. That is weaker evidence and is labelled as such.
+2. Reviewers at MSR, EMSE or ASE will ask for the second coder. A single-coder label study is a common desk-reject reason at the top venues and a routine major-revision request at the journals. The realistic outcomes are a short paper or a workshop-length contribution, or a journal round that adds the second coder later.
+3. The codebook's weak spots stay invisible until someone else applies it, which usually shows up as a revision request months later.
+
+The cheapest fix, and the one recommended, is a second coder on 30 cases only: roughly six hours of their time, enough for a kappa on both fields, and it converts the limitation into a sentence. If that is not possible before submission, the abstract must say "single-coder" and the threats section must carry the cost.
+
 ### 3.7 Analysis and statistics
 
 **Primary outcome.** The proportion of stated-reason cases whose verified cause is in V5 to V8 (never a defect), with a Wilson score 95% interval. The denominator is stated-reason cases with a conclusive verified cause; inconclusive and disputed cases are reported separately and included in a sensitivity analysis.
@@ -172,6 +198,14 @@ Rules that keep the two fields independent: the stated-reason field is written b
 If the never-a-defect share among stated-reason reverts is close to zero, then revert messages are reliable statements of cause, the existing taxonomies are safe to use as ground truth, and the contribution is a negative result worth reporting as such. If it is large, the taxonomies describe vocabulary rather than failure, and any downstream use of revert messages needs a verification step. Both outcomes are publishable and the protocol does not presuppose either.
 
 ---
+
+## 3.9 Sequencing: what this study is, and what it is not
+
+This is a complete study at n = 150. It answers the primary question with an interval that is wide enough to be honest and narrow enough to be useful, and it can be finished by one person in evenings.
+
+It is not a preliminary version of a bigger study, and it should not be described as one. A later study with 300 or more cases and two coders would be a separate paper with its own protocol, its own sample and its own registration; the only thing it inherits is the codebook and the tooling, both of which are public precisely so that the second study does not rebuild them. If the larger study never happens, this one still stands.
+
+What is fixed here and would stay fixed: the primary outcome, the two codebooks, the packet format, the exclusion rules. What changes with scale: the width of the interval, the number of strata that can be compared, and whether reliability can be measured rather than asserted.
 
 ## 4. Data availability
 
@@ -200,6 +234,8 @@ Ethics: public repositories only, no human subjects, no private data. Quoted rev
 ## 6. Threats to validity
 
 **Construct.** "Verified cause" is an analyst's judgement about why a project undid a change, made from evidence that is often incomplete. A revert can have several causes; the scheme forces one primary code, and the secondary causes are recorded in a free-text field so a reader can re-code. Catchability is a counterfactual about a check that did not exist at the time.
+
+**The packet's ceiling.** The generator reconstructs the environment from the project's own metadata at the case commit, and on three test cases that was enough once and not enough twice: one project needed a dependency pin the tool could not infer, another had a collection error at both commits. Every case where the suite does not run costs the labeller twenty minutes of environment work before the sixty-minute box even starts, and a case that cannot be rebuilt becomes `inconclusive`. In the three cases built here, one reached a suite verdict. That ratio, not the labelling, is the real risk to finishing.
 
 **Internal.** The stated reason is recorded before the tests are run, and stored separately, but the same person may still be influenced by having read the discussion. The overlap labelling and kappa reporting exist for this reason. Time-boxed cases skew toward `inconclusive` where the project's environment is hard to rebuild, which correlates with older and larger projects.
 
