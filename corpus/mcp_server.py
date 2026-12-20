@@ -51,6 +51,14 @@ def _root_candidates():
 
 
 def find_root():
+    env = os.environ.get("UNDONE_ROOT")
+    if env:
+        if os.path.isfile(os.path.join(env, "fixtures", "reverts.jsonl")):
+            return env
+        raise SystemExit(
+            "undone: UNDONE_ROOT is set to %r but there is no fixtures/reverts.jsonl there. "
+            "Point it at the repository root, or unset it to let the server look beside "
+            "itself." % (env,))
     tried = []
     for cand in _root_candidates():
         tried.append(cand)
