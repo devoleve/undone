@@ -1,0 +1,13 @@
+repo,language,ecosystem,why
+prometheus/prometheus,Go,Go modules,"long history, review gate, heavy CI"
+cli/cli,Go,Go modules,"squash-merge history, revert commits present"
+gin-gonic/gin,Go,Go modules,"small codebase, fast suite"
+tokio-rs/tokio,Rust,crates.io,"async runtime, review gate, CI matrix"
+clap-rs/clap,Rust,crates.io,"argument parser, frequent reverts"
+fastlane/fastlane,Ruby,rubygems,"release tooling, high merge volume"
+Homebrew/brew,Ruby,rubygems,"formula churn, many reverts"
+django/django,Python,PyPI,"ticket-driven review, explicit reverts"
+pytest-dev/pytest,Python,PyPI,"already in the pilot corpus, re-drawn here"
+vuejs/core,TypeScript,npm,"monorepo, review gate"
+microsoft/TypeScript,TypeScript,npm,"large history, many reverts"
+laravel/framework,PHP,Packagist,"high merge volume, review gate"

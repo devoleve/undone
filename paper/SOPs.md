@@ -31,6 +31,8 @@ Version 1.0, 20 December 2026. Changes to any SOP after collection begins go in 
 
 **1.4 Size.** Target 300 cases with a stated reason. Sample randomly within each stratum with a seed recorded in `sampling/seed.txt`, and stop when the target or the available candidates are exhausted. Record the count of candidates per stratum before sampling so the coverage is visible.
 
+*Amended 2026-12-20:* the first pass targets **150** cases, the owner's choice of the fast path over 300. Nothing else in this SOP changes. The size rule that does not bend is 1.2's cap: no repository supplies more than 20% of the sample, and when a frame cannot satisfy both the target and the cap, the cap wins and the shortfall is written down in `sampling/sample-summary.md`.
+
 **1.5 Recording.** One row per screened candidate in `sampling/screened.jsonl` with the fields from SOP-4 plus `screen_rule` and `screen_date`. Never edit a row after it is written; append a new row with a later date if a decision changes.
 
 ---
