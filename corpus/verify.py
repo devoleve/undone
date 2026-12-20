@@ -12,8 +12,27 @@ def git(repo, args):
 def load(name):
     return [json.loads(l) for l in open(os.path.join(ROOT, "fixtures", name))]
 
-bad = 0
 rev = load("reverts.jsonl")
+clean = load("clean.jsonl")
+
+missing = []
+for name in sorted({r["repo"] for r in rev + clean}):
+    path = os.path.join(ROOT, "repos", name.replace("/", "_", 1))
+    if not os.path.isdir(os.path.join(path, ".git")):
+        missing.append(name)
+if missing:
+    print("no clones for %d of %d repositories, so nothing can be verified:"
+          % (len(missing), len({r["repo"] for r in rev + clean})))
+    for name in missing[:6]:
+        print("  " + name)
+    if len(missing) > 6:
+        print("  ... and %d more" % (len(missing) - 6))
+    print("\nClone them first:  python3 corpus/build.py --from-manifest")
+    print("(or see 'Getting the clones' in the README). The fixtures are correct; this check")
+    print("needs the repositories to re-derive them.")
+    sys.exit(2)
+
+bad = 0
 for r in rev:
     repo = os.path.join(ROOT, "repos", r["repo"].replace("/", "_", 1))
     problems = []
