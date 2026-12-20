@@ -1,0 +1,6 @@
+1	0	AUTHORS
+1	0	changelog/11706.bugfix.rst
+40	2	src/_pytest/main.py
+4	0	src/_pytest/runner.py
+50	0	testing/test_runner.py
+60	0	testing/test_session.py

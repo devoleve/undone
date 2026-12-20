@@ -1,0 +1,31 @@
+{
+ "case_id": "rev-rails_rails-01001028",
+ "repo": "rails/rails",
+ "bad_sha": "cac0e0431375073f4bebc5df8598bf79e863c086",
+ "revert_sha": "01001028dfa01e5d038baf1a07758ad7acf2b7a8",
+ "meta": [
+  "cac0e0431375073f4bebc5df8598bf79e863c086",
+  "2022-05-05",
+  "Reduce more Array object creations"
+ ],
+ "changed_paths": [
+  "actionpack/lib/action_dispatch/middleware/remote_ip.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "56ec141420455ee7e5054945b84d04aa8b2c1095",
+   "head": "7246f81a9513af705fca5f137f546f28946db1d1"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T23:19:19"
+}

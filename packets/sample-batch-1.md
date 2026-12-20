@@ -1,60 +1,75 @@
-# Sample batch 1: the first thirty cases of the 147
+# Sample batch 1: thirty cases, spread across the eleven repositories
 
-Built by `paper/packet.py` from `sampling/sample.jsonl` (seed 20261220, drawn by
-`sampling/sample.py` under SOP-1). Each folder holds the revert record, the diff, the
-static checks, the suite evidence where it exists, and an empty `labels/`.
+Drawn from `sampling/sample.jsonl` (147 cases, seed 20261220) by `sampling/batch-1.jsonl`,
+which takes cases round-robin across repositories rather than the first thirty in file order.
+The first attempt took the first thirty and got twenty of them from Homebrew alone; a batch
+shaped like that teaches a labeller one project and tells the corpus nothing.
+
+| repository | cases |
+|---|---|
+| Homebrew/brew | 3 |
+| clap-rs/clap | 3 |
+| cli/cli | 3 |
+| django/django | 3 |
+| fastlane/fastlane | 3 |
+| prometheus/prometheus | 3 |
+| pytest-dev/pytest | 3 |
+| rails/rails | 3 |
+| spring-projects/spring-boot | 2 |
+| tokio-rs/tokio | 2 |
+| vuejs/core | 2 |
 
 ## Where the suite evidence stands
 
 | state | packets | what it means |
 |---|---|---|
-| ran | 2 | the project's own runner executed; the exit code is in `logs/suite_at_bad.rc` |
-| blocked | 8 | the runner is known but not installed here; the rc is 127 and the log names it |
-| no runner detected | 20 | `paper/packet.py` does not know this project's layout, so nothing ran |
-| no evidence yet | 0 | the suite pass has not reached this case |
+| ran | 4 | the project's own runner executed; the exit code is in `logs/suite_at_bad.rc` |
+| timed out | 3 | the runner started but did not finish inside the packet's cap |
+| blocked | 16 | the runner is known and not installed here; rc 127, and the log names it |
+| no runner detected | 4 | `detect_suite` does not know this layout, so nothing ran |
+| no evidence yet | 3 | the pass has not reached this case |
 
-Those are different facts and the packets keep them apart on purpose. A suite that ran
-and failed is evidence about the change. A suite that could not run because the toolchain
-is absent is evidence about this machine. A project whose runner the detector does not
-recognise is a gap in the tool, and the fix is a line in `detect_suite` for that layout,
-not a looser reading of the packet.
+Four different facts, kept apart on purpose. A suite that ran and failed is evidence about
+the change. A suite that could not run because the toolchain is absent is evidence about this
+machine. A suite that ran out of time is evidence about the cap. A project whose runner the
+detector does not recognise is a gap in the tool, and the fix is a line in `detect_suite`.
 
-This machine has Go, node, Java 11 and make, and no cargo, ruby or maven. Homebrew's
-Gemfile lives in `Library/Homebrew` rather than at the root, which is why it lands in the
-third row and not the second.
+This machine has Go, node, Java 11 and make; it has no cargo, ruby or maven. Homebrew keeps
+its Gemfile in `Library/Homebrew`, and `detect_suite` now looks there (`NESTED_MANIFESTS`),
+so those cases are blocked on a missing ruby rather than filed as unsuited.
 
-| # | case | repository | language | state | note |
-|---|---|---|---|---|---|
-| 1 | `rev-Homebrew_brew-0d40f48e` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 2 | `rev-Homebrew_brew-2b60a99d` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 3 | `rev-Homebrew_brew-504dfa84` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 4 | `rev-Homebrew_brew-5280c6df` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 5 | `rev-Homebrew_brew-57b2660c` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 6 | `rev-Homebrew_brew-6b436309` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 7 | `rev-Homebrew_brew-6d5f6ce9` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 8 | `rev-Homebrew_brew-7ba0f34f` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 9 | `rev-Homebrew_brew-7bd5374d` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 10 | `rev-Homebrew_brew-84cb8a42` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 11 | `rev-Homebrew_brew-8cb5350d` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 12 | `rev-Homebrew_brew-93020904` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 13 | `rev-Homebrew_brew-9cb36f85` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 14 | `rev-Homebrew_brew-a4ebb96f` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 15 | `rev-Homebrew_brew-c42b6e2c` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 16 | `rev-Homebrew_brew-cdb9d0fb` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 17 | `rev-Homebrew_brew-de6fe2ed` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 18 | `rev-Homebrew_brew-e4e3b8ad` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 19 | `rev-Homebrew_brew-f68b6355` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 20 | `rev-Homebrew_brew-ffd6c1f5` | Homebrew/brew | Ruby | no runner detected | the detector does not know this layout |
-| 21 | `rev-clap-rs_clap-002d4421` | clap-rs/clap | Rust | blocked | toolchain absent |
-| 22 | `rev-clap-rs_clap-26bbe606` | clap-rs/clap | Rust | blocked | toolchain absent |
-| 23 | `rev-clap-rs_clap-7a59dc3d` | clap-rs/clap | Rust | blocked | toolchain absent |
-| 24 | `rev-clap-rs_clap-928ded9d` | clap-rs/clap | Rust | blocked | toolchain absent |
-| 25 | `rev-clap-rs_clap-9753f68a` | clap-rs/clap | Rust | blocked | toolchain absent |
-| 26 | `rev-clap-rs_clap-9ee7fa2b` | clap-rs/clap | Rust | blocked | toolchain absent |
-| 27 | `rev-clap-rs_clap-e5fbdc9b` | clap-rs/clap | Rust | blocked | toolchain absent |
-| 28 | `rev-clap-rs_clap-ecb28249` | clap-rs/clap | Rust | blocked | toolchain absent |
-| 29 | `rev-cli_cli-052d6588` | cli/cli | Go | ran | exit 124 |
-| 30 | `rev-cli_cli-2cefb9fa` | cli/cli | Go | ran | exit 124 |
+| # | case | repository | state | note |
+|---|---|---|---|---|
+| 1 | `rev-Homebrew_brew-0d40f48e` | Homebrew/brew | blocked | toolchain absent |
+| 2 | `rev-clap-rs_clap-002d4421` | clap-rs/clap | blocked | toolchain absent |
+| 3 | `rev-cli_cli-052d6588` | cli/cli | ran | exit 1 |
+| 4 | `rev-django_django-0e444e84` | django/django | no runner detected | the detector does not know this layout |
+| 5 | `rev-fastlane_fastlane-8a58765e` | fastlane/fastlane | blocked | toolchain absent |
+| 6 | `rev-prometheus_prometheus-252031c8` | prometheus/prometheus | timed out | the suite did not finish in the cap |
+| 7 | `rev-pytest-dev_pytest-00d9640a` | pytest-dev/pytest | no evidence yet | the pass has not reached this case |
+| 8 | `rev-rails_rails-01001028` | rails/rails | blocked | toolchain absent |
+| 9 | `rev-spring-projects_spring-boot-14703cba` | spring-projects/spring-boot | no runner detected | the detector does not know this layout |
+| 10 | `rev-tokio-rs_tokio-56aaa43e` | tokio-rs/tokio | blocked | toolchain absent |
+| 11 | `rev-vuejs_core-11ec51aa` | vuejs/core | blocked | toolchain absent |
+| 12 | `rev-Homebrew_brew-2b60a99d` | Homebrew/brew | blocked | toolchain absent |
+| 13 | `rev-clap-rs_clap-26bbe606` | clap-rs/clap | blocked | toolchain absent |
+| 14 | `rev-cli_cli-2cefb9fa` | cli/cli | no evidence yet | the pass has not reached this case |
+| 15 | `rev-django_django-173034b0` | django/django | no runner detected | the detector does not know this layout |
+| 16 | `rev-fastlane_fastlane-97aa800a` | fastlane/fastlane | blocked | toolchain absent |
+| 17 | `rev-prometheus_prometheus-2fbbfc3d` | prometheus/prometheus | timed out | the suite did not finish in the cap |
+| 18 | `rev-pytest-dev_pytest-049eec84` | pytest-dev/pytest | ran | exit 1 |
+| 19 | `rev-rails_rails-0e901308` | rails/rails | blocked | toolchain absent |
+| 20 | `rev-spring-projects_spring-boot-156c0e1f` | spring-projects/spring-boot | no runner detected | the detector does not know this layout |
+| 21 | `rev-tokio-rs_tokio-5c71268b` | tokio-rs/tokio | blocked | toolchain absent |
+| 22 | `rev-vuejs_core-219d83bd` | vuejs/core | blocked | toolchain absent |
+| 23 | `rev-Homebrew_brew-504dfa84` | Homebrew/brew | blocked | toolchain absent |
+| 24 | `rev-clap-rs_clap-7a59dc3d` | clap-rs/clap | blocked | toolchain absent |
+| 25 | `rev-cli_cli-f4382d13` | cli/cli | ran | exit 1 |
+| 26 | `rev-django_django-280ca147` | django/django | no evidence yet | the pass has not reached this case |
+| 27 | `rev-fastlane_fastlane-ac889875` | fastlane/fastlane | blocked | toolchain absent |
+| 28 | `rev-prometheus_prometheus-5449af70` | prometheus/prometheus | timed out | the suite did not finish in the cap |
+| 29 | `rev-pytest-dev_pytest-1eb2b45d` | pytest-dev/pytest | ran | exit 1 |
+| 30 | `rev-rails_rails-154ee7b4` | rails/rails | blocked | toolchain absent |
 
-What to do with them: `paper/SOPs.md` SOP-3 (labelling) and SOP-4 (fields). Two
-labels per case, about fifteen minutes of a person's time.
+What to do with them: `paper/SOPs.md` SOP-3 (labelling) and SOP-4 (fields). Two labels
+per case, about fifteen minutes of a person's time.

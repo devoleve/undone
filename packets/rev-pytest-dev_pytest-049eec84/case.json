@@ -1,0 +1,54 @@
+{
+ "case_id": "rev-pytest-dev_pytest-049eec84",
+ "repo": "pytest-dev/pytest",
+ "bad_sha": "e938580257e8120dabbea789d5b7a3dd3354d0a3",
+ "revert_sha": "049eec8474d3238b056a42fa07558c4293a97f05",
+ "meta": [
+  "e938580257e8120dabbea789d5b7a3dd3354d0a3",
+  "2023-08-10",
+  "check for user-generated exceptions"
+ ],
+ "changed_paths": [
+  "src/_pytest/assertion/util.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "8bdbecae92a62beb3f6e5840058caa494ec8c53e",
+   "head": "e938580257e8120dabbea789d5b7a3dd3354d0a3"
+  },
+  "suite": {
+   "install": [
+    "python3",
+    "-m",
+    "pip",
+    "install",
+    "-q",
+    "-e",
+    "."
+   ],
+   "test": [
+    "python3",
+    "-m",
+    "pytest",
+    "-x",
+    "-q",
+    "-rf"
+   ],
+   "install_exit": 0,
+   "bad_exit": 1,
+   "parent_exit": 1,
+   "failing_at_bad": [],
+   "failing_at_parent": [],
+   "verdict": "fails_at_both",
+   "note": "the suite fails at the reverted commit and at its parent (exit 1 and 1), so nothing here is attributable to the change until the environment is rebuilt. ImportError while importing test module '/workspace/land2/repos/pytest-dev_pytest/testing/test_junitxml.py'."
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T23:27:09"
+}

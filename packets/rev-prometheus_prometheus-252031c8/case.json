@@ -1,0 +1,32 @@
+{
+ "case_id": "rev-prometheus_prometheus-252031c8",
+ "repo": "prometheus/prometheus",
+ "bad_sha": "2ddb3596ef4d2b1de482337ce1943476699b82fb",
+ "revert_sha": "252031c86f5c6fe7acad504bc6f3162175f347b2",
+ "meta": [
+  "2ddb3596ef4d2b1de482337ce1943476699b82fb",
+  "2023-12-28",
+  "Adding small test update for temp dir using t.TempDir (#13293)"
+ ],
+ "changed_paths": [
+  "promql/engine_test.go",
+  "tsdb/tsdbutil/dir_locker_testutil.go"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "7f3accc94cc1b46be66c305308a254773fe95d41",
+   "head": "2ddb3596ef4d2b1de482337ce1943476699b82fb"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 2
+  }
+ },
+ "built_at": "2026-12-20T23:19:16"
+}

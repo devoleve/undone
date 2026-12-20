@@ -1,0 +1,4 @@
+ actiontext/CHANGELOG.md                           | 4 ++++
+ actiontext/lib/action_text/system_test_helper.rb  | 6 +++++-
+ actiontext/test/system/system_test_helper_test.rb | 8 ++++++++
+ 3 files changed, 17 insertions(+), 1 deletion(-)

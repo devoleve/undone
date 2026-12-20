@@ -1,7 +1,0 @@
- .azure-pipelines.yml      |  2 ++
- .travis.yml               |  1 +
- src/build/usage_parser.rs |  8 ++++----
- src/output/help.rs        | 23 ++++++++---------------
- tests/help.rs             |  8 ++++----
- tests/utils.rs            |  8 +++++++-
- 6 files changed, 26 insertions(+), 24 deletions(-)

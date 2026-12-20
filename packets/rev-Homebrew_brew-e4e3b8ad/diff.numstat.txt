@@ -1,1 +1,0 @@
-1	0	Library/Homebrew/extend/os/mac/keg_relocate.rb

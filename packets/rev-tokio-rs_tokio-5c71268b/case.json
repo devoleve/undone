@@ -1,0 +1,31 @@
+{
+ "case_id": "rev-tokio-rs_tokio-5c71268b",
+ "repo": "tokio-rs/tokio",
+ "bad_sha": "826fc21abfd04779cde92e4cc33de2adb42cf327",
+ "revert_sha": "5c71268bb88a1125e822f5a0a68ff996f6811736",
+ "meta": [
+  "826fc21abfd04779cde92e4cc33de2adb42cf327",
+  "2020-03-08",
+  "Keep lock until sender notified (#2302)"
+ ],
+ "changed_paths": [
+  "tokio/src/sync/broadcast.rs"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "2991ca5cfd8f60e203f35bd73235f2e54db641e5",
+   "head": "cd3089e91e79332cf1764a5eed8aada9354dce42"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T23:19:29"
+}

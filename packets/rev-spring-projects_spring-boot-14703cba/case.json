@@ -1,0 +1,58 @@
+{
+ "case_id": "rev-spring-projects_spring-boot-14703cba",
+ "repo": "spring-projects/spring-boot",
+ "bad_sha": "3b98af30f5f91ee56260f9e2d640dfd590876ff9",
+ "revert_sha": "14703cbafdd8849d30c41ff89b003e44f277566c",
+ "meta": [
+  "3b98af30f5f91ee56260f9e2d640dfd590876ff9",
+  "2025-09-19",
+  "Remove mentions of JUnit 4"
+ ],
+ "changed_paths": [
+  "build-plugin/spring-boot-gradle-plugin/src/docs/antora/modules/gradle-plugin/pages/aot.adoc",
+  "build-plugin/spring-boot-maven-plugin/src/docs/antora/modules/maven-plugin/pages/aot.adoc",
+  "core/spring-boot-test/src/test/java/org/springframework/boot/test/context/filter/TestTypeExcludeFilterTests.java",
+  "core/spring-boot/src/main/java/org/springframework/boot/context/annotation/Configurations.java",
+  "documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/features/kotlin.adoc",
+  "documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/index.adoc",
+  "documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/spring-boot-applications.adoc",
+  "documentation/spring-boot-docs/src/docs/antora/modules/reference/pages/testing/test-scope-dependencies.adoc",
+  "loader/spring-boot-loader-classic/src/test/java/org/springframework/boot/loader/jar/JarUrlProtocolHandler.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/cassandra/DataCassandraTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/couchbase/DataCouchbaseTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/elasticsearch/DataElasticsearchTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/jdbc/DataJdbcTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/ldap/DataLdapTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/mongo/DataMongoTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/neo4j/DataNeo4jTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/r2dbc/DataR2dbcTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/data/redis/DataRedisTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/jdbc/JdbcTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/jooq/JooqTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/json/JsonTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/orm/jpa/DataJpaTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/web/client/RestClientTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/web/reactive/WebFluxTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/web/servlet/WebMvcTest.java",
+  "module/spring-boot-test-autoconfigure/src/main/java/org/springframework/boot/test/autoconfigure/webservices/client/WebServiceClientTest.java"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "096ddf7a513893cd623c8ce43d75a887ebb4b543",
+   "head": "3b8ef95bb4d1642988bd7f1a74bc31fd50d77479"
+  },
+  "suite": {
+   "install": null,
+   "test": null,
+   "note": "no suite detected; record it in evidence_notes"
+  },
+  "static": {
+   "paths": 26
+  }
+ },
+ "built_at": "2026-12-20T23:26:18"
+}

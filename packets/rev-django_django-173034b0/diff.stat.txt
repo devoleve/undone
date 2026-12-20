@@ -1,0 +1,8 @@
+ AUTHORS                     |  1 +
+ django/http/response.py     | 19 +++++++++++++++++++
+ django/template/response.py | 15 +++++++--------
+ docs/releases/4.2.txt       |  3 ++-
+ tests/test_client/tests.py  | 16 ++++++++++++++++
+ tests/test_client/urls.py   |  1 +
+ tests/test_client/views.py  |  5 +++++
+ 7 files changed, 51 insertions(+), 9 deletions(-)

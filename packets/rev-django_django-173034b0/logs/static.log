@@ -1,0 +1,8 @@
+$ python3 -m compileall -q django/http/response.py django/template/response.py tests/test_client/tests.py tests/test_client/urls.py tests/test_client/views.py
+exit 0
+Can't list 'django/http/response.py'
+Can't list 'django/template/response.py'
+Can't list 'tests/test_client/tests.py'
+Can't list 'tests/test_client/urls.py'
+Can't list 'tests/test_client/views.py'
+

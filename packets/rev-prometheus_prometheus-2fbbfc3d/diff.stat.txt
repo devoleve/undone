@@ -1,0 +1,4 @@
+ tsdb/head_bench_test.go     |  8 +++----
+ tsdb/index/postings.go      | 27 +++++++++++++++-------
+ tsdb/index/postings_test.go | 55 +++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 78 insertions(+), 12 deletions(-)

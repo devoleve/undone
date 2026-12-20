@@ -1,0 +1,5 @@
+ django/core/handlers/wsgi.py | 10 ++++++++++
+ django/http/request.py       | 17 +++++++++++++++++
+ django/http/response.py      |  2 --
+ tests/requests/tests.py      | 15 +++++++++++++++
+ 4 files changed, 42 insertions(+), 2 deletions(-)

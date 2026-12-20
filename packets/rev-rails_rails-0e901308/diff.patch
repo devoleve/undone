@@ -1,0 +1,48 @@
+diff --git a/actiontext/CHANGELOG.md b/actiontext/CHANGELOG.md
+index aff60a73e7b..8e6c921b1a9 100644
+--- a/actiontext/CHANGELOG.md
++++ b/actiontext/CHANGELOG.md
+@@ -1,3 +1,7 @@
++*   Focus rich-text editor after calling `fill_in_rich_text_area`
++
++    *Sean Doyle*
++
+ *   Support `strict_loading:` option for `has_rich_text` declaration
+ 
+     *Sean Doyle*
+diff --git a/actiontext/lib/action_text/system_test_helper.rb b/actiontext/lib/action_text/system_test_helper.rb
+index d6b6429395a..6950577a31b 100644
+--- a/actiontext/lib/action_text/system_test_helper.rb
++++ b/actiontext/lib/action_text/system_test_helper.rb
+@@ -30,7 +30,11 @@ module SystemTestHelper
+     #   # <trix-editor input="trix_input_1"></trix-editor>
+     #   fill_in_rich_text_area "message[content]", with: "Hello <em>world!</em>"
+     def fill_in_rich_text_area(locator = nil, with:)
+-      find(:rich_text_area, locator).execute_script("this.editor.loadHTML(arguments[0])", with.to_s)
++      javascript = <<~JS
++        this.editor.loadHTML(arguments[0])
++        this.editor.focus()
++      JS
++      find(:rich_text_area, locator).execute_script(javascript, with.to_s)
+     end
+   end
+ end
+diff --git a/actiontext/test/system/system_test_helper_test.rb b/actiontext/test/system/system_test_helper_test.rb
+index bdea14a9927..fdf8e9b53c7 100644
+--- a/actiontext/test/system/system_test_helper_test.rb
++++ b/actiontext/test/system/system_test_helper_test.rb
+@@ -3,6 +3,14 @@
+ require "application_system_test_case"
+ 
+ class ActionText::SystemTestHelperTest < ApplicationSystemTestCase
++  test "filling in a rich-text area focuses the trix-editor" do
++    visit new_message_url
++
++    fill_in_rich_text_area "message_content", with: "Hello world!"
++
++    assert_selector(:rich_text_area, "message[content]", &:focused?)
++  end
++
+   test "filling in a rich-text area by ID" do
+     visit new_message_url
+     assert_selector "trix-editor#message_content"

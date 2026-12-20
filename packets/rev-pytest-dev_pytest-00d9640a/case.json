@@ -1,0 +1,36 @@
+{
+ "case_id": "rev-pytest-dev_pytest-00d9640a",
+ "repo": "pytest-dev/pytest",
+ "bad_sha": "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+ "revert_sha": "00d9640abc783e714881a2380af22ed77462ab21",
+ "meta": [
+  "12b9bd580198edf88a795b692cbd6a1a05fe408a",
+  "2024-01-03",
+  "Fix teardown error reporting when `--maxfail=1` (#11721)"
+ ],
+ "changed_paths": [
+  "AUTHORS",
+  "changelog/11706.bugfix.rst",
+  "src/_pytest/main.py",
+  "src/_pytest/runner.py",
+  "testing/test_runner.py",
+  "testing/test_session.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "fd7fa900929df79c00cc3ed6281aea99662299e5",
+   "head": "a42181f9641bb4c280638831048b78ff767c3a76"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 6
+  }
+ },
+ "built_at": "2026-12-20T23:19:22"
+}

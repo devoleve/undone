@@ -1,1 +1,130 @@
-timed out after 80s
+ok  	github.com/cli/cli/api	(cached)
+ok  	github.com/cli/cli/cmd/gen-docs	(cached)
+ok  	github.com/cli/cli/cmd/gh	(cached)
+ok  	github.com/cli/cli/context	(cached)
+FAIL	github.com/cli/cli/git [build failed]
+FAIL	github.com/cli/cli/internal/authflow [build failed]
+?   	github.com/cli/cli/internal/build	[no test files]
+ok  	github.com/cli/cli/internal/config	0.009s
+ok  	github.com/cli/cli/internal/docs	(cached)
+ok  	github.com/cli/cli/internal/ghinstance	(cached)
+ok  	github.com/cli/cli/internal/ghrepo	(cached)
+?   	github.com/cli/cli/internal/run	[no test files]
+ok  	github.com/cli/cli/internal/update	(cached)
+?   	github.com/cli/cli/pkg/cmd/actions	[no test files]
+?   	github.com/cli/cli/pkg/cmd/alias	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/alias/delete	(cached)
+ok  	github.com/cli/cli/pkg/cmd/alias/expand	(cached)
+ok  	github.com/cli/cli/pkg/cmd/alias/list	(cached)
+ok  	github.com/cli/cli/pkg/cmd/alias/set	(cached)
+ok  	github.com/cli/cli/pkg/cmd/api	(cached)
+?   	github.com/cli/cli/pkg/cmd/auth	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/auth/gitcredential	(cached)
+ok  	github.com/cli/cli/pkg/cmd/auth/login	0.005s
+ok  	github.com/cli/cli/pkg/cmd/auth/logout	(cached)
+ok  	github.com/cli/cli/pkg/cmd/auth/refresh	(cached)
+ok  	github.com/cli/cli/pkg/cmd/auth/shared	(cached)
+ok  	github.com/cli/cli/pkg/cmd/auth/status	(cached)
+ok  	github.com/cli/cli/pkg/cmd/completion	(cached)
+?   	github.com/cli/cli/pkg/cmd/config	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/config/get	(cached)
+ok  	github.com/cli/cli/pkg/cmd/config/set	(cached)
+?   	github.com/cli/cli/pkg/cmd/extensions	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/factory	0.026s
+?   	github.com/cli/cli/pkg/cmd/gist	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/gist/clone	(cached)
+ok  	github.com/cli/cli/pkg/cmd/gist/create	(cached)
+ok  	github.com/cli/cli/pkg/cmd/gist/delete	(cached)
+ok  	github.com/cli/cli/pkg/cmd/gist/edit	(cached)
+ok  	github.com/cli/cli/pkg/cmd/gist/list	(cached)
+ok  	github.com/cli/cli/pkg/cmd/gist/shared	(cached)
+ok  	github.com/cli/cli/pkg/cmd/gist/view	(cached)
+?   	github.com/cli/cli/pkg/cmd/issue	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/issue/close	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/comment	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/create	0.033s
+ok  	github.com/cli/cli/pkg/cmd/issue/delete	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/edit	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/list	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/reopen	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/shared	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/status	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/transfer	(cached)
+ok  	github.com/cli/cli/pkg/cmd/issue/view	(cached)
+?   	github.com/cli/cli/pkg/cmd/pr	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/pr/checkout	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/checks	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/close	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/comment	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/create	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/diff	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/edit	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/list	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/merge	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/ready	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/reopen	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/review	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/shared	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/status	(cached)
+ok  	github.com/cli/cli/pkg/cmd/pr/view	(cached)
+?   	github.com/cli/cli/pkg/cmd/release	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/release/create	(cached)
+ok  	github.com/cli/cli/pkg/cmd/release/delete	(cached)
+ok  	github.com/cli/cli/pkg/cmd/release/download	(cached)
+ok  	github.com/cli/cli/pkg/cmd/release/list	(cached)
+ok  	github.com/cli/cli/pkg/cmd/release/shared	(cached)
+?   	github.com/cli/cli/pkg/cmd/release/upload	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/release/view	(cached)
+?   	github.com/cli/cli/pkg/cmd/repo	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/repo/clone	(cached)
+ok  	github.com/cli/cli/pkg/cmd/repo/create	(cached)
+?   	github.com/cli/cli/pkg/cmd/repo/credits	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/repo/fork	(cached)
+?   	github.com/cli/cli/pkg/cmd/repo/garden	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/repo/list	(cached)
+ok  	github.com/cli/cli/pkg/cmd/repo/view	(cached)
+ok  	github.com/cli/cli/pkg/cmd/root	(cached)
+?   	github.com/cli/cli/pkg/cmd/run	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/run/download	0.036s
+ok  	github.com/cli/cli/pkg/cmd/run/list	(cached)
+ok  	github.com/cli/cli/pkg/cmd/run/rerun	(cached)
+ok  	github.com/cli/cli/pkg/cmd/run/shared	(cached)
+ok  	github.com/cli/cli/pkg/cmd/run/view	(cached)
+ok  	github.com/cli/cli/pkg/cmd/run/watch	(cached)
+?   	github.com/cli/cli/pkg/cmd/secret	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/secret/list	(cached)
+ok  	github.com/cli/cli/pkg/cmd/secret/remove	(cached)
+ok  	github.com/cli/cli/pkg/cmd/secret/set	(cached)
+?   	github.com/cli/cli/pkg/cmd/secret/shared	[no test files]
+?   	github.com/cli/cli/pkg/cmd/ssh-key	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/ssh-key/add	(cached)
+ok  	github.com/cli/cli/pkg/cmd/ssh-key/list	0.008s
+ok  	github.com/cli/cli/pkg/cmd/version	0.007s
+?   	github.com/cli/cli/pkg/cmd/workflow	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/workflow/disable	0.004s
+ok  	github.com/cli/cli/pkg/cmd/workflow/enable	0.010s
+ok  	github.com/cli/cli/pkg/cmd/workflow/list	0.007s
+ok  	github.com/cli/cli/pkg/cmd/workflow/run	0.011s
+?   	github.com/cli/cli/pkg/cmd/workflow/shared	[no test files]
+ok  	github.com/cli/cli/pkg/cmd/workflow/view	0.058s
+ok  	github.com/cli/cli/pkg/cmdutil	0.012s
+ok  	github.com/cli/cli/pkg/export	0.039s
+?   	github.com/cli/cli/pkg/githubsearch	[no test files]
+ok  	github.com/cli/cli/pkg/githubtemplate	0.009s
+?   	github.com/cli/cli/pkg/httpmock	[no test files]
+ok  	github.com/cli/cli/pkg/iostreams	0.003s
+ok  	github.com/cli/cli/pkg/jsoncolor	0.005s
+ok  	github.com/cli/cli/pkg/markdown	0.037s
+?   	github.com/cli/cli/pkg/prompt	[no test files]
+ok  	github.com/cli/cli/pkg/set	0.005s
+ok  	github.com/cli/cli/pkg/surveyext	0.024s
+ok  	github.com/cli/cli/pkg/text	0.006s
+?   	github.com/cli/cli/script	[no test files]
+?   	github.com/cli/cli/test	[no test files]
+ok  	github.com/cli/cli/utils	0.009s
+FAIL
+# github.com/cli/cli/internal/authflow
+internal/authflow/flow.go:106:4: fmt.Fprintln arg list ends with redundant newline
+# github.com/cli/cli/git
+# [github.com/cli/cli/git]
+git/git_test.go:103:36: (*testing.common).Errorf does not support error-wrapping directive %w

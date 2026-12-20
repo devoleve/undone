@@ -1,0 +1,2 @@
+ actionpack/lib/action_dispatch/middleware/remote_ip.rb | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)

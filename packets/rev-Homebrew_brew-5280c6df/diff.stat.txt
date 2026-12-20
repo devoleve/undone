@@ -1,6 +1,0 @@
- .gitignore                                         |   1 -
- Library/Homebrew/Gemfile                           |   1 +
- Library/Homebrew/Gemfile.lock                      |   1 +
- .../bundle/ruby/4.0.0/gems/base64-0.3.0/COPYING    |  56 +++
- .../ruby/4.0.0/gems/base64-0.3.0/lib/base64.rb     | 381 +++++++++++++++++++++
- 5 files changed, 439 insertions(+), 1 deletion(-)

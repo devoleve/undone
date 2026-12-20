@@ -1,0 +1,32 @@
+{
+ "case_id": "rev-fastlane_fastlane-8a58765e",
+ "repo": "fastlane/fastlane",
+ "bad_sha": "6b6b98e72deca7b70ce6f23b3f4feb75badb9b6a",
+ "revert_sha": "8a58765ef2d051c3f60616c5e9e7b9eecb061af6",
+ "meta": [
+  "6b6b98e72deca7b70ce6f23b3f4feb75badb9b6a",
+  "2023-12-22",
+  "Make changes to test if GHA adds correct labels."
+ ],
+ "changed_paths": [
+  "fastlane_core/lib/fastlane_core/project.rb",
+  "match/lib/match/storage/s3_storage.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "b0225dcc64e3a80b3b06341a11c16c782d43104b",
+   "head": "143e37767b309ab187358a8690f640c3c1d1b329"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 2
+  }
+ },
+ "built_at": "2026-12-20T23:19:22"
+}

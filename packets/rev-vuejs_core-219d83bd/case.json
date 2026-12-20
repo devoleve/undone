@@ -1,0 +1,52 @@
+{
+ "case_id": "rev-vuejs_core-219d83bd",
+ "repo": "vuejs/core",
+ "bad_sha": "862f11ee017d51cb9573a8c0642055b3b17cace8",
+ "revert_sha": "219d83bd305ce6fc052941acaaf02e7bc70616a4",
+ "meta": [
+  "862f11ee017d51cb9573a8c0642055b3b17cace8",
+  "2026-03-25",
+  "fix(server-renderer): cleanup component effect scopes after SSR render (#14548)"
+ ],
+ "changed_paths": [
+  "packages/server-renderer/__tests__/render.spec.ts",
+  "packages/server-renderer/__tests__/ssrWatch.spec.ts",
+  "packages/server-renderer/src/render.ts",
+  "packages/server-renderer/src/renderToStream.ts",
+  "packages/server-renderer/src/renderToString.ts"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "2c1e9afc811dfe50de1246bdc2b020c1e567131e",
+   "head": "e6544ac292b5b473274f87cdb83ebeac3e7e61a4"
+  },
+  "suite": {
+   "install": [
+    "npm",
+    "ci",
+    "--no-audit",
+    "--no-fund"
+   ],
+   "test": [
+    "npm",
+    "test",
+    "--silent"
+   ],
+   "install_exit": 1,
+   "bad_exit": 127,
+   "parent_exit": 127,
+   "failing_at_bad": [],
+   "failing_at_parent": [],
+   "verdict": "fails_at_both",
+   "note": "the suite fails at the reverted commit and at its parent (exit 127 and 127), so nothing here is attributable to the change until the environment is rebuilt. no error line found"
+  },
+  "static": {
+   "paths": 5
+  }
+ },
+ "built_at": "2026-12-20T23:25:40"
+}

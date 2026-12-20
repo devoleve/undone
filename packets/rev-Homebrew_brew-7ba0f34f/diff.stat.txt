@@ -1,2 +1,0 @@
- Library/Homebrew/dev-cmd/bump-revision.rb | 15 +++++++++++++--
- 1 file changed, 13 insertions(+), 2 deletions(-)

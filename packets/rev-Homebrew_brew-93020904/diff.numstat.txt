@@ -1,2 +1,0 @@
-5	2	Library/Homebrew/rubocops/lines.rb
-23	7	Library/Homebrew/rubocops/shared/on_system_conditionals_helper.rb

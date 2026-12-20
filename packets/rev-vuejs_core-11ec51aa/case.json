@@ -1,0 +1,50 @@
+{
+ "case_id": "rev-vuejs_core-11ec51aa",
+ "repo": "vuejs/core",
+ "bad_sha": "e6544ac292b5b473274f87cdb83ebeac3e7e61a4",
+ "revert_sha": "11ec51aa5a7914745fee10ed2b9f9464fab4d02c",
+ "meta": [
+  "e6544ac292b5b473274f87cdb83ebeac3e7e61a4",
+  "2025-11-05",
+  "fix(compiler-core): correctly handle ts type assertions in expressions (#13397)"
+ ],
+ "changed_paths": [
+  "packages/compiler-core/__tests__/transforms/__snapshots__/transformExpressions.spec.ts.snap",
+  "packages/compiler-core/__tests__/transforms/transformExpressions.spec.ts",
+  "packages/compiler-core/src/transforms/transformExpression.ts"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "10bd514f28dfa94d3fd5bebbb097d5f485e36fce",
+   "head": "e6544ac292b5b473274f87cdb83ebeac3e7e61a4"
+  },
+  "suite": {
+   "install": [
+    "npm",
+    "ci",
+    "--no-audit",
+    "--no-fund"
+   ],
+   "test": [
+    "npm",
+    "test",
+    "--silent"
+   ],
+   "install_exit": 1,
+   "bad_exit": 127,
+   "parent_exit": 127,
+   "failing_at_bad": [],
+   "failing_at_parent": [],
+   "verdict": "fails_at_both",
+   "note": "the suite fails at the reverted commit and at its parent (exit 127 and 127), so nothing here is attributable to the change until the environment is rebuilt. no error line found"
+  },
+  "static": {
+   "paths": 3
+  }
+ },
+ "built_at": "2026-12-20T23:25:20"
+}

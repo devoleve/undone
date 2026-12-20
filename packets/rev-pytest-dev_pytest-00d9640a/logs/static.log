@@ -1,0 +1,13 @@
+$ python3 -m compileall -q src/_pytest/main.py src/_pytest/runner.py testing/test_runner.py testing/test_session.py
+exit 0
+
+
+$ python3 -m ruff check src/_pytest/main.py src/_pytest/runner.py testing/test_runner.py testing/test_session.py
+exit 1
+/usr/bin/python3: No module named ruff
+
+
+$ python3 -m mypy src/_pytest/main.py src/_pytest/runner.py testing/test_runner.py testing/test_session.py
+exit 1
+/usr/bin/python3: No module named mypy
+

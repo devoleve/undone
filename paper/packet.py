@@ -65,36 +65,49 @@ def api(path):
         return {"_error": str(e)}
 
 
+# Layouts where the project's own suite sits below the repository root. Homebrew keeps its
+# Gemfile in Library/Homebrew; a root-only check calls that project unsuited and records
+# nothing, which is a fact about the detector rather than about the change. Anything not in
+# this table stays "no runner detected" until someone adds its line here.
+NESTED_MANIFESTS = [
+    ("Library/Homebrew/Gemfile",
+     (["bundle", "install", "--quiet"], ["bundle", "exec", "rake", "test"])),
+]
+
+
 def detect_suite(repo_dir):
-    """Return (install_cmd, test_cmd) for the project's own suite, or (None, None)."""
+    """Return (install_cmd, test_cmd, subdir) for the project's own suite, or (None, None, "")."""
     if TEST_CMD:
-        return [], TEST_CMD.split()
+        return [], TEST_CMD.split(), ""
     has = lambda p: os.path.exists(os.path.join(repo_dir, p))
     # The language's own runner first: a monorepo can carry a package.json for its front end
     # while its suite is Go or Maven, and picking the wrong one produces a confident wrong log.
     if has("go.mod"):
-        return None, ["go", "test", "./..."]
+        return None, ["go", "test", "./..."], ""
     if has("Cargo.toml"):
-        return None, ["cargo", "test", "--quiet"]
+        return None, ["cargo", "test", "--quiet"], ""
     if has("pom.xml"):
-        return None, ["mvn", "-q", "-B", "-DskipITs", "test"]
+        return None, ["mvn", "-q", "-B", "-DskipITs", "test"], ""
     if has("gradlew"):
-        return None, ["./gradlew", "test", "--console=plain"]
+        return None, ["./gradlew", "test", "--console=plain"], ""
     if has("Gemfile"):
-        return ["bundle", "install", "--quiet"], ["bundle", "exec", "rake", "test"]
+        return ["bundle", "install", "--quiet"], ["bundle", "exec", "rake", "test"], ""
+    for rel, (inst, test) in NESTED_MANIFESTS:
+        if has(rel):
+            return inst, test, os.path.dirname(rel)
     if has("package.json"):
         try:
             pkg = json.load(open(os.path.join(repo_dir, "package.json")))
         except Exception:
             pkg = {}
         if "test" in (pkg.get("scripts") or {}):
-            return ["npm", "ci", "--no-audit", "--no-fund"], ["npm", "test", "--silent"]
+            return ["npm", "ci", "--no-audit", "--no-fund"], ["npm", "test", "--silent"], ""
     if has("pyproject.toml") or has("setup.py") or has("setup.cfg"):
         return (["python3", "-m", "pip", "install", "-q", "-e", "."],
-                ["python3", "-m", "pytest", "-x", "-q", "-rf"])
+                ["python3", "-m", "pytest", "-x", "-q", "-rf"], "")
     if has("Makefile"):
-        return None, ["make", "test"]
-    return None, None
+        return None, ["make", "test"], ""
+    return None, None, ""
 
 
 def static_checks(repo_dir, paths):
@@ -238,8 +251,11 @@ def main():
         steps["suite"] = {"skipped": True}
     else:
         sh(["git", "-C", repo_dir, "checkout", "--quiet", bad])
-        install, test = detect_suite(repo_dir)
+        install, test, sub = detect_suite(repo_dir)
+        suite_cwd = os.path.join(repo_dir, sub) if sub else repo_dir
         steps["suite"] = {"install": install, "test": test}
+        if sub:
+            steps["suite"]["dir"] = sub
         if test and shutil.which(test[0]) is None:
             # The toolchain is not installed in this sandbox. That is a fact about the packet,
             # not a passing test, so it is recorded as a block with its reason rather than
@@ -254,7 +270,7 @@ def main():
             write(os.path.join(logs, "suite_at_bad.log"), "no test command detected for this project\n")
         else:
             if install:
-                rc, text = sh(install, cwd=repo_dir, timeout=SUITE_TIMEOUT)
+                rc, text = sh(install, cwd=suite_cwd, timeout=SUITE_TIMEOUT)
                 write(os.path.join(logs, "install.log"), text[:200000])
                 steps["suite"]["install_exit"] = rc
                 # a bare install often leaves the test runner out; the project's own
@@ -266,21 +282,21 @@ def main():
                     if sh(["git", "-C", repo_dir, "cat-file", "-e", f"{bad}:{req}"])[0] == 0:
                         sh(["git", "-C", repo_dir, "show", f"{bad}:{req}"], timeout=30)
                         rc_r, text_r = sh(["python3", "-m", "pip", "install", "-q", "-r", req],
-                                          cwd=repo_dir, timeout=SUITE_TIMEOUT)
+                                          cwd=suite_cwd, timeout=SUITE_TIMEOUT)
                         write(os.path.join(logs, "install.log"), text + f"\n# {req} exit {rc_r}\n" + text_r[:200000])
                         steps["suite"].setdefault("requirements", []).append({"file": req, "exit": rc_r})
-                if rc != 0 or sh(test[:3] + ["--version"], cwd=repo_dir, timeout=60)[0] != 0:
+                if rc != 0 or sh(test[:3] + ["--version"], cwd=suite_cwd, timeout=60)[0] != 0:
                     for extra in (".[test]", ".[dev]", ".[tests]"):
                         rc2, text2 = sh(["python3", "-m", "pip", "install", "-q", "-e", extra],
-                                        cwd=repo_dir, timeout=SUITE_TIMEOUT)
+                                        cwd=suite_cwd, timeout=SUITE_TIMEOUT)
                         write(os.path.join(logs, "install.log"), text + "\n" + text2[:200000])
                         if rc2 == 0:
                             steps["suite"]["install_extra"] = extra
                             break
-                    sh(["python3", "-m", "pip", "install", "-q", "pytest"], cwd=repo_dir, timeout=300)
+                    sh(["python3", "-m", "pip", "install", "-q", "pytest"], cwd=suite_cwd, timeout=300)
             for label, ref in (("bad", bad), ("parent", f"{bad}^")):
                 sh(["git", "-C", repo_dir, "checkout", "--quiet", ref])
-                rc, text = sh(test, cwd=repo_dir, timeout=SUITE_TIMEOUT)
+                rc, text = sh(test, cwd=suite_cwd, timeout=SUITE_TIMEOUT)
                 write(os.path.join(logs, f"suite_at_{label}.log"), text[:400000])
                 write(os.path.join(logs, f"suite_at_{label}.rc"), f"{rc}\n")
                 steps["suite"][f"{label}_exit"] = rc

@@ -1,4 +1,0 @@
-0	23	Library/Homebrew/brew.sh
-1	2	Library/Homebrew/env_config.rb
-1	1	docs/Manpage.md
-1	1	manpages/brew.1

@@ -1,0 +1,37 @@
+{
+ "case_id": "rev-django_django-0e444e84",
+ "repo": "django/django",
+ "bad_sha": "94e7f471c4edef845a4fe5e3160132997b4cca81",
+ "revert_sha": "0e444e84f87d174713a2aef0c4f9704ce2865586",
+ "meta": [
+  "94e7f471c4edef845a4fe5e3160132997b4cca81",
+  "2022-10-02",
+  "Fixed #34069 -- Made LocaleMiddleware respect language from requests when i18n patterns are used."
+ ],
+ "changed_paths": [
+  "django/middleware/locale.py",
+  "django/utils/translation/trans_null.py",
+  "django/utils/translation/trans_real.py",
+  "docs/releases/4.2.txt",
+  "tests/i18n/tests.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "e470a0ca3cb2ac861b2ac62b805c042381ba3c72",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "install": null,
+   "test": null,
+   "note": "no suite detected; record it in evidence_notes"
+  },
+  "static": {
+   "paths": 5
+  }
+ },
+ "built_at": "2026-12-20T23:26:19"
+}

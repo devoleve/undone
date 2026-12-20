@@ -1,3 +1,0 @@
-24	6	clap_builder/src/output/help_template.rs
-3	3	examples/find.md
-1	1	tests/builder/help.rs

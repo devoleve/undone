@@ -1,0 +1,235 @@
+FAIL	github.com/cli/cli/v2/api [setup failed]
+FAIL	github.com/cli/cli/v2/cmd/gen-docs [setup failed]
+FAIL	github.com/cli/cli/v2/cmd/gh [setup failed]
+FAIL	github.com/cli/cli/v2/internal/codespaces [setup failed]
+FAIL	github.com/cli/cli/v2/internal/codespaces/api [setup failed]
+FAIL	github.com/cli/cli/v2/internal/codespaces/rpc/jupyter [setup failed]
+FAIL	./... [setup failed]
+FAIL	github.com/cli/cli/v2/context [build failed]
+FAIL	github.com/cli/cli/v2/git [build failed]
+FAIL	github.com/cli/cli/v2/internal/authflow [build failed]
+FAIL	github.com/cli/cli/v2/internal/browser [build failed]
+?   	github.com/cli/cli/v2/internal/build	[no test files]
+FAIL
+go: downloading github.com/cli/go-gh/v2 v2.11.2
+go: downloading github.com/shurcooL/githubv4 v0.0.0-20240120211514-18a1ae0e79dc
+go: downloading golang.org/x/sync v0.10.0
+go: downloading github.com/stretchr/testify v1.10.0
+go: downloading github.com/spf13/pflag v1.0.6
+go: downloading github.com/cli/oauth v1.1.1
+go: downloading github.com/henvic/httpretty v0.1.4
+go: downloading github.com/opentracing/opentracing-go v1.2.0
+go: downloading golang.org/x/term v0.28.0
+go: downloading golang.org/x/text v0.21.0
+go: downloading github.com/mattn/go-colorable v0.1.14
+go: downloading github.com/cpuguy83/go-md2man/v2 v2.0.6
+go: downloading github.com/spf13/cobra v1.8.1
+go: downloading golang.org/x/sys v0.29.0
+go: downloading github.com/muesli/termenv v0.15.3-0.20240618155329-98d742f6907a
+go: downloading github.com/microsoft/dev-tunnels v0.0.25
+go: downloading github.com/charmbracelet/lipgloss v0.12.1
+go: downloading github.com/charmbracelet/glamour v0.8.0
+go: downloading github.com/itchyny/gojq v0.12.15
+go: downloading github.com/rivo/uniseg v0.4.7
+go: downloading github.com/gorilla/websocket v1.5.3
+go: downloading github.com/rodaine/table v1.0.1
+go: downloading golang.org/x/crypto v0.32.0
+go: downloading github.com/charmbracelet/x/ansi v0.1.4
+go: downloading github.com/yuin/goldmark v1.7.4
+go: downloading github.com/yuin/goldmark-emoji v1.0.3
+go: downloading github.com/itchyny/timefmt-go v0.1.5
+go: downloading github.com/mattn/go-runewidth v0.0.15
+go: downloading github.com/gabriel-vasile/mimetype v1.4.8
+go: downloading github.com/alecthomas/chroma/v2 v2.14.0
+go: downloading github.com/dlclark/regexp2 v1.11.0
+go: downloading golang.org/x/net v0.34.0
+# github.com/cli/cli/v2/api
+api/export_pr_test.go:1:1: expected 'package', found 'EOF'
+# github.com/cli/cli/v2/cmd/gen-docs
+internal/config/config.go:10:2: no required module provides package github.com/cli/cli/v2/internal/gh; to add it:
+	go get github.com/cli/cli/v2/internal/gh
+# github.com/cli/cli/v2/cmd/gen-docs
+internal/config/stub.go:10:2: no required module provides package github.com/cli/cli/v2/internal/gh/mock; to add it:
+	go get github.com/cli/cli/v2/internal/gh/mock
+# github.com/cli/cli/v2/cmd/gen-docs
+internal/config/config.go:11:2: no required module provides package github.com/cli/cli/v2/internal/keyring; to add it:
+	go get github.com/cli/cli/v2/internal/keyring
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/alias/alias.go:6:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/alias/imports; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/alias/imports
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/alias/set/set.go:10:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/alias/shared; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/alias/shared
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/extension/command.go:18:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/extension/browse; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/extension/browse
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/root/root.go:13:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/attestation; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/attestation
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/auth/shared/git_credential.go:7:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/auth/shared/gitcredentials; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/auth/shared/gitcredentials
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/ssh-key/add/add.go:10:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/ssh-key/shared; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/ssh-key/shared
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/auth/auth.go:10:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/auth/switch; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/auth/switch
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/cache/cache.go:5:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/cache/delete; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/cache/delete
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/cache/cache.go:6:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/cache/list; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/cache/list
+# github.com/cli/cli/v2/cmd/gen-docs
+internal/codespaces/codespaces.go:13:2: no required module provides package github.com/cli/cli/v2/internal/codespaces/connection; to add it:
+	go get github.com/cli/cli/v2/internal/codespaces/connection
+# github.com/cli/cli/v2/cmd/gen-docs
+internal/codespaces/states.go:12:2: no required module provides package github.com/cli/cli/v2/internal/codespaces/portforwarder; to add it:
+	go get github.com/cli/cli/v2/internal/codespaces/portforwarder
+# github.com/cli/cli/v2/cmd/gen-docs
+internal/codespaces/states.go:13:2: no required module provides package github.com/cli/cli/v2/internal/codespaces/rpc; to add it:
+	go get github.com/cli/cli/v2/internal/codespaces/rpc
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/config/config.go:8:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/config/clear-cache; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/config/clear-cache
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/gist/gist.go:10:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/gist/rename; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/gist/rename
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/issue/issue.go:9:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/issue/develop; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/issue/develop
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/issue/issue.go:12:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/issue/lock; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/issue/lock
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/root/root.go:26:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/org; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/org
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/pr/pr.go:19:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/pr/update-branch; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/pr/update-branch
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:5:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/close; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/close
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:6:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/copy; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/copy
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:7:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/create; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/create
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:8:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/delete; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/delete
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:9:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/edit; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/edit
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:10:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/field-create; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/field-create
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:11:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/field-delete; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/field-delete
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:12:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/field-list; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/field-list
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:13:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/item-add; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/item-add
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:14:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/item-archive; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/item-archive
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:15:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/item-create; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/item-create
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:16:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/item-delete; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/item-delete
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:17:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/item-edit; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/item-edit
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:18:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/item-list; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/item-list
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:19:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/link; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/link
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:20:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/list; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/list
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:21:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/mark-template; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/mark-template
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:22:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/unlink; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/unlink
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/project/project.go:23:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/project/view; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/project/view
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/repo/repo.go:6:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/repo/autolink; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/repo/autolink
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/repo/repo.go:15:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/repo/gitignore; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/repo/gitignore
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/repo/repo.go:16:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/repo/license; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/repo/license
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/repo/repo.go:19:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/repo/setdefault; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/repo/setdefault
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/ruleset/check/check.go:16:2: no required module provides package github.com/cli/cli/v2/pkg/cmd/ruleset/shared; to add it:
+	go get github.com/cli/cli/v2/pkg/cmd/ruleset/shared
+# github.com/cli/cli/v2/cmd/gen-docs
+pkg/cmd/run/download/download.go:9:2: no required module provides package github.com/cli/cli/v2/internal/safepaths; to add it:
+	go get github.com/cli/cli/v2/internal/safepaths
+# github.com/cli/cli/v2/cmd/gh
+cmd/gh/main.go:6:2: no required module provides package github.com/cli/cli/v2/internal/ghcmd; to add it:
+	go get github.com/cli/cli/v2/internal/ghcmd
+# github.com/cli/cli/v2/internal/codespaces
+internal/config/config.go:10:2: no required module provides package github.com/cli/cli/v2/internal/gh; to add it:
+	go get github.com/cli/cli/v2/internal/gh
+# github.com/cli/cli/v2/internal/codespaces
+internal/codespaces/codespaces.go:13:2: no required module provides package github.com/cli/cli/v2/internal/codespaces/connection; to add it:
+	go get github.com/cli/cli/v2/internal/codespaces/connection
+# github.com/cli/cli/v2/internal/codespaces
+internal/codespaces/states.go:12:2: no required module provides package github.com/cli/cli/v2/internal/codespaces/portforwarder; to add it:
+	go get github.com/cli/cli/v2/internal/codespaces/portforwarder
+# github.com/cli/cli/v2/internal/codespaces
+internal/codespaces/states.go:13:2: no required module provides package github.com/cli/cli/v2/internal/codespaces/rpc; to add it:
+	go get github.com/cli/cli/v2/internal/codespaces/rpc
+# github.com/cli/cli/v2/internal/codespaces/api
+internal/config/config.go:10:2: no required module provides package github.com/cli/cli/v2/internal/gh; to add it:
+	go get github.com/cli/cli/v2/internal/gh
+# github.com/cli/cli/v2/internal/codespaces/rpc/jupyter
+read /workspace/land2/repos/cli_cli/internal/codespaces/rpc/jupyter/jupyter_server_host_service.v1_grpc.pb.go: read /workspace/land2/repos/cli_cli/internal/codespaces/rpc/jupyter/jupyter_server_host_service.v1_grpc.pb.go: input/output error
+# ./...
+pattern ./...: open internal/codespaces/rpc/ssh: no such file or directory
+# github.com/cli/cli/v2/git
+git/client.go:60:17: undefined: commandCtx
+git/client.go:77:65: undefined: Command
+git/client.go:98:10: undefined: Command
+git/client.go:142:115: undefined: Command
+git/client.go:183:15: undefined: GitError
+git/client.go:230:15: undefined: GitError
+git/client.go:670:84: undefined: CommandModifier
+git/client.go:685:75: undefined: CommandModifier
+git/client.go:700:79: undefined: CommandModifier
+git/client.go:712:85: undefined: CommandModifier
+git/client.go:230:15: too many errors
+# github.com/cli/cli/v2/api
+api/client.go:13:2: could not import github.com/cli/go-gh (open : no such file or directory)
+api/client.go:14:8: could not import github.com/cli/go-gh/pkg/api (open : no such file or directory)
+api/client.go:59:20: undefined: gh
+api/client.go:71:20: undefined: gh
+api/client.go:83:20: undefined: gh
+api/client.go:93:21: undefined: gh
+api/client.go:102:21: undefined: gh
+api/client.go:240:15: undefined: ghinstance.NormalizeHostname
+api/http_client.go:58:17: undefined: gh
+api/http_client.go:93:27: undefined: ghinstance.NormalizeHostname
+api/http_client.go:93:27: too many errors
+# github.com/cli/cli/v2/internal/ghrepo
+vet: internal/ghrepo/repo.go:9:9: could not import github.com/cli/go-gh/pkg/auth (can't resolve import "")
+# github.com/cli/cli/v2/internal/browser
+internal/browser/browser.go:6:12: could not import github.com/cli/go-gh/pkg/browser (open : no such file or directory)

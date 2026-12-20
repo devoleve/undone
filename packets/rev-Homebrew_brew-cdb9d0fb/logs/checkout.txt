@@ -1,3 +1,0 @@
-head 7e6be5eb4474ed9eaa4b8e9a5a45e3340186840c
-bad_sha 081f6cdcd514396b1d396ce7d0eb40291a1a317c
-tree_at_bad d6b302cee739ec1d6c36b2aa75b5fc0e657e9b0d

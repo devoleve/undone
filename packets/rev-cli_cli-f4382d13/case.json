@@ -1,0 +1,32 @@
+{
+ "case_id": "rev-cli_cli-f4382d13",
+ "repo": "cli/cli",
+ "bad_sha": "ed2c322a73f150fd424f4fd21b95edab7d129a2e",
+ "revert_sha": "f4382d1345cf68a5e000a4f63c4e0f61531827cd",
+ "meta": [
+  "ed2c322a73f150fd424f4fd21b95edab7d129a2e",
+  "2025-02-25",
+  "Merge pull request #10384 from iamazeem/9798-gh-api-encode-package-name"
+ ],
+ "changed_paths": [
+  "pkg/cmd/api/api.go",
+  "pkg/cmd/api/api_test.go"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "fe4751fd07c52075aa0bb16f7e4c7cf1c5733ef6",
+   "head": "8ff42bf28c2d0fca0f5be893318db4418f225de2"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 2
+  }
+ },
+ "built_at": "2026-12-20T23:19:32"
+}

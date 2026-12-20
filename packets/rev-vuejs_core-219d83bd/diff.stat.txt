@@ -1,0 +1,6 @@
+ packages/server-renderer/__tests__/render.spec.ts  | 80 ++++++++++++++++++++++
+ .../server-renderer/__tests__/ssrWatch.spec.ts     |  6 +-
+ packages/server-renderer/src/render.ts             | 40 +++++++++++
+ packages/server-renderer/src/renderToStream.ts     | 32 ++++++---
+ packages/server-renderer/src/renderToString.ts     | 23 ++++---
+ 5 files changed, 159 insertions(+), 22 deletions(-)

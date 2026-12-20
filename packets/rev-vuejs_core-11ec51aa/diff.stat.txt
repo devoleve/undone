@@ -1,0 +1,4 @@
+ .../__snapshots__/transformExpressions.spec.ts.snap          | 10 ++++++++++
+ .../__tests__/transforms/transformExpressions.spec.ts        |  8 ++++++++
+ packages/compiler-core/src/transforms/transformExpression.ts | 12 ++++++++----
+ 3 files changed, 26 insertions(+), 4 deletions(-)

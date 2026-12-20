@@ -1,0 +1,36 @@
+{
+ "case_id": "rev-tokio-rs_tokio-56aaa43e",
+ "repo": "tokio-rs/tokio",
+ "bad_sha": "1604bc335157be9a131e24cfde55cab3c90ebc92",
+ "revert_sha": "56aaa43e91c4fbed88f0c2a5b65019ed9a0c3c61",
+ "meta": [
+  "1604bc335157be9a131e24cfde55cab3c90ebc92",
+  "2026-04-10",
+  "rt: improve `spawn_blocking` scalability with sharded queue (#7757)"
+ ],
+ "changed_paths": [
+  "spellcheck.dic",
+  "tokio/src/runtime/blocking/mod.rs",
+  "tokio/src/runtime/blocking/pool.rs",
+  "tokio/src/runtime/blocking/sharded_queue.rs",
+  "tokio/src/runtime/context.rs",
+  "tokio/src/util/rand.rs"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "5ef20d922c1acef57a47662082b1027fe8e8bfe6",
+   "head": "cd3089e91e79332cf1764a5eed8aada9354dce42"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 6
+  }
+ },
+ "built_at": "2026-12-20T23:19:22"
+}

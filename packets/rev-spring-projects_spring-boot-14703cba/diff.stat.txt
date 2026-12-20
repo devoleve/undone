@@ -1,0 +1,27 @@
+ .../src/docs/antora/modules/gradle-plugin/pages/aot.adoc            | 2 +-
+ .../src/docs/antora/modules/maven-plugin/pages/aot.adoc             | 2 +-
+ .../boot/test/context/filter/TestTypeExcludeFilterTests.java        | 1 +
+ .../org/springframework/boot/context/annotation/Configurations.java | 2 +-
+ .../src/docs/antora/modules/reference/pages/features/kotlin.adoc    | 3 +--
+ .../src/docs/antora/modules/reference/pages/testing/index.adoc      | 2 +-
+ .../modules/reference/pages/testing/spring-boot-applications.adoc   | 3 +--
+ .../modules/reference/pages/testing/test-scope-dependencies.adoc    | 2 +-
+ .../org/springframework/boot/loader/jar/JarUrlProtocolHandler.java  | 6 +++---
+ .../boot/test/autoconfigure/data/cassandra/DataCassandraTest.java   | 3 ---
+ .../boot/test/autoconfigure/data/couchbase/DataCouchbaseTest.java   | 3 ---
+ .../autoconfigure/data/elasticsearch/DataElasticsearchTest.java     | 3 ---
+ .../boot/test/autoconfigure/data/jdbc/DataJdbcTest.java             | 3 ---
+ .../boot/test/autoconfigure/data/ldap/DataLdapTest.java             | 3 ---
+ .../boot/test/autoconfigure/data/mongo/DataMongoTest.java           | 3 ---
+ .../boot/test/autoconfigure/data/neo4j/DataNeo4jTest.java           | 3 ---
+ .../boot/test/autoconfigure/data/r2dbc/DataR2dbcTest.java           | 3 ---
+ .../boot/test/autoconfigure/data/redis/DataRedisTest.java           | 3 ---
+ .../org/springframework/boot/test/autoconfigure/jdbc/JdbcTest.java  | 3 ---
+ .../org/springframework/boot/test/autoconfigure/jooq/JooqTest.java  | 3 ---
+ .../org/springframework/boot/test/autoconfigure/json/JsonTest.java  | 3 ---
+ .../boot/test/autoconfigure/orm/jpa/DataJpaTest.java                | 3 ---
+ .../boot/test/autoconfigure/web/client/RestClientTest.java          | 3 ---
+ .../boot/test/autoconfigure/web/reactive/WebFluxTest.java           | 3 ---
+ .../boot/test/autoconfigure/web/servlet/WebMvcTest.java             | 3 ---
+ .../test/autoconfigure/webservices/client/WebServiceClientTest.java | 3 ---
+ 26 files changed, 11 insertions(+), 63 deletions(-)

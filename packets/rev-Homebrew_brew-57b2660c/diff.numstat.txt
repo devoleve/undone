@@ -1,7 +1,0 @@
-5	4	Library/Homebrew/cask/download.rb
-10	7	Library/Homebrew/cask/installer.rb
-115	74	Library/Homebrew/download_strategy.rb
-18	0	Library/Homebrew/extend/time.rb
-12	0	Library/Homebrew/sorbet/plugins/using.rb
-26	5	Library/Homebrew/system_command.rb
-22	4	Library/Homebrew/utils/curl.rb

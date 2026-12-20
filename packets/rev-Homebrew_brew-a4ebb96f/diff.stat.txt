@@ -1,5 +1,0 @@
- Library/Homebrew/os.rb         | 1 +
- Library/Homebrew/os/generic.rb | 8 ++++++++
- Library/Homebrew/os/linux.rb   | 2 --
- Library/Homebrew/os/mac.rb     | 2 --
- 4 files changed, 9 insertions(+), 4 deletions(-)

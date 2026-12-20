@@ -1,0 +1,6 @@
+ django/middleware/locale.py            | 33 +++++++++++++++++++++------------
+ django/utils/translation/trans_null.py |  2 +-
+ django/utils/translation/trans_real.py |  6 +-----
+ docs/releases/4.2.txt                  |  4 ++++
+ tests/i18n/tests.py                    | 21 ++++++++++++++++-----
+ 5 files changed, 43 insertions(+), 23 deletions(-)

@@ -1,0 +1,3 @@
+10	0	packages/compiler-core/__tests__/transforms/__snapshots__/transformExpressions.spec.ts.snap
+8	0	packages/compiler-core/__tests__/transforms/transformExpressions.spec.ts
+8	4	packages/compiler-core/src/transforms/transformExpression.ts

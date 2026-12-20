@@ -1,0 +1,13 @@
+
+==================================== ERRORS ====================================
+__________________ ERROR collecting testing/test_junitxml.py ___________________
+ImportError while importing test module '/workspace/land2/repos/pytest-dev_pytest/testing/test_junitxml.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.10/importlib/__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+testing/test_junitxml.py:13: in <module>
+    import xmlschema
+E   ModuleNotFoundError: No module named 'xmlschema'
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 error in 6.16s

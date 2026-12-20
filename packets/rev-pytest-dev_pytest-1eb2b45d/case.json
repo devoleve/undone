@@ -1,0 +1,31 @@
+{
+ "case_id": "rev-pytest-dev_pytest-1eb2b45d",
+ "repo": "pytest-dev/pytest",
+ "bad_sha": "8a1633c3b4a75caff946c1fb5fefaa73f61e5556",
+ "revert_sha": "1eb2b45db578306a201cf1c51f6fca2b7e407a70",
+ "meta": [
+  "8a1633c3b4a75caff946c1fb5fefaa73f61e5556",
+  "2020-02-20",
+  "tmpdir: clean up indirection via config for factories (#6767)"
+ ],
+ "changed_paths": [
+  "src/_pytest/tmpdir.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "1aca28b08b67c1a9ab71fbb6c9d45356eee2455c",
+   "head": "a42181f9641bb4c280638831048b78ff767c3a76"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T23:19:35"
+}

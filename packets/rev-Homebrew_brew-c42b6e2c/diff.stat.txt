@@ -1,2 +1,0 @@
- Library/Homebrew/formula_auditor.rb | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)

@@ -1,0 +1,7 @@
+ AUTHORS                    |  1 +
+ changelog/11706.bugfix.rst |  1 +
+ src/_pytest/main.py        | 42 ++++++++++++++++++++++++++++++--
+ src/_pytest/runner.py      |  4 ++++
+ testing/test_runner.py     | 50 ++++++++++++++++++++++++++++++++++++++
+ testing/test_session.py    | 60 ++++++++++++++++++++++++++++++++++++++++++++++
+ 6 files changed, 156 insertions(+), 2 deletions(-)

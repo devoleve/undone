@@ -1,0 +1,33 @@
+{
+ "case_id": "rev-rails_rails-0e901308",
+ "repo": "rails/rails",
+ "bad_sha": "67a4ac6c5651a00e613de298631d460116bba38c",
+ "revert_sha": "0e9013081e1398f09a3420536317d9c176688709",
+ "meta": [
+  "67a4ac6c5651a00e613de298631d460116bba38c",
+  "2022-10-14",
+  "Focus editor after calling `fill_in_rich_text_area`"
+ ],
+ "changed_paths": [
+  "actiontext/CHANGELOG.md",
+  "actiontext/lib/action_text/system_test_helper.rb",
+  "actiontext/test/system/system_test_helper_test.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "9b319f55e19fed8a28a807533c5c85a63fb73f81",
+   "head": "7246f81a9513af705fca5f137f546f28946db1d1"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 3
+  }
+ },
+ "built_at": "2026-12-20T23:19:28"
+}

@@ -1,0 +1,31 @@
+{
+ "case_id": "rev-rails_rails-154ee7b4",
+ "repo": "rails/rails",
+ "bad_sha": "379db92364c4c212ac22a20dac72cd502156710d",
+ "revert_sha": "154ee7b4b0318e08997a8f1251e3fd77cbb591f0",
+ "meta": [
+  "379db92364c4c212ac22a20dac72cd502156710d",
+  "2020-10-24",
+  "Don't enable Zeitwerk on MRI in 6.1 load_defaults"
+ ],
+ "changed_paths": [
+  "railties/lib/rails/application/configuration.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "849c94ac694f1ab5e720b7d469a053b941385bb8",
+   "head": "7246f81a9513af705fca5f137f546f28946db1d1"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T23:19:34"
+}

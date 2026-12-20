@@ -1,0 +1,10 @@
+ fastlane/swift/DeliverfileProtocol.swift     |  6 +++---
+ fastlane/swift/Fastlane.swift                | 10 +++++-----
+ fastlane/swift/GymfileProtocol.swift         |  2 +-
+ fastlane/swift/MatchfileProtocol.swift       |  2 +-
+ fastlane/swift/PrecheckfileProtocol.swift    |  2 +-
+ fastlane/swift/ScanfileProtocol.swift        |  2 +-
+ fastlane/swift/ScreengrabfileProtocol.swift  |  2 +-
+ fastlane/swift/SnapshotfileProtocol.swift    |  2 +-
+ fastlane/swift/formatting/Brewfile.lock.json | 24 ++++++++++++------------
+ 9 files changed, 26 insertions(+), 26 deletions(-)

@@ -20,16 +20,14 @@
   "checkout": {
    "exit": 0,
    "tree": "b95eeab470c3aa146c6539b47b0783b2999dc948",
-   "head": "7e6be5eb4474ed9eaa4b8e9a5a45e3340186840c"
+   "head": "10bdd6ba4568015cfe8e7beafb64c012f63e829f"
   },
   "suite": {
-   "install": null,
-   "test": null,
-   "note": "no suite detected; record it in evidence_notes"
+   "skipped": true
   },
   "static": {
    "paths": 3
   }
  },
- "built_at": "2026-12-20T23:13:07"
+ "built_at": "2026-12-20T23:19:17"
 }

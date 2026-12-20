@@ -1,0 +1,1 @@
+1	1	railties/lib/rails/application/configuration.rb

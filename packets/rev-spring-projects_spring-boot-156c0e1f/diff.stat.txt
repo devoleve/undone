@@ -1,0 +1,3 @@
+ .../java/org/springframework/boot/build/JavaConventions.java     | 9 ++++++++-
+ .../springframework/boot/build/SystemRequirementsExtension.java  | 6 ++++--
+ 2 files changed, 12 insertions(+), 3 deletions(-)

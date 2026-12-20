@@ -1,0 +1,34 @@
+{
+ "case_id": "rev-spring-projects_spring-boot-156c0e1f",
+ "repo": "spring-projects/spring-boot",
+ "bad_sha": "e680142dd4c0b961e8c1f9f0cc57268f2533e308",
+ "revert_sha": "156c0e1fbbf19b1dc9a62ca159049a37326b16d9",
+ "meta": [
+  "e680142dd4c0b961e8c1f9f0cc57268f2533e308",
+  "2026-01-21",
+  "Update Gradle conventions to ensure Eclipse IDE defaults to JRE 17"
+ ],
+ "changed_paths": [
+  "buildSrc/src/main/java/org/springframework/boot/build/JavaConventions.java",
+  "buildSrc/src/main/java/org/springframework/boot/build/SystemRequirementsExtension.java"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "17aa9d680a7701ba7a3d87ecb39297ad4c8ee159",
+   "head": "3b8ef95bb4d1642988bd7f1a74bc31fd50d77479"
+  },
+  "suite": {
+   "install": null,
+   "test": null,
+   "note": "no suite detected; record it in evidence_notes"
+  },
+  "static": {
+   "paths": 2
+  }
+ },
+ "built_at": "2026-12-20T23:26:20"
+}

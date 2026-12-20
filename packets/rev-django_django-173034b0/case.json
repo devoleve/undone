@@ -1,0 +1,39 @@
+{
+ "case_id": "rev-django_django-173034b0",
+ "repo": "django/django",
+ "bad_sha": "d7f5bfd241666c0a76e90208da1e9ef81aec44db",
+ "revert_sha": "173034b00589c083793d495e8b07e35be2cb1cf0",
+ "meta": [
+  "d7f5bfd241666c0a76e90208da1e9ef81aec44db",
+  "2022-06-16",
+  "Fixed #32969 -- Fixed pickling HttpResponse and subclasses."
+ ],
+ "changed_paths": [
+  "AUTHORS",
+  "django/http/response.py",
+  "django/template/response.py",
+  "docs/releases/4.2.txt",
+  "tests/test_client/tests.py",
+  "tests/test_client/urls.py",
+  "tests/test_client/views.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "46ee5a0f15aead8589dcddc2b0d2c03ab431548a",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "install": null,
+   "test": null,
+   "note": "no suite detected; record it in evidence_notes"
+  },
+  "static": {
+   "paths": 7
+  }
+ },
+ "built_at": "2026-12-20T23:26:19"
+}

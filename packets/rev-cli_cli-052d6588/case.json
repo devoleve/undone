@@ -18,14 +18,25 @@
   "checkout": {
    "exit": 0,
    "tree": "dc98ba56a2bf47c951002978331d8d29a041fcdf",
-   "head": "c74e78b8edd6d50cc41e4db2be4865513e43ee9b"
+   "head": "8ff42bf28c2d0fca0f5be893318db4418f225de2"
   },
   "suite": {
-   "skipped": true
+   "install": null,
+   "test": [
+    "go",
+    "test",
+    "./..."
+   ],
+   "bad_exit": 1,
+   "parent_exit": 1,
+   "failing_at_bad": [],
+   "failing_at_parent": [],
+   "verdict": "fails_at_both",
+   "note": "the suite fails at the reverted commit and at its parent (exit 1 and 1), so nothing here is attributable to the change until the environment is rebuilt. no error line found"
   },
   "static": {
    "paths": 1
   }
  },
- "built_at": "2026-12-20T19:54:42"
+ "built_at": "2026-12-20T23:21:51"
 }
