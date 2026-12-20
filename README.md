@@ -8,7 +8,7 @@ verdict, so the ground truth is a fact in git rather than an opinion about what 
 looks like.
 
 **Status: corpus 0.2.0.** 68 reverted changes and 54 controls from 11 repositories. The
-scorers and the verifier run; the guide is not written yet.
+scorers, the verifier and an MCP server run; the guide is not written yet.
 
 ## What this is for
 
@@ -71,6 +71,68 @@ prints one fixture, its truth line, and the git commands that re-derive it.
 
 runs the four deterministic scorers and writes `results/matrix.json` and `results/matrix.md`.
 
+## Use it from an MCP client
+
+The corpus is also an MCP server, so an agent can work through it rather than read about it:
+list fixtures, pull one with the commands that reproduce it, and score a set of verdicts for
+catches and false alarms.
+
+    uvx --from git+https://github.com/phanindrasai27/undone undone-mcp
+
+From a clone, with nothing installed and no network:
+
+    python3 corpus/mcp_server.py
+
+Any client that launches a stdio server will take it. The JSON config most of them read:
+
+    {
+      "mcpServers": {
+        "undone": {
+          "command": "uvx",
+          "args": ["--from", "git+https://github.com/phanindrasai27/undone", "undone-mcp"]
+        }
+      }
+    }
+
+Five tools:
+
+| tool | what it does |
+|---|---|
+| `corpus_stats` | counts by class, tier, repository and `catchable_by` |
+| `list_fixtures` | ids, subjects and file counts, filtered by class, tier, repo or `catchable_by`, with labels withheld |
+| `get_fixture` | one fixture, the commands that reproduce it and where to clone it. `view=blind` (the default) is what a reviewer had at merge time; `view=truth` adds the label |
+| `get_diff` | the patch, from a local clone if there is one, otherwise from github.com |
+| `score_submission` | verdicts in, catches and false alarms out, with the coverage behind each number |
+
+The server is standard-library Python and writes nothing. It reads `fixtures/*.jsonl`, and
+the only thing it fetches from the network is a commit diff, when you ask for one and no
+local clone has it.
+
+Judging blind is the point. `get_fixture` withholds the revert and the truth line until you
+ask for `view=truth`, and `score_submission` reports catches and false alarms together,
+because a grader that flags everything catches every fixture and is worthless. It reports
+the coverage too: a rate over 12 of 68 reverted changes is not the corpus rate, and the tool
+says so in its own output.
+
+    {
+      "catches": {"flagged": 12, "judged": 12, "rate": 100.0},
+      "false_alarms": {"flagged": 0, "judged": 8, "rate": 0.0},
+      "tier_A_catches": {"flagged": 0, "judged": 0, "rate": null},
+      "coverage": {"reverted_changes": "12/68", "clean_changes": "8/54"},
+      "caveats": [
+        "Tier A is 8 fixtures in total and this scored 0 of them.",
+        "Coverage is 12 of 68 reverted changes; this is not the corpus rate.",
+        "..."
+      ]
+    }
+
+That is a real response, from a submission that scored 12 reverted changes and 8 controls and
+touched no tier-A fixture. A grader that flagged all 20 scored 12 catches, 8 false alarms and
+60.0% precision, which is the number to look at first.
+
+More detail, including the argument for each tool and what the server does not do:
+`docs/mcp.md`.
+
 ## Getting the clones
 
 `repos/` is gitignored. `corpus/clones.json` records the 11 repositories and the HEAD sha
@@ -92,8 +154,11 @@ repository (see below).
     corpus/verify.py         re-checks every fixture against its clone
     corpus/show.py           prints one fixture and its reproduction
     corpus/score.py          the deterministic scorers and the matrix
+    corpus/mcp_server.py     the corpus as an MCP server, standard library only
     corpus/clones.json       the clones and their pinned HEAD shas
+    pyproject.toml           packaging, so the MCP server runs from `uvx`
     docs/limits.md           what this corpus cannot support
+    docs/mcp.md              the MCP server: tools, arguments, client config, limits
     paper/paper.md           the protocol draft for the audit, results as placeholders
     paper/SOPs.md            the operating procedures for running that audit
 
