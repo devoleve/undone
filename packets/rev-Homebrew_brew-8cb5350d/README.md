@@ -24,8 +24,3 @@ Where the packet is thin, say so in `evidence_notes` rather than guessing.
 Then run:
 
     python3 paper/verify_labels.py packets/rev-Homebrew_brew-8cb5350d/labels/*.jsonl
-
-> **The suite pass has not run for this packet yet.** `logs/suite_*` does not exist, so
-> step 3 and step 4 of the list above have nothing to read. The evidence that is here is
-> the revert record, the diff and the static checks. A packet whose suite did not run is
-> still a packet, as long as it says so; this line is that statement.

@@ -70,6 +70,18 @@ def detect_suite(repo_dir):
     if TEST_CMD:
         return [], TEST_CMD.split()
     has = lambda p: os.path.exists(os.path.join(repo_dir, p))
+    # The language's own runner first: a monorepo can carry a package.json for its front end
+    # while its suite is Go or Maven, and picking the wrong one produces a confident wrong log.
+    if has("go.mod"):
+        return None, ["go", "test", "./..."]
+    if has("Cargo.toml"):
+        return None, ["cargo", "test", "--quiet"]
+    if has("pom.xml"):
+        return None, ["mvn", "-q", "-B", "-DskipITs", "test"]
+    if has("gradlew"):
+        return None, ["./gradlew", "test", "--console=plain"]
+    if has("Gemfile"):
+        return ["bundle", "install", "--quiet"], ["bundle", "exec", "rake", "test"]
     if has("package.json"):
         try:
             pkg = json.load(open(os.path.join(repo_dir, "package.json")))
@@ -228,7 +240,16 @@ def main():
         sh(["git", "-C", repo_dir, "checkout", "--quiet", bad])
         install, test = detect_suite(repo_dir)
         steps["suite"] = {"install": install, "test": test}
-        if not test:
+        if test and shutil.which(test[0]) is None:
+            # The toolchain is not installed in this sandbox. That is a fact about the packet,
+            # not a passing test, so it is recorded as a block with its reason rather than
+            # reported as a suite result.
+            steps["suite"]["blocked"] = "toolchain absent: " + test[0]
+            write(os.path.join(logs, "suite_at_bad.log"),
+                  "the toolchain for this project is not installed here: %s\n" % test[0])
+            write(os.path.join(logs, "suite_at_bad.rc"), "127\n")
+            test = None
+        if not test and "blocked" not in steps["suite"]:
             steps["suite"]["note"] = "no suite detected; record it in evidence_notes"
             write(os.path.join(logs, "suite_at_bad.log"), "no test command detected for this project\n")
         else:

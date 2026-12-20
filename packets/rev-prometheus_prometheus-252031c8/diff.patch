@@ -1,0 +1,51 @@
+diff --git a/promql/engine_test.go b/promql/engine_test.go
+index 105cdc10d5..b3e7d40948 100644
+--- a/promql/engine_test.go
++++ b/promql/engine_test.go
+@@ -18,7 +18,6 @@ import (
+ 	"errors"
+ 	"fmt"
+ 	"math"
+-	"os"
+ 	"sort"
+ 	"testing"
+ 	"time"
+@@ -47,9 +46,7 @@ func TestMain(m *testing.M) {
+ func TestQueryConcurrency(t *testing.T) {
+ 	maxConcurrency := 10
+ 
+-	dir, err := os.MkdirTemp("", "test_concurrency")
+-	require.NoError(t, err)
+-	defer os.RemoveAll(dir)
++	dir := t.TempDir()
+ 	queryTracker := NewActiveQueryTracker(dir, maxConcurrency, nil)
+ 	t.Cleanup(queryTracker.Close)
+ 
+diff --git a/tsdb/tsdbutil/dir_locker_testutil.go b/tsdb/tsdbutil/dir_locker_testutil.go
+index a4cf5abd68..a7f43d8eee 100644
+--- a/tsdb/tsdbutil/dir_locker_testutil.go
++++ b/tsdb/tsdbutil/dir_locker_testutil.go
+@@ -60,12 +60,8 @@ func TestDirLockerUsage(t *testing.T, open func(t *testing.T, data string, creat
+ 
+ 	for _, c := range cases {
+ 		t.Run(fmt.Sprintf("%+v", c), func(t *testing.T) {
+-			tmpdir, err := os.MkdirTemp("", "test")
+-			require.NoError(t, err)
+-			t.Cleanup(func() {
+-				require.NoError(t, os.RemoveAll(tmpdir))
+-			})
+-
++			tmpdir := t.TempDir()
++			
+ 			// Test preconditions (file already exists + lockfile option)
+ 			if c.fileAlreadyExists {
+ 				tmpLocker, err := NewDirLocker(tmpdir, "tsdb", log.NewNopLogger(), nil)
+@@ -82,7 +78,7 @@ func TestDirLockerUsage(t *testing.T, open func(t *testing.T, data string, creat
+ 
+ 			// Check that the lockfile is always deleted
+ 			if !c.lockFileDisabled {
+-				_, err = os.Stat(locker.path)
++				_, err := os.Stat(locker.path)
+ 				require.True(t, os.IsNotExist(err), "lockfile was not deleted")
+ 			}
+ 		})
