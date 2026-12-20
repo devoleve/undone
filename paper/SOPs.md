@@ -39,9 +39,13 @@ Version 1.0, 20 December 2026. Changes to any SOP after collection begins go in 
 
 **Purpose.** Make every case reproducible by a second person on a different machine.
 
+**2.0 Pick the interpreter first.** The right interpreter is the one from the era of the commit, not the newest. A 2021 pytest commit fails to collect on 3.12 with `TypeError: required field "lineno" missing from alias` and runs on 3.9. Read `requires-python` at the case commit, and when it is silent use the date: before 2022 use 3.9, 2022 to 2023 use 3.11, 2024 and later use 3.12. Record which interpreter produced the verdict in `case.json`.
+
+Two blockers survive the interpreter change and both have a known fix: a repository whose suite imports its own example package needs that package installed (`pip install -e examples/<name>`), and a project that pins no dependencies needs the era pin for the library named in the error (for `query() can only be used with SQL that returns rows`, that is `sqlite-utils<3.31`).
+
 **2.0 Build the packet first.** Everything mechanical comes from the generator:
 
-    python3 paper/packet.py --case rev-owner_repo-sha8
+    python3 paper/packet.py --case rev-owner_repo-sha8 --python <interpreter>
 
 It writes `packets/<case_id>/` with the checkout, the suite at the reverted commit and at its parent, the project's own static checks, the record, the diff, the two empty label files and a README. Read `case.json` first: `steps.suite.verdict` tells you whether the suite says anything about this change.
 
