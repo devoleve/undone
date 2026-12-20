@@ -39,6 +39,16 @@ Version 1.0, 20 December 2026. Changes to any SOP after collection begins go in 
 
 **Purpose.** Make every case reproducible by a second person on a different machine.
 
+**2.0 Build the packet first.** Everything mechanical comes from the generator:
+
+    python3 paper/packet.py --case rev-owner_repo-sha8
+
+It writes `packets/<case_id>/` with the checkout, the suite at the reverted commit and at its parent, the project's own static checks, the record, the diff, the two empty label files and a README. Read `case.json` first: `steps.suite.verdict` tells you whether the suite says anything about this change.
+
+If the verdict is `fails_at_both` or `same_failure_at_both`, the environment is the problem, not the case. Spend at most twenty minutes on it, in this order: install the requirements file that exists at the case commit, pin the dependency named in the error to the version current at the case date, then rerun. After twenty minutes, record `inconclusive` with what was tried. Do not record a cause you could not reproduce.
+
+**2.0a What the packet does not contain.** A pull request that the GitHub API would not return (private forks, deleted branches), a discussion that happened in a chat tool, the project's CI logs from the time, and anything a maintainer said off-repository. If the packet's `record.md` says "none linked", check the commit page in a browser once before concluding there was no discussion.
+
 **2.1 Clone.** `git clone --filter=blob:none https://github.com/<owner>/<name> repos/<owner>_<name>`, then check out the pinned head sha from `corpus/clones.json`. Record the head sha and clone date in `sampling/clones.csv`.
 
 **2.2 Environment.** For each case, in `work/<case-id>/`:
@@ -69,13 +79,15 @@ A failure that appears at the reverted commit and not at the parent is attributa
 
 Record any hit with its sha and date.
 
-**2.7 Time box.** 90 minutes per case. When it runs out, write `verified_cause: V9` and put what was tried in `evidence_notes`.
+**2.7 Time box.** 60 minutes per case, starting when the packet is built. Environment repair, if needed, comes out of that budget and is capped at 20 minutes. When the box runs out, write `verified_cause: V9` and put what was tried in `evidence_notes`.
 
 ---
 
 ## SOP-3 Per-case checklist
 
-Run in this order. Each line is pass, fail or not applicable, and each line needs its artifact on disk before the case is closed.
+Run in this order, from the packet. Each line is pass, fail or not applicable, and each line needs its artifact on disk before the case is closed.
+
+0. `python3 paper/packet.py --case <id>` has run and `packets/<id>/case.json` exists.
 
 1. Clone at the pinned head; `git rev-parse HEAD` matches `clones.csv`.
 2. Checkout `<bad_sha>`; tree hash recorded.
@@ -91,7 +103,9 @@ Run in this order. Each line is pass, fail or not applicable, and each line need
 12. Aftermath search run and recorded.
 13. `verified_cause` coded with a one-line justification and evidence paths.
 14. `catchable_by` coded, with the check kind named.
-15. Case closed only when `verify_case.py --case <id>` passes (all required files present, all required fields non-empty).
+15. Case closed only when `python3 paper/verify_labels.py packets/<id>/labels/*.jsonl` passes and every required file is present in the packet.
+
+Budget: fifteen minutes of reading and two labels on a clean packet; sixty minutes total with environment repair.
 
 ---
 
