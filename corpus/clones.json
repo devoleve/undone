@@ -2,19 +2,25 @@
  "cloned_on": "2026-12-20",
  "repos": [
   {
-   "repo": "EleutherAI/lm-evaluation-harness",
-   "head_sha": "2b2c5eab4806f2f54d4131289a6eadb01eb50d69",
-   "head_date": "2026-12-18"
-  },
-  {
    "repo": "confident-ai/deepeval",
    "head_sha": "aefa74102d0f865919349aff45f8bc67bf97c98b",
    "head_date": "2026-12-15"
   },
   {
+   "repo": "EleutherAI/lm-evaluation-harness",
+   "head_sha": "2b2c5eab4806f2f54d4131289a6eadb01eb50d69",
+   "head_date": "2026-12-18"
+  },
+  {
    "repo": "encode/httpx",
    "head_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
    "head_date": "2026-11-26"
+  },
+  {
+   "repo": "jlowin/fastmcp",
+   "head_sha": "32c6e604255554a1fb43dace0ae96fefaf5a2b37",
+   "head_date": "2026-12-20",
+   "note": "renamed upstream to PrefectHQ/fastmcp on GitHub; git and the web UI redirect, so the clone and the fixture URLs still resolve. Five fixtures reference this repository."
   },
   {
    "repo": "modelcontextprotocol/python-sdk",
