@@ -1,0 +1,32 @@
+{
+ "case_id": "rev-Homebrew_brew-2b60a99d",
+ "repo": "Homebrew/brew",
+ "bad_sha": "7e6be5eb4474ed9eaa4b8e9a5a45e3340186840c",
+ "revert_sha": "2b60a99d4ac8721d2976db0fa1447f90768ebd07",
+ "meta": [
+  "7e6be5eb4474ed9eaa4b8e9a5a45e3340186840c",
+  "2022-02-01",
+  "shebang: raise error if no rewriting"
+ ],
+ "changed_paths": [
+  "Library/Homebrew/test/utils/shebang_spec.rb",
+  "Library/Homebrew/utils/shebang.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "18bc49dfd4964a5be585034509999c3caef8273a",
+   "head": "f629e4d96a56b10d8e2f77ddf1095d03bec35b9f"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 2
+  }
+ },
+ "built_at": "2026-12-20T23:02:52"
+}

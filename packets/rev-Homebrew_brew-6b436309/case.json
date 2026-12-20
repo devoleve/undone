@@ -1,0 +1,52 @@
+{
+ "case_id": "rev-Homebrew_brew-6b436309",
+ "repo": "Homebrew/brew",
+ "bad_sha": "932d2cf3b77c9439a57b6a43577fc8d3b6399a62",
+ "revert_sha": "6b4363092d7e07a6cb80de1d73281d93ded1a715",
+ "meta": [
+  "932d2cf3b77c9439a57b6a43577fc8d3b6399a62",
+  "2023-02-07",
+  "Merge pull request #14548 from Homebrew/revert-14382-deprecate-disable-remove"
+ ],
+ "changed_paths": [
+  "Library/Homebrew/cask/cask.rb",
+  "Library/Homebrew/cmd/deps.rb",
+  "Library/Homebrew/cmd/desc.rb",
+  "Library/Homebrew/cmd/info.rb",
+  "Library/Homebrew/cmd/options.rb",
+  "Library/Homebrew/cmd/readall.rb",
+  "Library/Homebrew/cmd/search.rb",
+  "Library/Homebrew/cmd/uses.rb",
+  "Library/Homebrew/dev-cmd/audit.rb",
+  "Library/Homebrew/dev-cmd/generate-man-completions.rb",
+  "Library/Homebrew/dev-cmd/livecheck.rb",
+  "Library/Homebrew/dev-cmd/typecheck.rb",
+  "Library/Homebrew/dev-cmd/unbottled.rb",
+  "Library/Homebrew/dev-cmd/update-license-data.rb",
+  "Library/Homebrew/extend/os/linux/linkage_checker.rb",
+  "Library/Homebrew/formula.rb",
+  "Library/Homebrew/formula_installer.rb",
+  "Library/Homebrew/rubocops/components_order.rb",
+  "Library/Homebrew/test/caveats_spec.rb",
+  "Library/Homebrew/test/formula_installer_spec.rb",
+  "Library/Homebrew/test/formula_spec.rb",
+  "Library/Homebrew/utils.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "9ef39cfcecc0750a3dbe1d46f3516189a57e1c48",
+   "head": "f629e4d96a56b10d8e2f77ddf1095d03bec35b9f"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 22
+  }
+ },
+ "built_at": "2026-12-20T23:03:03"
+}

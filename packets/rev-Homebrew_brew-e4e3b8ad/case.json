@@ -1,0 +1,31 @@
+{
+ "case_id": "rev-Homebrew_brew-e4e3b8ad",
+ "repo": "Homebrew/brew",
+ "bad_sha": "e8b5eb7e42c925b7cc10c78a029b8c70e4d7965b",
+ "revert_sha": "e4e3b8ad2d8e021f729a2d2299021acce3085c18",
+ "meta": [
+  "e8b5eb7e42c925b7cc10c78a029b8c70e4d7965b",
+  "2021-05-17",
+  "extend/os/mac/keg_relocate: fix relocation of duplicate `RPATH`s"
+ ],
+ "changed_paths": [
+  "Library/Homebrew/extend/os/mac/keg_relocate.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "c2aa7d37096769bed923d329833a6151c687977c",
+   "head": "f629e4d96a56b10d8e2f77ddf1095d03bec35b9f"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T23:03:26"
+}

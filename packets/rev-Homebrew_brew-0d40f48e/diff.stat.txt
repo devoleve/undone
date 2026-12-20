@@ -1,0 +1,4 @@
+ Library/Homebrew/bundle/brew_dumper.rb                        | 11 +++--------
+ Library/Homebrew/bundle/checker.rb                            |  6 +++---
+ .../Homebrew/sorbet/rbi/dsl/homebrew/bundle/brew_dumper.rbi   |  5 -----
+ 3 files changed, 6 insertions(+), 16 deletions(-)

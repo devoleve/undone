@@ -1,0 +1,31 @@
+{
+ "case_id": "rev-Homebrew_brew-cdb9d0fb",
+ "repo": "Homebrew/brew",
+ "bad_sha": "081f6cdcd514396b1d396ce7d0eb40291a1a317c",
+ "revert_sha": "cdb9d0fbe4e3fcf3009aade0a7debfd3a1dacc39",
+ "meta": [
+  "081f6cdcd514396b1d396ce7d0eb40291a1a317c",
+  "2020-03-22",
+  "Merge pull request #7203 from hyuraku/audit_whether_prerelease-or-not"
+ ],
+ "changed_paths": [
+  "Library/Homebrew/dev-cmd/audit.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "d6b302cee739ec1d6c36b2aa75b5fc0e657e9b0d",
+   "head": "f629e4d96a56b10d8e2f77ddf1095d03bec35b9f"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T23:03:22"
+}

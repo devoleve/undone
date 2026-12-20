@@ -1,6 +1,0 @@
-4	2	django/db/migrations/loader.py
-1	1	django/db/migrations/questioner.py
-1	1	django/db/migrations/writer.py
-11	0	docs/ref/settings.txt
-3	0	docs/releases/1.10.txt
-18	1	tests/migrations/test_loader.py

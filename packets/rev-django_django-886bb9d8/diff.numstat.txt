@@ -1,2 +1,0 @@
-3	2	django/conf/__init__.py
-4	1	tests/settings_tests/tests.py

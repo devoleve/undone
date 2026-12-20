@@ -1,2 +1,0 @@
-37	0	pkg/cmd/api/api.go
-66	0	pkg/cmd/api/api_test.go

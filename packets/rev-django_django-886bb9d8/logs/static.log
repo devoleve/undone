@@ -1,4 +1,0 @@
-$ python3 -m compileall -q django/conf/__init__.py tests/settings_tests/tests.py
-exit 0
-Can't list 'tests/settings_tests/tests.py'
-

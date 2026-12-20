@@ -1,5 +1,0 @@
- AUTHORS                            |  1 +
- django/db/backends/sqlite3/base.py |  2 +-
- tests/lookup/models.py             |  9 +++++++++
- tests/lookup/tests.py              | 17 ++++++++++++++++-
- 4 files changed, 27 insertions(+), 2 deletions(-)

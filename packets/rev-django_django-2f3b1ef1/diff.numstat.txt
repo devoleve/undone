@@ -1,3 +1,0 @@
-10	1	django/contrib/admin/views/main.py
-5	0	docs/releases/6.1.4.txt
-21	0	tests/admin_changelist/tests.py

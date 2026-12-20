@@ -1,0 +1,33 @@
+{
+ "case_id": "rev-Homebrew_brew-8cb5350d",
+ "repo": "Homebrew/brew",
+ "bad_sha": "ef00b40a5172d5628a0c861f655a2277fd16a1e0",
+ "revert_sha": "8cb5350d655e25c06f0b0327fac339448b431cfd",
+ "meta": [
+  "ef00b40a5172d5628a0c861f655a2277fd16a1e0",
+  "2022-06-23",
+  "Merge pull request #13447 from notfromstatefarm/feature/support-custom-ssh"
+ ],
+ "changed_paths": [
+  "Library/Homebrew/brew.sh",
+  "Library/Homebrew/env_config.rb",
+  "docs/Manpage.md"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "202da172947fe10f3932eb2baebbe7dc0f326dc3",
+   "head": "f629e4d96a56b10d8e2f77ddf1095d03bec35b9f"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 3
+  }
+ },
+ "built_at": "2026-12-20T23:03:12"
+}

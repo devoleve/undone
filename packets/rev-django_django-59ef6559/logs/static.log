@@ -1,4 +1,0 @@
-$ python3 -m compileall -q django/contrib/gis/geos/libgeos.py django/contrib/gis/geos/prototypes/threadsafe.py tests/gis_tests/geos_tests/test_geos.py
-exit 0
-Can't list 'tests/gis_tests/geos_tests/test_geos.py'
-

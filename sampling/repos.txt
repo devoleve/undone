@@ -10,3 +10,5 @@ pytest-dev/pytest
 vuejs/core
 microsoft/TypeScript
 laravel/framework
+spring-projects/spring-boot
+rails/rails

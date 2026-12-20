@@ -1,6 +1,0 @@
- django/conf/__init__.py        | 11 ++++++++---
- django/conf/global_settings.py |  5 -----
- docs/ref/settings.txt          | 10 ++++++++--
- tests/admin_scripts/tests.py   | 13 +++++++++++--
- tests/settings_tests/tests.py  | 14 +++++++++++++-
- 5 files changed, 40 insertions(+), 13 deletions(-)

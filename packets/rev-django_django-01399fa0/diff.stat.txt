@@ -1,2 +1,0 @@
- django/utils/version.py | 3 +++
- 1 file changed, 3 insertions(+)

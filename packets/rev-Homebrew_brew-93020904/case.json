@@ -1,0 +1,32 @@
+{
+ "case_id": "rev-Homebrew_brew-93020904",
+ "repo": "Homebrew/brew",
+ "bad_sha": "b4cd90a3cc47bc2f94e4449fa99b37445b878a5f",
+ "revert_sha": "9302090404877e898ae1c382c42781e918f7d994",
+ "meta": [
+  "b4cd90a3cc47bc2f94e4449fa99b37445b878a5f",
+  "2023-03-26",
+  "Allow `resource` blocks to include `on_*` blocks or conditionals"
+ ],
+ "changed_paths": [
+  "Library/Homebrew/rubocops/lines.rb",
+  "Library/Homebrew/rubocops/shared/on_system_conditionals_helper.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "ecbc20a58571ac1fc6aea9a1b756a9ded396f93f",
+   "head": "f629e4d96a56b10d8e2f77ddf1095d03bec35b9f"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 2
+  }
+ },
+ "built_at": "2026-12-20T23:03:13"
+}

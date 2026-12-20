@@ -1,2 +1,0 @@
-20	8	django/db/models/options.py
-11	5	tests/model_meta/tests.py

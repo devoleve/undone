@@ -1,0 +1,3 @@
+3	8	Library/Homebrew/bundle/brew_dumper.rb
+3	3	Library/Homebrew/bundle/checker.rb
+0	5	Library/Homebrew/sorbet/rbi/dsl/homebrew/bundle/brew_dumper.rbi

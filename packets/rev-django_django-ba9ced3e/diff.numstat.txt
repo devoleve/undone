@@ -1,8 +1,0 @@
-9	0	django/contrib/staticfiles/storage.py
-7	0	docs/ref/contrib/staticfiles.txt
-4	0	docs/releases/4.0.txt
-2	0	tests/staticfiles_tests/project/documents/absolute_root.js
-22	0	tests/staticfiles_tests/project/documents/cached/module.js
-5	0	tests/staticfiles_tests/project/documents/cached/module_test.js
-1	0	tests/staticfiles_tests/project/documents/nested/js/nested.js
-46	0	tests/staticfiles_tests/test_storage.py

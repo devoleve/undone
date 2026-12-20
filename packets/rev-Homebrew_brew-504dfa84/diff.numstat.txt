@@ -1,0 +1,2 @@
+1	2	Library/Homebrew/formula.rb
+4	12	Library/Homebrew/test/formula_spec.rb

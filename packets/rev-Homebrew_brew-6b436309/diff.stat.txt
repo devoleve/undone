@@ -1,0 +1,23 @@
+ Library/Homebrew/cask/cask.rb                      |  8 +--
+ Library/Homebrew/cmd/deps.rb                       |  4 +-
+ Library/Homebrew/cmd/desc.rb                       |  2 +-
+ Library/Homebrew/cmd/info.rb                       |  2 +-
+ Library/Homebrew/cmd/options.rb                    |  2 +-
+ Library/Homebrew/cmd/readall.rb                    |  2 +-
+ Library/Homebrew/cmd/search.rb                     |  2 +-
+ Library/Homebrew/cmd/uses.rb                       |  6 +-
+ Library/Homebrew/dev-cmd/audit.rb                  | 13 +++--
+ .../Homebrew/dev-cmd/generate-man-completions.rb   |  2 +-
+ Library/Homebrew/dev-cmd/livecheck.rb              |  2 +-
+ Library/Homebrew/dev-cmd/typecheck.rb              |  2 +-
+ Library/Homebrew/dev-cmd/unbottled.rb              |  4 +-
+ Library/Homebrew/dev-cmd/update-license-data.rb    |  2 +-
+ .../Homebrew/extend/os/linux/linkage_checker.rb    | 14 ++++-
+ Library/Homebrew/formula.rb                        | 15 ++---
+ Library/Homebrew/formula_installer.rb              |  6 +-
+ Library/Homebrew/rubocops/components_order.rb      |  1 +
+ Library/Homebrew/test/caveats_spec.rb              | 64 +++++++++++++++++++++-
+ Library/Homebrew/test/formula_installer_spec.rb    | 24 ++++----
+ Library/Homebrew/test/formula_spec.rb              | 48 ++++++++++++++++
+ Library/Homebrew/utils.rb                          |  3 +-
+ 22 files changed, 175 insertions(+), 53 deletions(-)

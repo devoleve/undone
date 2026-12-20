@@ -1,0 +1,5 @@
+0	1	.gitignore
+1	0	Library/Homebrew/Gemfile
+1	0	Library/Homebrew/Gemfile.lock
+56	0	Library/Homebrew/vendor/bundle/ruby/4.0.0/gems/base64-0.3.0/COPYING
+381	0	Library/Homebrew/vendor/bundle/ruby/4.0.0/gems/base64-0.3.0/lib/base64.rb

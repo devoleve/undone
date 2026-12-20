@@ -1,4 +1,0 @@
- django/contrib/admin/views/main.py | 11 ++++++++++-
- docs/releases/6.1.4.txt            |  5 +++++
- tests/admin_changelist/tests.py    | 21 +++++++++++++++++++++
- 3 files changed, 36 insertions(+), 1 deletion(-)

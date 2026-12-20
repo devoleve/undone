@@ -1,0 +1,6 @@
+5	1	Library/Homebrew/cleanup.rb
+5	1	Library/Homebrew/cmd/uninstall.rb
+5	6	Library/Homebrew/env_config.rb
+3	0	Library/Homebrew/sorbet/rbi/dsl/homebrew/env_config.rbi
+5	6	docs/Manpage.md
+3	3	manpages/brew.1

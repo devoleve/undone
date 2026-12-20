@@ -1,0 +1,4 @@
+1	0	Library/Homebrew/os.rb
+8	0	Library/Homebrew/os/generic.rb
+0	2	Library/Homebrew/os/linux.rb
+0	2	Library/Homebrew/os/mac.rb

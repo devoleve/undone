@@ -1,0 +1,8 @@
+ Library/Homebrew/cask/download.rb        |   9 +-
+ Library/Homebrew/cask/installer.rb       |  17 +--
+ Library/Homebrew/download_strategy.rb    | 189 +++++++++++++++++++------------
+ Library/Homebrew/extend/time.rb          |  18 +++
+ Library/Homebrew/sorbet/plugins/using.rb |  12 ++
+ Library/Homebrew/system_command.rb       |  31 ++++-
+ Library/Homebrew/utils/curl.rb           |  26 ++++-
+ 7 files changed, 208 insertions(+), 94 deletions(-)

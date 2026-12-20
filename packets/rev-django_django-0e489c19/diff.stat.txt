@@ -1,3 +1,0 @@
- django/db/models/options.py | 28 ++++++++++++++++++++--------
- tests/model_meta/tests.py   | 16 +++++++++++-----
- 2 files changed, 31 insertions(+), 13 deletions(-)

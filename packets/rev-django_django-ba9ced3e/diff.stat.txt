@@ -1,9 +1,0 @@
- django/contrib/staticfiles/storage.py              |  9 +++++
- docs/ref/contrib/staticfiles.txt                   |  7 ++++
- docs/releases/4.0.txt                              |  4 ++
- .../project/documents/absolute_root.js             |  2 +
- .../project/documents/cached/module.js             | 22 +++++++++++
- .../project/documents/cached/module_test.js        |  5 +++
- .../project/documents/nested/js/nested.js          |  1 +
- tests/staticfiles_tests/test_storage.py            | 46 ++++++++++++++++++++++
- 8 files changed, 96 insertions(+)

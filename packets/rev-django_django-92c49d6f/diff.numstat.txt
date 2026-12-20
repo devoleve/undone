@@ -1,4 +1,0 @@
-1	0	AUTHORS
-1	1	django/db/backends/sqlite3/base.py
-9	0	tests/lookup/models.py
-16	1	tests/lookup/tests.py

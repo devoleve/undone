@@ -1,7 +1,0 @@
-$ python3 -m compileall -q django/db/migrations/loader.py django/db/migrations/questioner.py django/db/migrations/writer.py tests/migrations/test_loader.py
-exit 0
-Can't list 'django/db/migrations/loader.py'
-Can't list 'django/db/migrations/questioner.py'
-Can't list 'django/db/migrations/writer.py'
-Can't list 'tests/migrations/test_loader.py'
-

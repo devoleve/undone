@@ -1,0 +1,2 @@
+ Library/Homebrew/extend/os/mac/keg_relocate.rb | 1 +
+ 1 file changed, 1 insertion(+)

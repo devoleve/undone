@@ -1,4 +1,0 @@
-10	0	django/core/handlers/wsgi.py
-17	0	django/http/request.py
-0	2	django/http/response.py
-15	0	tests/requests/tests.py

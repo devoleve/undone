@@ -1,2 +1,0 @@
- django/contrib/gis/geos/linestring.py | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)

@@ -6,58 +6,76 @@ Drawn from `sampling/screened.jsonl` by `sampling/sample.py` with seed `20261220
 | | |
 |---|---|
 | target (SOP-1 1.4, amended to 150) | 150 |
-| eligible cases in the frame | 151 |
-| drawn | **113** |
-| repository cap (20% of the sample) | 22 per repository |
-| repositories represented | 9 |
+| eligible cases in the frame | 181 |
+| drawn | **147** |
+| repository cap (20% of the sample) | 29 per repository |
+| repositories represented | 11 |
 
-## Why 113 and not 150
+## Why 147 and not 150
 
 SOP-1 asks for a target size and for no repository to supply more than 20% of the final
-sample. This frame cannot satisfy both: `django/django` supplies 60 of the 151 eligible
-cases, and capping it at 20% of 150 leaves the sample short. The cap is the rule that
-protects the result, so the cap wins and the shortfall is recorded here rather than
-hidden by over-drawing django.
+sample. On this frame the cap binds before the target does. Every repository that is not
+at the cap has been drawn dry:
 
-The fix is a wider frame, not a smaller cap: two more repositories are cloned in
-`repos/` (`spring-projects/spring-boot`, `rails/rails`) and their candidate scans exceed
-the time box this sample was drawn in. Scanning them and re-running this script is the
-next step, and it is what takes the sample to 150.
+| repository | eligible | drawn | at the cap? |
+|---|---|---|---|
+| spring-projects/spring-boot | 50 | 29 | yes |
+| rails/rails | 42 | 29 | yes |
+| Homebrew/brew | 20 | 20 | no, exhausted |
+| django/django | 15 | 15 | no, exhausted |
+| pytest-dev/pytest | 13 | 13 | no, exhausted |
+| prometheus/prometheus | 11 | 11 | no, exhausted |
+| vuejs/core | 8 | 8 | no, exhausted |
+| clap-rs/clap | 8 | 8 | no, exhausted |
+| tokio-rs/tokio | 6 | 6 | no, exhausted |
+| fastlane/fastlane | 5 | 5 | no, exhausted |
+| cli/cli | 3 | 3 | no, exhausted |
+
+The only repositories with cases left over are the ones the cap stopped, so 147 is the
+largest sample this frame can supply without breaking 1.2. Reaching 150 needs more
+repositories in the frame, not a looser cap.
+
+Two more are named in `sampling/repos.csv` and were not drawn on: `microsoft/TypeScript`
+did not clone inside the time box, and `laravel/framework` cloned but its candidate scan
+did not finish. Both are the next addition, not a redesign.
 
 ## What is in it
 
 | repository | cases |
 |---|---|
-| django/django | 22 |
-| fastlane/fastlane | 22 |
-| prometheus/prometheus | 20 |
-| pytest-dev/pytest | 20 |
-| vuejs/core | 9 |
+| rails/rails | 29 |
+| spring-projects/spring-boot | 29 |
+| Homebrew/brew | 20 |
+| django/django | 15 |
+| pytest-dev/pytest | 13 |
+| prometheus/prometheus | 11 |
 | clap-rs/clap | 8 |
-| tokio-rs/tokio | 8 |
+| vuejs/core | 8 |
+| tokio-rs/tokio | 6 |
+| fastlane/fastlane | 5 |
 | cli/cli | 3 |
-| gin-gonic/gin | 1 |
 
 | language | cases |
 |---|---|
-| Python | 42 |
-| Go | 24 |
-| Ruby | 22 |
-| Rust | 16 |
-| TypeScript | 9 |
+| Ruby | 54 |
+| Java | 29 |
+| Python | 28 |
+| Rust | 14 |
+| Go | 14 |
+| TypeScript | 8 |
 
 | era | cases |
 |---|---|
-| pre-2022 | 74 |
-| 2022+ | 39 |
+| 2022+ | 92 |
+| pre-2022 | 55 |
 
 Screening outcomes over the whole frame:
 
 | rule | cases | meaning |
 |---|---|---|
-| eligible | 151 | a source change, a stated reason, no bot |
-| X4 | 126 | the reverted commit touched no source file |
-| X5 | 184 | the revert gives no reason beyond the mechanical line |
+| eligible | 181 | a source change, a stated reason, no bot |
+| X4 | 312 | the reverted commit touched no source file |
+| X5 | 230 | the revert gives no reason beyond the mechanical line |
 | X6 | 0 | the revert is a bot's |
 
 Cases whose revert was itself reverted later are flagged in `screened.jsonl` (`revert_itself_reverted`), not excluded, per SOP-1 X3.

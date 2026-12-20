@@ -1,0 +1,32 @@
+{
+ "case_id": "rev-Homebrew_brew-504dfa84",
+ "repo": "Homebrew/brew",
+ "bad_sha": "fc7462acd5ffb7cc393d2b56b989e96112ade896",
+ "revert_sha": "504dfa84944500c807d0e7e3774dc75f7bb91e4f",
+ "meta": [
+  "fc7462acd5ffb7cc393d2b56b989e96112ade896",
+  "2021-12-20",
+  "remove on_os from formula"
+ ],
+ "changed_paths": [
+  "Library/Homebrew/formula.rb",
+  "Library/Homebrew/test/formula_spec.rb"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "5d32ccb979ee65cefc20aa4a720558644741ba95",
+   "head": "f629e4d96a56b10d8e2f77ddf1095d03bec35b9f"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 2
+  }
+ },
+ "built_at": "2026-12-20T23:02:54"
+}

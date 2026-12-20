@@ -1,0 +1,5 @@
+ Library/Homebrew/brew.sh       | 11 -----------
+ Library/Homebrew/env_config.rb |  3 +--
+ docs/Manpage.md                |  2 +-
+ manpages/brew.1                |  2 +-
+ 4 files changed, 3 insertions(+), 15 deletions(-)

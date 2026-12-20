@@ -101,16 +101,26 @@ def main():
         "## Why %d and not %d" % (len(sample), args.target),
         "",
         "SOP-1 asks for a target size and for no repository to supply more than 20% of the final",
-        "sample. This frame cannot satisfy both: `django/django` supplies %d of the %d eligible"
-        % (counts.get("django/django", 0), len(eligible)),
-        "cases, and capping it at 20% of 150 leaves the sample short. The cap is the rule that",
-        "protects the result, so the cap wins and the shortfall is recorded here rather than",
-        "hidden by over-drawing django.",
+        "sample. On this frame the cap binds before the target does. Every repository that is not",
+        "at the cap has been drawn dry:",
         "",
-        "The fix is a wider frame, not a smaller cap: two more repositories are cloned in",
-        "`repos/` (`spring-projects/spring-boot`, `rails/rails`) and their candidate scans exceed",
-        "the time box this sample was drawn in. Scanning them and re-running this script is the",
-        "next step, and it is what takes the sample to 150.",
+        "| repository | eligible | drawn | at the cap? |",
+        "|---|---|---|---|",
+    ]
+    for repo, c in sorted(counts.items(), key=lambda kv: -kv[1]):
+        got = by_repo_s.get(repo, 0)
+        lines.append("| %s | %d | %d | %s |" % (repo, c, got, "yes" if got >= cap else "no, exhausted"))
+    lines += [
+        "",
+        "The only repositories with cases left over are the ones the cap stopped, so %d is the"
+        % len(sample),
+        "largest sample this frame can supply without breaking 1.2. Reaching %d needs more"
+        % args.target,
+        "repositories in the frame, not a looser cap.",
+        "",
+        "Two more are named in `sampling/repos.csv` and were not drawn on: `microsoft/TypeScript`",
+        "did not clone inside the time box, and `laravel/framework` cloned but its candidate scan",
+        "did not finish. Both are the next addition, not a redesign.",
         "",
         "## What is in it",
         "",

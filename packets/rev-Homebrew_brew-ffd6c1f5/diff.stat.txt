@@ -1,0 +1,7 @@
+ Library/Homebrew/cleanup.rb                             |  6 +++++-
+ Library/Homebrew/cmd/uninstall.rb                       |  6 +++++-
+ Library/Homebrew/env_config.rb                          | 11 +++++------
+ Library/Homebrew/sorbet/rbi/dsl/homebrew/env_config.rbi |  3 +++
+ docs/Manpage.md                                         | 11 +++++------
+ manpages/brew.1                                         |  6 +++---
+ 6 files changed, 26 insertions(+), 17 deletions(-)

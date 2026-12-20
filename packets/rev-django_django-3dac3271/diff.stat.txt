@@ -1,7 +1,0 @@
- django/db/backends/base/schema.py       |   4 +-
- django/db/backends/postgresql/schema.py |  38 ++++--
- tests/migrations/test_base.py           |   2 +-
- tests/migrations/test_operations.py     |  47 +++++++
- tests/schema/models.py                  |  14 +++
- tests/schema/tests.py                   | 211 ++++++++++++++++++++++++++++++++
- 6 files changed, 305 insertions(+), 11 deletions(-)

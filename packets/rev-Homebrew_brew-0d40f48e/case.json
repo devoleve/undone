@@ -1,0 +1,33 @@
+{
+ "case_id": "rev-Homebrew_brew-0d40f48e",
+ "repo": "Homebrew/brew",
+ "bad_sha": "68dbf12220f9a52ddf5ca5eb3aa1b356aa42da3a",
+ "revert_sha": "0d40f48e8d9c989695de7a94a8adaee3ad0150b3",
+ "meta": [
+  "68dbf12220f9a52ddf5ca5eb3aa1b356aa42da3a",
+  "2025-06-23",
+  "Revert \"Make some of the `bundle` commands Sorbet `typed: true`\""
+ ],
+ "changed_paths": [
+  "Library/Homebrew/bundle/brew_dumper.rb",
+  "Library/Homebrew/bundle/checker.rb",
+  "Library/Homebrew/sorbet/rbi/dsl/homebrew/bundle/brew_dumper.rbi"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "b95eeab470c3aa146c6539b47b0783b2999dc948",
+   "head": "f629e4d96a56b10d8e2f77ddf1095d03bec35b9f"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 3
+  }
+ },
+ "built_at": "2026-12-20T23:02:49"
+}
