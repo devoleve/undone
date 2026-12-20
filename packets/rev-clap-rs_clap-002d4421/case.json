@@ -1,0 +1,35 @@
+{
+ "case_id": "rev-clap-rs_clap-002d4421",
+ "repo": "clap-rs/clap",
+ "bad_sha": "50f4018dcfb1f33cb092780e27f14bfed5b0ed2c",
+ "revert_sha": "002d4421e57b35b9284fa32382d0d6a0f458e179",
+ "meta": [
+  "50f4018dcfb1f33cb092780e27f14bfed5b0ed2c",
+  "2022-06-02",
+  "fix(parser): Don't treat missing values as missing args"
+ ],
+ "changed_paths": [
+  "src/parser/error.rs",
+  "src/parser/matches/arg_matches.rs",
+  "tests/builder/env.rs",
+  "tests/builder/groups.rs",
+  "tests/builder/ignore_errors.rs"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "ba91fa368e075395538594c277b546174dfb2e1b",
+   "head": "275db34ea9ac56b0f07bba784ab77a535bb492cc"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 5
+  }
+ },
+ "built_at": "2026-12-20T19:54:24"
+}

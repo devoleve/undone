@@ -1,0 +1,7 @@
+ django/db/migrations/loader.py     |  6 ++++--
+ django/db/migrations/questioner.py |  2 +-
+ django/db/migrations/writer.py     |  2 +-
+ docs/ref/settings.txt              | 11 +++++++++++
+ docs/releases/1.10.txt             |  3 +++
+ tests/migrations/test_loader.py    | 19 ++++++++++++++++++-
+ 6 files changed, 38 insertions(+), 5 deletions(-)

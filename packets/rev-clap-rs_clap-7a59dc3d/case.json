@@ -1,0 +1,41 @@
+{
+ "case_id": "rev-clap-rs_clap-7a59dc3d",
+ "repo": "clap-rs/clap",
+ "bad_sha": "6898fbde334a46185d07bb40f51e4160ff67963f",
+ "revert_sha": "7a59dc3da43ded3e41bd69d71b8a1fb3a1129408",
+ "meta": [
+  "6898fbde334a46185d07bb40f51e4160ff67963f",
+  "2020-06-20",
+  "Automatically read license field from Cargo.toml"
+ ],
+ "changed_paths": [
+  "examples/01a_quick_example.rs",
+  "examples/01b_quick_example.rs",
+  "examples/01c_quick_example.rs",
+  "examples/02_apps.rs",
+  "examples/04_using_matches.rs",
+  "examples/08_subcommands.rs",
+  "examples/18_builder_macro.rs",
+  "examples/20_subcommands.rs",
+  "examples/21_aliases.rs",
+  "src/build/app/mod.rs",
+  "src/macros.rs"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "8250d639ef992f3badde98548194ae9f01d58796",
+   "head": "275db34ea9ac56b0f07bba784ab77a535bb492cc"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 11
+  }
+ },
+ "built_at": "2026-12-20T19:54:30"
+}

@@ -1,0 +1,107 @@
+diff --git a/src/build/arg/mod.rs b/src/build/arg/mod.rs
+index 813b097b..385aa6b7 100644
+--- a/src/build/arg/mod.rs
++++ b/src/build/arg/mod.rs
+@@ -1044,6 +1044,8 @@ impl<'help> Arg<'help> {
+     ///
+     /// **NOTE** [`Arg::exclusive(true)`] allows specifying an argument which conflicts with every other argument.
+     ///
++    /// **NOTE:** An argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -1094,6 +1096,8 @@ impl<'help> Arg<'help> {
+     ///
+     /// **NOTE:** [`Arg::exclusive(true)`] allows specifying an argument which conflicts with every other argument.
+     ///
++    /// **NOTE:** An argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -1327,6 +1331,8 @@ impl<'help> Arg<'help> {
+     ///
+     /// **NOTE:** [Conflicting] rules and [override] rules take precedence over being required
+     ///
++    /// **NOTE:** This argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -1388,6 +1394,8 @@ impl<'help> Arg<'help> {
+     /// if this arg (`self`) is present and its value equals to `val`.
+     /// If it does, `another_arg` will be marked as required.
+     ///
++    /// **NOTE:** This argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -1509,6 +1517,8 @@ impl<'help> Arg<'help> {
+     /// Allows specifying that this argument is [required] only if the specified
+     /// `arg` is present at runtime and its value equals `val`.
+     ///
++    /// **NOTE:** This argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -1785,6 +1795,8 @@ impl<'help> Arg<'help> {
+     /// **NOTE:** [Conflicting] rules and [override] rules take precedence over being required
+     /// by default.
+     ///
++    /// **NOTE:** This argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+diff --git a/src/build/arg_group.rs b/src/build/arg_group.rs
+index 809441c5..83d4ad11 100644
+--- a/src/build/arg_group.rs
++++ b/src/build/arg_group.rs
+@@ -249,6 +249,8 @@ impl<'help> ArgGroup<'help> {
+     /// Use of more than one arg is an error." Vice setting `ArgGroup::multiple(true)` which
+     /// states, '*At least* one arg from this group must be used. Using multiple is OK."
+     ///
++    /// **NOTE:** An argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -284,6 +286,8 @@ impl<'help> ArgGroup<'help> {
+     ///
+     /// **NOTE:** The name provided may be an argument, or group name
+     ///
++    /// **NOTE:** An argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -319,6 +323,8 @@ impl<'help> ArgGroup<'help> {
+     ///
+     /// **NOTE:** The names provided may be an argument, or group name
+     ///
++    /// **NOTE:** An argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -357,6 +363,8 @@ impl<'help> ArgGroup<'help> {
+     ///
+     /// **NOTE:** The name provided may be an argument, or group name
+     ///
++    /// **NOTE:** An argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust
+@@ -389,6 +397,8 @@ impl<'help> ArgGroup<'help> {
+     ///
+     /// **NOTE:** The names provided may be an argument, or group name
+     ///
++    /// **NOTE:** An argument is considered present when there is a [`Arg::default_value`]
++    ///
+     /// # Examples
+     ///
+     /// ```rust

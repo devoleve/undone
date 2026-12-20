@@ -1,0 +1,7 @@
+ src/build/app/mod.rs             | 10 ++++++++--
+ src/parse/arg_matcher.rs         |  7 +++----
+ src/parse/arg_predicate.rs       |  4 ++++
+ src/parse/matches/matched_arg.rs | 14 ++++++--------
+ src/parse/mod.rs                 |  2 ++
+ src/parse/validator.rs           | 20 +++++++++++---------
+ 6 files changed, 34 insertions(+), 23 deletions(-)

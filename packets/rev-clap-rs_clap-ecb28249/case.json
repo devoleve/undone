@@ -1,0 +1,33 @@
+{
+ "case_id": "rev-clap-rs_clap-ecb28249",
+ "repo": "clap-rs/clap",
+ "bad_sha": "78e41f66665f89ceea5975ab6320cfd4524122f2",
+ "revert_sha": "ecb282491a08fa0b3a16be16a8b1942c6cbae622",
+ "meta": [
+  "78e41f66665f89ceea5975ab6320cfd4524122f2",
+  "2025-03-30",
+  "feat(help): Only print short when required"
+ ],
+ "changed_paths": [
+  "clap_builder/src/output/help_template.rs",
+  "examples/find.md",
+  "tests/builder/help.rs"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "139caf746c4306ab1b97320113e63aaabb03ae8b",
+   "head": "275db34ea9ac56b0f07bba784ab77a535bb492cc"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 3
+  }
+ },
+ "built_at": "2026-12-20T19:54:40"
+}

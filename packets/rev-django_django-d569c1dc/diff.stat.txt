@@ -1,0 +1,4 @@
+ django/contrib/admin/views/main.py | 23 ++++++------
+ docs/releases/3.2.1.txt            |  6 ++++
+ tests/admin_changelist/tests.py    | 73 +++++++++++++++++++++++++++-----------
+ 3 files changed, 70 insertions(+), 32 deletions(-)

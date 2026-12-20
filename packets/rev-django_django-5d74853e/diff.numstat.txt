@@ -1,0 +1,4 @@
+35	13	django/contrib/auth/forms.py
+28	1	django/contrib/auth/hashers.py
+82	3	django/contrib/auth/tests/test_hashers.py
+8	0	docs/releases/1.7.txt

@@ -1,0 +1,12 @@
+ examples/01a_quick_example.rs |  1 +
+ examples/01b_quick_example.rs |  1 +
+ examples/01c_quick_example.rs |  1 +
+ examples/02_apps.rs           |  1 +
+ examples/04_using_matches.rs  |  1 +
+ examples/08_subcommands.rs    |  1 +
+ examples/18_builder_macro.rs  |  1 +
+ examples/20_subcommands.rs    |  1 +
+ examples/21_aliases.rs        |  1 +
+ src/build/app/mod.rs          | 22 ++++++++++++++++++++++
+ src/macros.rs                 | 33 +++++++++++++++++++++++++++++++++
+ 11 files changed, 64 insertions(+)

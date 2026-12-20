@@ -1,0 +1,74 @@
+{
+ "case_id": "rev-cli_cli-2cefb9fa",
+ "repo": "cli/cli",
+ "bad_sha": "57fbe4f317ca7d0849eeeedb16c1abc21a81913b",
+ "revert_sha": "2cefb9fa591893cd677a88ef81186329c21272f2",
+ "meta": [
+  "57fbe4f317ca7d0849eeeedb16c1abc21a81913b",
+  "2022-10-19",
+  "Refactor to use new git client (#6447)"
+ ],
+ "changed_paths": [
+  "context/context.go",
+  "git/client.go",
+  "git/client_test.go",
+  "git/git.go",
+  "internal/run/run.go",
+  "pkg/cmd/auth/login/login.go",
+  "pkg/cmd/auth/login/login_test.go",
+  "pkg/cmd/auth/refresh/refresh.go",
+  "pkg/cmd/auth/refresh/refresh_test.go",
+  "pkg/cmd/auth/setupgit/setupgit.go",
+  "pkg/cmd/auth/shared/git_credential.go",
+  "pkg/cmd/auth/shared/git_credential_test.go",
+  "pkg/cmd/auth/shared/login_flow.go",
+  "pkg/cmd/browse/browse.go",
+  "pkg/cmd/browse/browse_test.go",
+  "pkg/cmd/extension/manager.go",
+  "pkg/cmd/factory/default.go",
+  "pkg/cmd/gist/clone/clone.go",
+  "pkg/cmd/gist/clone/clone_test.go",
+  "pkg/cmd/pr/checkout/checkout.go",
+  "pkg/cmd/pr/checkout/checkout_test.go",
+  "pkg/cmd/pr/close/close.go",
+  "pkg/cmd/pr/close/close_test.go",
+  "pkg/cmd/pr/create/create.go",
+  "pkg/cmd/pr/create/create_test.go",
+  "pkg/cmd/pr/merge/merge.go",
+  "pkg/cmd/pr/merge/merge_test.go",
+  "pkg/cmd/pr/shared/finder.go",
+  "pkg/cmd/pr/shared/survey.go",
+  "pkg/cmd/pr/shared/templates.go",
+  "pkg/cmd/pr/status/status.go",
+  "pkg/cmd/pr/status/status_test.go",
+  "pkg/cmd/release/create/create.go",
+  "pkg/cmd/release/create/create_test.go",
+  "pkg/cmd/repo/clone/clone.go",
+  "pkg/cmd/repo/clone/clone_test.go",
+  "pkg/cmd/repo/create/create.go",
+  "pkg/cmd/repo/create/create_test.go",
+  "pkg/cmd/repo/fork/fork.go",
+  "pkg/cmd/repo/fork/fork_test.go",
+  "pkg/cmd/repo/rename/rename.go",
+  "pkg/cmd/repo/rename/rename_test.go",
+  "pkg/cmd/repo/sync/git.go",
+  "pkg/cmd/repo/sync/sync.go"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "1845d80cae2f3d515fa864c42e823ca126461767",
+   "head": "c74e78b8edd6d50cc41e4db2be4865513e43ee9b"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 44
+  }
+ },
+ "built_at": "2026-12-20T19:54:44"
+}

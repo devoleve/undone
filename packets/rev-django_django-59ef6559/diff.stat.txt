@@ -1,0 +1,4 @@
+ django/contrib/gis/geos/libgeos.py               | 46 +++++++++---
+ django/contrib/gis/geos/prototypes/threadsafe.py | 93 ------------------------
+ tests/gis_tests/geos_tests/test_geos.py          | 45 +++++++++++-
+ 3 files changed, 80 insertions(+), 104 deletions(-)

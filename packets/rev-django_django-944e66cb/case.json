@@ -1,0 +1,36 @@
+{
+ "case_id": "rev-django_django-944e66cb",
+ "repo": "django/django",
+ "bad_sha": "157d7f1f1de4705daddebb77f21bd7097a74513d",
+ "revert_sha": "944e66cb1db6614ef0644b9030dd1d75e950767c",
+ "meta": [
+  "157d7f1f1de4705daddebb77f21bd7097a74513d",
+  "2016-03-22",
+  "Fixed #25388 -- Added an option to allow disabling of migrations during test database creation"
+ ],
+ "changed_paths": [
+  "django/db/migrations/loader.py",
+  "django/db/migrations/questioner.py",
+  "django/db/migrations/writer.py",
+  "docs/ref/settings.txt",
+  "docs/releases/1.10.txt",
+  "tests/migrations/test_loader.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "08f665558baaee3f4f4046c553d54bce12994245",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 6
+  }
+ },
+ "built_at": "2026-12-20T19:55:20"
+}

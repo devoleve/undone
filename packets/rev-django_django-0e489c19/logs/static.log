@@ -1,0 +1,5 @@
+$ python3 -m compileall -q django/db/models/options.py tests/model_meta/tests.py
+exit 0
+Can't list 'django/db/models/options.py'
+Can't list 'tests/model_meta/tests.py'
+

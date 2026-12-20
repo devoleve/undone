@@ -1,0 +1,5 @@
+$ python3 -m compileall -q django/conf/__init__.py django/conf/global_settings.py tests/admin_scripts/tests.py tests/settings_tests/tests.py
+exit 0
+Can't list 'tests/admin_scripts/tests.py'
+Can't list 'tests/settings_tests/tests.py'
+

@@ -1,0 +1,33 @@
+{
+ "case_id": "rev-django_django-d569c1dc",
+ "repo": "django/django",
+ "bad_sha": "187118203197801c6cb72dc8b06b714b23b6dd3d",
+ "revert_sha": "d569c1dcfeb26ca9ee391e5dfeadedf2b5ed4253",
+ "meta": [
+  "187118203197801c6cb72dc8b06b714b23b6dd3d",
+  "2021-04-26",
+  "Fixed #32682 -- Made admin changelist use Exists() instead of distinct() for preventing duplicates."
+ ],
+ "changed_paths": [
+  "django/contrib/admin/views/main.py",
+  "docs/releases/3.2.1.txt",
+  "tests/admin_changelist/tests.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "f70dbe0a712c141367bf1c7c4fc74115c864b52a",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 3
+  }
+ },
+ "built_at": "2026-12-20T19:55:24"
+}

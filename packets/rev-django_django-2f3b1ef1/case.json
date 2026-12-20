@@ -1,0 +1,33 @@
+{
+ "case_id": "rev-django_django-2f3b1ef1",
+ "repo": "django/django",
+ "bad_sha": "8afdd2bda1063a737bca7e3ecfa41bbbaf03c161",
+ "revert_sha": "2f3b1ef1235c500019a1dc6de44cc15b1389fd53",
+ "meta": [
+  "8afdd2bda1063a737bca7e3ecfa41bbbaf03c161",
+  "2026-11-23",
+  "Fixed #37536, Refs #36593 -- Skipped deferred foreign keys in automatic admin changelist joins."
+ ],
+ "changed_paths": [
+  "django/contrib/admin/views/main.py",
+  "docs/releases/6.1.4.txt",
+  "tests/admin_changelist/tests.py"
+ ],
+ "requires_python": ">= 3.12",
+ "local_python": "3.10.12",
+ "env_note": "project requires >= 3.12, this machine has 3.10.12; the suite may not run",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "2108278234e65f198b1f3a44b14ac1b1258828af",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 3
+  }
+ },
+ "built_at": "2026-12-20T19:54:57"
+}

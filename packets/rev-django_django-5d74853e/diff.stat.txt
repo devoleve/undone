@@ -1,0 +1,5 @@
+ django/contrib/auth/forms.py              | 48 ++++++++++++-----
+ django/contrib/auth/hashers.py            | 29 ++++++++++-
+ django/contrib/auth/tests/test_hashers.py | 85 +++++++++++++++++++++++++++++--
+ docs/releases/1.7.txt                     |  8 +++
+ 4 files changed, 153 insertions(+), 17 deletions(-)

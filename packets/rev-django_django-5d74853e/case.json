@@ -1,0 +1,34 @@
+{
+ "case_id": "rev-django_django-5d74853e",
+ "repo": "django/django",
+ "bad_sha": "aae5a96d5754ad34e48b7f673ef2411a3bbc1015",
+ "revert_sha": "5d74853e156105ea02a41f4731346dbe272c2412",
+ "meta": [
+  "aae5a96d5754ad34e48b7f673ef2411a3bbc1015",
+  "2013-09-15",
+  "Ensure that passwords are never long enough for a DoS."
+ ],
+ "changed_paths": [
+  "django/contrib/auth/forms.py",
+  "django/contrib/auth/hashers.py",
+  "django/contrib/auth/tests/test_hashers.py",
+  "docs/releases/1.7.txt"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "36dd4a8d23f361edbb2c1346153d7334e4cd5603",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 4
+  }
+ },
+ "built_at": "2026-12-20T19:55:07"
+}

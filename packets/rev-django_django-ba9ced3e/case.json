@@ -1,0 +1,38 @@
+{
+ "case_id": "rev-django_django-ba9ced3e",
+ "repo": "django/django",
+ "bad_sha": "91e21836f667c784a8a63ab1f18d81f553e679cb",
+ "revert_sha": "ba9ced3e9a643a05bc521f0a2e6d02e3569de374",
+ "meta": [
+  "91e21836f667c784a8a63ab1f18d81f553e679cb",
+  "2021-01-04",
+  "Fixed #32319 -- Added ES module support to ManifestStaticFilesStorage."
+ ],
+ "changed_paths": [
+  "django/contrib/staticfiles/storage.py",
+  "docs/ref/contrib/staticfiles.txt",
+  "docs/releases/4.0.txt",
+  "tests/staticfiles_tests/project/documents/absolute_root.js",
+  "tests/staticfiles_tests/project/documents/cached/module.js",
+  "tests/staticfiles_tests/project/documents/cached/module_test.js",
+  "tests/staticfiles_tests/project/documents/nested/js/nested.js",
+  "tests/staticfiles_tests/test_storage.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "cb781866791924e0003bf2151eb9dc7a04c89096",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 8
+  }
+ },
+ "built_at": "2026-12-20T19:55:23"
+}

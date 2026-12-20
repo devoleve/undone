@@ -1,0 +1,31 @@
+{
+ "case_id": "rev-django_django-8121860b",
+ "repo": "django/django",
+ "bad_sha": "6fa9fa91a5fcb228b3c385b35a2018b3821a447a",
+ "revert_sha": "8121860be4b9379d107959290e5748bbaf6de1fe",
+ "meta": [
+  "6fa9fa91a5fcb228b3c385b35a2018b3821a447a",
+  "2014-10-03",
+  "Improved AppRegistryNotReady message."
+ ],
+ "changed_paths": [
+  "django/apps/registry.py"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "f7cdacf7e49a049983e963a8e61ffcdceb9d9d87",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T19:55:14"
+}

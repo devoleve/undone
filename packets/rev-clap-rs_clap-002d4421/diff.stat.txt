@@ -1,0 +1,6 @@
+ src/parser/error.rs               |  8 ++++++++
+ src/parser/matches/arg_matches.rs |  7 +++++--
+ tests/builder/env.rs              |  5 ++++-
+ tests/builder/groups.rs           |  5 ++++-
+ tests/builder/ignore_errors.rs    | 15 ++++++++++++---
+ 5 files changed, 33 insertions(+), 7 deletions(-)

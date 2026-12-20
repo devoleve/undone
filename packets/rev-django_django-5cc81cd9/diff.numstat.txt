@@ -1,0 +1,5 @@
+8	3	django/conf/__init__.py
+0	5	django/conf/global_settings.py
+8	2	docs/ref/settings.txt
+11	2	tests/admin_scripts/tests.py
+13	1	tests/settings_tests/tests.py

@@ -1,0 +1,7 @@
+ src/build/app/mod.rs   |  4 +---
+ src/build/arg/mod.rs   |  4 +---
+ src/build/arg_group.rs |  4 +---
+ src/build/mod.rs       |  1 -
+ src/lib.rs             |  5 ++---
+ src/macros.rs          | 52 +++++++++++++++-----------------------------------
+ 6 files changed, 20 insertions(+), 50 deletions(-)

@@ -1,0 +1,31 @@
+{
+ "case_id": "rev-cli_cli-052d6588",
+ "repo": "cli/cli",
+ "bad_sha": "682c15d52c387e4af9d065ce8c536a45f813a6a7",
+ "revert_sha": "052d6588eaa505b500fc40614aa56cdb9d99b366",
+ "meta": [
+  "682c15d52c387e4af9d065ce8c536a45f813a6a7",
+  "2021-06-17",
+  "Whitespace"
+ ],
+ "changed_paths": [
+  "pkg/cmd/actions/actions.go"
+ ],
+ "requires_python": "",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "dc98ba56a2bf47c951002978331d8d29a041fcdf",
+   "head": "c74e78b8edd6d50cc41e4db2be4865513e43ee9b"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 1
+  }
+ },
+ "built_at": "2026-12-20T19:54:42"
+}

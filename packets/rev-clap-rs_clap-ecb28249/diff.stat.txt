@@ -1,0 +1,4 @@
+ clap_builder/src/output/help_template.rs | 30 ++++++++++++++++++++++++------
+ examples/find.md                         |  6 +++---
+ tests/builder/help.rs                    |  2 +-
+ 3 files changed, 28 insertions(+), 10 deletions(-)

@@ -1,0 +1,36 @@
+{
+ "case_id": "rev-django_django-3dac3271",
+ "repo": "django/django",
+ "bad_sha": "9cf9c796be8dd53bc3b11355ff39d65c81d7be6d",
+ "revert_sha": "3dac3271d286f2790780e89d31ddbb7197f8defa",
+ "meta": [
+  "9cf9c796be8dd53bc3b11355ff39d65c81d7be6d",
+  "2024-02-01",
+  "Fixed #28646 -- Prevented duplicate index when unique is set to True on PostgreSQL."
+ ],
+ "changed_paths": [
+  "django/db/backends/base/schema.py",
+  "django/db/backends/postgresql/schema.py",
+  "tests/migrations/test_base.py",
+  "tests/migrations/test_operations.py",
+  "tests/schema/models.py",
+  "tests/schema/tests.py"
+ ],
+ "requires_python": ">= 3.10",
+ "local_python": "3.10.12",
+ "env_note": "",
+ "steps": {
+  "checkout": {
+   "exit": 0,
+   "tree": "3d5e2c2a4bd8cdac02f079b2a62135e575f19687",
+   "head": "75c356457b9c742933124e6dc2eb7422135c5c30"
+  },
+  "suite": {
+   "skipped": true
+  },
+  "static": {
+   "paths": 6
+  }
+ },
+ "built_at": "2026-12-20T19:55:01"
+}

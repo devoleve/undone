@@ -1,0 +1,9 @@
+$ python3 -m compileall -q django/db/backends/base/schema.py django/db/backends/postgresql/schema.py tests/migrations/test_base.py tests/migrations/test_operations.py tests/schema/models.py tests/schema/tests.py
+exit 0
+Can't list 'django/db/backends/base/schema.py'
+Can't list 'django/db/backends/postgresql/schema.py'
+Can't list 'tests/migrations/test_base.py'
+Can't list 'tests/migrations/test_operations.py'
+Can't list 'tests/schema/models.py'
+Can't list 'tests/schema/tests.py'
+

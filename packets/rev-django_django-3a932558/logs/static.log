@@ -1,0 +1,4 @@
+$ python3 -m compileall -q django/db/backends/oracle/base.py
+exit 0
+Can't list 'django/db/backends/oracle/base.py'
+

@@ -1,0 +1,3 @@
+36	10	django/contrib/gis/geos/libgeos.py
+0	93	django/contrib/gis/geos/prototypes/threadsafe.py
+44	1	tests/gis_tests/geos_tests/test_geos.py
