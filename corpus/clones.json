@@ -1,0 +1,64 @@
+{
+ "cloned_on": "2026-12-20",
+ "repos": [
+  {
+   "repo": "EleutherAI/lm-evaluation-harness",
+   "head_sha": "2b2c5eab4806f2f54d4131289a6eadb01eb50d69",
+   "head_date": "2026-12-18"
+  },
+  {
+   "repo": "confident-ai/deepeval",
+   "head_sha": "aefa74102d0f865919349aff45f8bc67bf97c98b",
+   "head_date": "2026-12-15"
+  },
+  {
+   "repo": "encode/httpx",
+   "head_sha": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+   "head_date": "2026-11-26"
+  },
+  {
+   "repo": "jlowin/fastmcp",
+   "error": "0"
+  },
+  {
+   "repo": "modelcontextprotocol/python-sdk",
+   "head_sha": "cd8cbdc11b0e4cde4e893850a42bc91c776c012b",
+   "head_date": "2026-12-19"
+  },
+  {
+   "repo": "openai/evals",
+   "head_sha": "8eac7a7de5215c907fbddc30efdaf316913eccdd",
+   "head_date": "2026-04-14"
+  },
+  {
+   "repo": "openai/openai-python",
+   "head_sha": "0f1856bcae86860967a1025f242cc92c9aae57e5",
+   "head_date": "2026-12-20"
+  },
+  {
+   "repo": "pallets/flask",
+   "head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
+   "head_date": "2026-10-30"
+  },
+  {
+   "repo": "phanindrasai27/trueline",
+   "head_sha": "0651a8f768e58806ff0b51d82ccc9acdfc3ed428",
+   "head_date": "2026-12-20"
+  },
+  {
+   "repo": "pydantic/pydantic",
+   "head_sha": "779f9c03144d2732b0d7ec792b6a6507525ae098",
+   "head_date": "2026-12-18"
+  },
+  {
+   "repo": "pytest-dev/pytest",
+   "head_sha": "2ff92706a723ffaa2fd9ec1662ef97b94404888d",
+   "head_date": "2026-12-20"
+  },
+  {
+   "repo": "simonw/llm",
+   "head_sha": "57caccaf48cd7cac0db6b8c20d38d2d24bb1e077",
+   "head_date": "2026-12-14"
+  }
+ ]
+}
