@@ -1,0 +1,38 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "undone-mcp"
+version = "0.1.0"
+description = "MCP server for undone: 68 changes a project merged and then undid, plus 54 controls, served to any MCP client"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Phanindra Sai Bollarapu" }]
+keywords = ["mcp", "model-context-protocol", "benchmark", "code-review", "reverted-commits", "evaluation"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Software Development :: Quality Assurance",
+  "Intended Audience :: Developers",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/phanindrasai27/undone"
+Repository = "https://github.com/phanindrasai27/undone"
+
+[project.scripts]
+undone-mcp = "undone_mcp:main"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["corpus/mcp_server.py"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"corpus/mcp_server.py" = "undone_mcp.py"
+"fixtures/reverts.jsonl" = "undone_mcp_data/fixtures/reverts.jsonl"
+"fixtures/clean.jsonl" = "undone_mcp_data/fixtures/clean.jsonl"
+"fixtures/manifest.json" = "undone_mcp_data/fixtures/manifest.json"
+"fixtures/README.md" = "undone_mcp_data/fixtures/README.md"
+"docs/limits.md" = "undone_mcp_data/docs/limits.md"
