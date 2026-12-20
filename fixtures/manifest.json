@@ -1,0 +1,48 @@
+{
+ "corpus_version": "0.2.0",
+ "generated": "2026-12-20",
+ "classes": {
+  "reverted_change": 68,
+  "clean_change": 54
+ },
+ "tiers": {
+  "B": 60,
+  "A": 8
+ },
+ "catchable_by": {
+  "unknown": 60,
+  "suite_run": 3,
+  "downstream_suite": 1,
+  "none_not_a_defect": 3,
+  "static_check": 1
+ },
+ "repos": {
+  "EleutherAI/lm-evaluation-harness": 6,
+  "confident-ai/deepeval": 9,
+  "encode/httpx": 3,
+  "jlowin/fastmcp": 5,
+  "modelcontextprotocol/python-sdk": 1,
+  "openai/evals": 1,
+  "openai/openai-python": 3,
+  "pallets/flask": 2,
+  "pydantic/pydantic": 8,
+  "pytest-dev/pytest": 27,
+  "simonw/llm": 3
+ },
+ "repos_total": 11,
+ "clean_repos": {
+  "EleutherAI/lm-evaluation-harness": 6,
+  "encode/httpx": 6,
+  "modelcontextprotocol/python-sdk": 6,
+  "openai/evals": 6,
+  "openai/openai-python": 6,
+  "pallets/flask": 6,
+  "pydantic/pydantic": 6,
+  "pytest-dev/pytest": 6,
+  "simonw/llm": 6
+ },
+ "clean_date_range": [
+  "2013-06-09",
+  "2025-05-31"
+ ]
+}
