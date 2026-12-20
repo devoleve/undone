@@ -20,7 +20,7 @@ reversals.
 in their history. That is not proof they were correct, only that nobody undid them. A
 false-alarm rate computed on it is a floor.
 
-**The repositories are 11, and pytest is 29 of 68.** Python and TypeScript dominate. There
+**The repositories are 11, and pytest is 27 of 68.** Python and TypeScript dominate. There
 is no Go, Rust or Java repository in the set.
 
 **History can move.** Fixtures reference immutable commit shas, but a repository can be

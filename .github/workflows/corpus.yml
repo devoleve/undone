@@ -1,0 +1,55 @@
+name: corpus
+
+# The heavy job: clone the eleven repositories at their pinned shas, re-derive every fixture
+# from scratch, and fail if the numbers in the repository are not the numbers these commands
+# produce. This is what keeps the README re-executed rather than inherited.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Weekly, because the pins are upstream commits and a pin that no longer resolves is news
+    # even when nothing in this repository changed.
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: corpus-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rederive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Clone the eleven repositories at their pinned shas
+        run: python3 corpus/build.py --from-manifest
+      - name: Every fixture, re-derived from scratch
+        run: |
+          python3 corpus/verify.py | tee /tmp/verify.txt
+          grep -qx "68/68 revert fixtures verified" /tmp/verify.txt
+          grep -qx "54/54 clean fixtures verified" /tmp/verify.txt
+      - name: The verifier refuses to publish a number it could not check
+        run: |
+          mv repos/pytest-dev_pytest /tmp/moved-away
+          set +e
+          python3 corpus/verify.py > /tmp/refuse.txt 2>&1
+          code=$?
+          set -e
+          cat /tmp/refuse.txt
+          test "$code" -eq 2 || { echo "the verifier exited $code with a clone missing; it must refuse"; exit 1; }
+          grep -q "nothing can be verified" /tmp/refuse.txt
+          mv /tmp/moved-away repos/pytest-dev_pytest
+      - name: The scorers reproduce the committed matrix
+        run: |
+          python3 corpus/score.py
+          if ! git diff --exit-code -- results/; then
+            echo "results/ changed: the committed matrix is not the one these scorers produce"
+            exit 1
+          fi

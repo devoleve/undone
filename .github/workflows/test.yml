@@ -1,0 +1,52 @@
+name: test
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # The README as a stranger meets it: every command block, in a fresh virtualenv.
+  acceptance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: make acceptance
+        run: make acceptance
+
+  # The fast path on every supported interpreter: no network, no clones, seconds.
+  matrix:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.10", "3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: "The suite: the data, the server over stdio, the scoring, the page, the version"
+        run: make test
+      - name: "The server's own pass over all five tools"
+        run: make selftest
+      - name: The wheel serves the corpus from outside the repository
+        run: |
+          python -m pip install --upgrade build
+          python -m build --wheel
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/venv/bin/undone-mcp --version
+          /tmp/venv/bin/undone-mcp --selftest
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"corpus_stats","arguments":{}}}' \
+            | /tmp/venv/bin/undone-mcp | tail -1 | grep -q '"reverted_changes": 68'

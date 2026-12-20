@@ -1,0 +1,88 @@
+name: release
+
+# The build job runs on every tag and on demand: it builds the wheel and the sdist, checks the
+# metadata with twine, proves the sdist carries the fixtures, installs the wheel into a clean
+# environment and serves the corpus from it, then keeps the artifacts. That part needs nothing
+# from PyPI.
+#
+# The publish job is off unless dispatched with `publish: true`, because publishing needs a PyPI
+# trusted publisher configured for this repository and the `pypi` environment below, and that is
+# a click only the account owner can make (docs/releasing.md). A tag therefore produces a green
+# run with the artifacts attached, not a red one.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Upload to PyPI (needs the trusted publisher configured)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Build the sdist and the wheel
+        run: |
+          python -m pip install --upgrade build twine
+          python -m build
+      - name: Check the metadata
+        run: python -m twine check dist/*
+      - name: The version in the tag is the version in the artifacts
+        run: |
+          version=$(cat VERSION)
+          test -f "dist/undone_mcp-${version}-py3-none-any.whl" || {
+            ls dist; echo "no wheel for VERSION=$version"; exit 1; }
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            test "${GITHUB_REF_NAME}" = "v${version}" || {
+              echo "the tag ${GITHUB_REF_NAME} is not v${version}"; exit 1; }
+          fi
+      - name: The sdist carries the corpus and the docs a reader needs
+        run: |
+          python - <<'PY'
+          import glob, tarfile
+          names = tarfile.open(glob.glob("dist/*.tar.gz")[0]).getnames()
+          for need in ("fixtures/reverts.jsonl", "fixtures/clean.jsonl", "fixtures/manifest.json",
+                       "fixtures/README.md", "docs/limits.md", "VERSION", "README.md", "LICENSE"):
+              assert any(n.endswith(need) for n in names), "the sdist is missing " + need
+          print("sdist carries %d members" % len(names))
+          PY
+      - name: Install the wheel in a clean environment and serve the corpus from it
+        run: |
+          python -m venv /tmp/venv
+          /tmp/venv/bin/pip install dist/*.whl
+          cd /tmp
+          /tmp/venv/bin/undone-mcp --version
+          /tmp/venv/bin/undone-mcp --selftest
+          printf '%s\n' \
+            '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' \
+            '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"corpus_stats","arguments":{}}}' \
+            | /tmp/venv/bin/undone-mcp | tail -1 | grep -q '"reverted_changes": 68'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/*
+
+  publish:
+    needs: build
+    if: inputs.publish
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/p/undone-mcp
+    permissions:
+      id-token: write       # trusted publishing: no API token to store
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist
+      - uses: pypa/gh-action-pypi-publish@release/v1

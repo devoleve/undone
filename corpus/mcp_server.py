@@ -17,8 +17,32 @@ import urllib.error
 import urllib.request
 
 SERVER_NAME = "undone"
-SERVER_VERSION = "0.1.0"
 PROTOCOLS = ("2025-06-18", "2025-03-26", "2024-11-05")
+
+
+def _read_version():
+    """The version is the VERSION file, so it cannot drift from pyproject or CITATION.cff.
+
+    Read beside the repository root first, then beside an installed copy, then from the
+    package metadata, so `--version` answers the same number from a clone and from a wheel.
+    """
+    here = os.path.dirname(os.path.abspath(__file__))
+    for cand in (os.path.join(os.path.dirname(here), "VERSION"),
+                 os.path.join(here, "undone_mcp_data", "VERSION"),
+                 os.path.join(here, "VERSION")):
+        if os.path.isfile(cand):
+            with open(cand, encoding="utf-8") as fh:
+                text = fh.read().strip()
+            if text:
+                return text
+    try:
+        from importlib.metadata import version
+        return version("undone-mcp")
+    except Exception:            # not installed and no VERSION file: say so rather than guess
+        return "0.0.0+unknown"
+
+
+SERVER_VERSION = _read_version()
 CATCHABLE = ("suite_run", "downstream_suite", "static_check")
 VIEWS = ("blind", "full", "truth")
 
@@ -115,13 +139,18 @@ def tool_corpus_stats(corpus, args):
     rows = corpus.rows
     rev = [r for r in rows if r.get("class") == "reverted_change"]
     clean = [r for r in rows if r.get("class") == "clean_change"]
-    tiers, catchable, repos = {}, {}, {}
+    tiers, catchable, repos, clean_repos = {}, {}, {}, {}
     for r in rows:
         tiers[str(r.get("tier"))] = tiers.get(str(r.get("tier")), 0) + 1
-        repos[r["repo"]] = repos.get(r["repo"], 0) + 1
     for r in rev:
         key = r.get("catchable_by") or "unknown"
         catchable[key] = catchable.get(key, 0) + 1
+        # Counted per class: "pytest has 27 of the 68 reverted changes" is the claim the
+        # page and fixtures/manifest.json both make, and a count that mixed the control set
+        # in would say 33 and disagree with both.
+        repos[r["repo"]] = repos.get(r["repo"], 0) + 1
+    for r in clean:
+        clean_repos[r["repo"]] = clean_repos.get(r["repo"], 0) + 1
     manifest = {}
     raw = corpus.file("fixtures", "manifest.json")
     if raw:
@@ -138,7 +167,8 @@ def tool_corpus_stats(corpus, args):
         "tiers": dict(sorted(tiers.items())),
         "catchable_by": dict(sorted(catchable.items())),
         "repositories": dict(sorted(repos.items())),
-        "repositories_total": len(repos),
+        "clean_repositories": dict(sorted(clean_repos.items())),
+        "repositories_total": len(set(repos) | set(clean_repos)),
         "labelled": sum(1 for r in rev if str(r.get("tier")) == "A"),
         "note": ("Tier A is the only part where the project states a reason for the revert, "
                  "and it is 8 fixtures. Everything else is published unlabelled."),

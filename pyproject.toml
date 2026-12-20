@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "undone-mcp"
-version = "0.1.0"
+dynamic = ["version"]
 description = "MCP server for undone: 68 changes a project merged and then undid, plus 54 controls, served to any MCP client"
 readme = "README.md"
 requires-python = ">=3.9"
@@ -13,24 +13,41 @@ authors = [{ name = "Phanindra Sai Bollarapu" }]
 keywords = ["mcp", "model-context-protocol", "benchmark", "code-review", "reverted-commits", "evaluation"]
 classifiers = [
   "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
   "License :: OSI Approved :: MIT License",
   "Topic :: Software Development :: Quality Assurance",
   "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
 ]
 dependencies = []
+
+[project.optional-dependencies]
+# what the release workflow needs; the server itself needs nothing
+release = ["build>=1.2", "twine>=5"]
 
 [project.urls]
 Homepage = "https://github.com/phanindrasai27/undone"
 Repository = "https://github.com/phanindrasai27/undone"
+Issues = "https://github.com/phanindrasai27/undone/issues"
+Changelog = "https://github.com/phanindrasai27/undone/blob/main/CHANGELOG.md"
 
 [project.scripts]
 undone-mcp = "undone_mcp:main"
+
+# One source of truth for the version: the VERSION file at the repository root.
+# pyproject, the server's --version, CITATION.cff, fixtures/manifest.json and the
+# README status line are all checked against it by tests/test_version.py.
+[tool.hatch.version]
+source = "regex"
+path = "VERSION"
+pattern = '(?P<version>\d+\.\d+\.\d+)'
 
 [tool.hatch.build.targets.wheel]
 only-include = ["corpus/mcp_server.py"]
 
 [tool.hatch.build.targets.wheel.force-include]
 "corpus/mcp_server.py" = "undone_mcp.py"
+"VERSION" = "undone_mcp_data/VERSION"
 "fixtures/reverts.jsonl" = "undone_mcp_data/fixtures/reverts.jsonl"
 "fixtures/clean.jsonl" = "undone_mcp_data/fixtures/clean.jsonl"
 "fixtures/manifest.json" = "undone_mcp_data/fixtures/manifest.json"

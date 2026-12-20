@@ -7,7 +7,7 @@ was later reverted by a commit whose body names it. The project's own history st
 verdict, so the ground truth is a fact in git rather than an opinion about what bad code
 looks like.
 
-**Status: corpus 0.2.0.** 68 reverted changes and 54 controls from 11 repositories. The
+**Status: 0.2.0.** 68 reverted changes and 54 controls from 11 repositories. The
 scorers, the verifier and an MCP server run; the guide is not written yet.
 
 ## What this is for
@@ -114,21 +114,26 @@ because a grader that flags everything catches every fixture and is worthless. I
 the coverage too: a rate over 12 of 68 reverted changes is not the corpus rate, and the tool
 says so in its own output.
 
-    {
-      "catches": {"flagged": 5, "judged": 5, "rate": 100.0},
-      "false_alarms": {
-        "controls": {"flagged": 0, "judged": 5, "rate": 0.0},
-        "reverted_but_not_a_defect": {"flagged": 0, "judged": 3, "rate": 0.0},
-        "total": {"flagged": 0, "judged": 8, "rate": 0.0}
-      },
-      "precision": {"flagged": 5, "judged": 5, "rate": 100.0},
-      "coverage": {"reverted_changes": "8/68", "clean_changes": "5/54"},
-      "caveats": ["Tier A is 8 fixtures: 5 ... and 3 that were never defects.", "..."]
-    }
+```json
+{
+  "catches": {"flagged": 5, "judged": 5, "rate": 100.0},
+  "false_alarms": {
+    "controls": {"flagged": 0, "judged": 5, "rate": 0.0},
+    "reverted_but_not_a_defect": {"flagged": 0, "judged": 3, "rate": 0.0},
+    "total": {"flagged": 0, "judged": 8, "rate": 0.0}
+  },
+  "precision": {"flagged": 5, "judged": 5, "rate": 100.0},
+  "coverage": {"reverted_changes": "8/68", "clean_changes": "5/54"}
+}
+```
 
 That is a real response: a grader that flagged the five tier-A changes a machine could have
 caught, declined the three that were never defects, and flagged none of five controls. The
-same grader with everything flagged reads 5 catches, 8 false alarms and 38.5% precision. A
+response also carries a `caveats` list, left out of the block above for length;
+`tests/test_readme_numbers.py` makes the same call and compares every number here with what
+comes back, so this block cannot drift from the server.
+
+The same grader with everything flagged reads 5 catches, 8 false alarms and 38.5% precision. A
 flag on one of the three never-defect reverts is a false alarm, not a catch, because the
 corpus label says that change was not wrong.
 
@@ -148,6 +153,7 @@ repository (see below).
 
 ## Repository map
 
+    VERSION                  the one version, read by the build and printed by the server
     fixtures/reverts.jsonl   the known-bad changes, one JSON object per line
     fixtures/clean.jsonl     the control set, same shape
     fixtures/manifest.json   counts, tiers, per-repo coverage
@@ -163,6 +169,12 @@ repository (see below).
     docs/mcp.md              the MCP server: tools, arguments, client config, limits
     paper/paper.md           the protocol draft for the audit, results as placeholders
     paper/SOPs.md            the operating procedures for running that audit
+    tests/                   the suite: the data, the server over stdio, the scoring, this page
+    tools/acceptance.py      this README executed in a fresh virtualenv
+    .github/workflows/       test, corpus and release
+    Makefile                 the commands a contributor runs
+    CHANGELOG.md             what changed, and what was measured
+    docs/releasing.md        the tag-and-publish sequence
 
 ## Growing the corpus
 
@@ -178,6 +190,43 @@ Nothing in it writes a label. Labels are written by a person reading the revert 
 change, before any scorer exists, and `corpus/verify.py` will refuse a fixture with no truth
 line. That is the rule that makes the corpus worth anything, and scaling the corpus does not
 change it.
+
+## Running the checks
+
+Everything this repository claims is checked by something a stranger can run:
+
+    make test        # the data, the server over stdio, the scoring, this page, the version
+    make acceptance  # every command in this README, in a fresh virtualenv
+    make selftest    # the server's own pass over all five tools
+
+`make test` needs nothing but python3. `make acceptance` builds a virtualenv and installs the
+package into it, which is the one step that needs the network.
+
+## What CI proves
+
+Three workflows, on every push and pull request:
+
+- `test.yml` runs the suite on 3.9 through 3.13, builds the wheel, installs it into a clean
+  environment outside the repository and speaks MCP to it from there, then runs this page as
+  a stranger meets it in a fresh virtualenv.
+- `corpus.yml` clones the eleven repositories at their pinned shas, re-derives every fixture
+  from scratch, requires `68/68` and `54/54`, runs the scorers and fails if `results/` changes.
+  That is the job that keeps the numbers here re-executed rather than inherited.
+- `release.yml` builds the wheel and the sdist on a tag, checks the metadata, installs the
+  wheel into a clean environment and serves the corpus from it.
+
+The page is checked twice, because a page fails in two ways. `tests/test_readme_numbers.py`
+runs the commands this README shows and fails when a number on the page disagrees with what
+they print, in either direction. `tools/acceptance.py` runs every command block on the page
+and fails when one of them no longer runs at all. Neither stores an expected number: the page
+is the expectation and the command is the fact.
+
+## Releasing
+
+A tag is a version marker until the PyPI trusted publisher exists for this repository, and
+configuring it is a click only the account owner can make. `docs/releasing.md` has the
+sequence, and the publish job stays behind `publish: true` so a tag produces a green run with
+the wheel and the sdist attached rather than a red one.
 
 ## Limits
 

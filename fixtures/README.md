@@ -13,7 +13,7 @@ One JSON object per line. Every field is derived from git except `truth`, `tier`
 | `sha`, `date`, `subject` | the change (control set) |
 | `revert_sha`, `revert_date`, `revert_subject` | the commit that undid it |
 | `revert_reason` | verbatim lines from the revert body, trailers removed |
-| `bad_paths`, `src_paths` | files the change touched |
+| `paths`, `bad_paths`, `src_paths` | files the change touched (`paths` on the control set) |
 | `truth` | one line stating what is wrong, and where the record is |
 | `repro` | commands that re-derive the evidence from a clone |
 | `tier` | A (stated reason), B (no reason), C (housekeeping), D (control) |
