@@ -17,10 +17,6 @@
    "head_date": "2026-11-26"
   },
   {
-   "repo": "jlowin/fastmcp",
-   "error": "0"
-  },
-  {
    "repo": "modelcontextprotocol/python-sdk",
    "head_sha": "cd8cbdc11b0e4cde4e893850a42bc91c776c012b",
    "head_date": "2026-12-19"
@@ -39,11 +35,6 @@
    "repo": "pallets/flask",
    "head_sha": "49943b5a94413a530761350f04e896f76e8d620e",
    "head_date": "2026-10-30"
-  },
-  {
-   "repo": "phanindrasai27/trueline",
-   "head_sha": "0651a8f768e58806ff0b51d82ccc9acdfc3ed428",
-   "head_date": "2026-12-20"
   },
   {
    "repo": "pydantic/pydantic",
