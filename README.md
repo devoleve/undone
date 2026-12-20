@@ -94,6 +94,8 @@ repository (see below).
     corpus/score.py          the deterministic scorers and the matrix
     corpus/clones.json       the clones and their pinned HEAD shas
     docs/limits.md           what this corpus cannot support
+    paper/paper.md           the protocol draft for the audit, results as placeholders
+    paper/SOPs.md            the operating procedures for running that audit
 
 ## Growing the corpus
 
