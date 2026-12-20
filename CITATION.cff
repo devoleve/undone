@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this corpus, cite it as below."
+title: "undone: a corpus of changes projects merged and then undid"
+abstract: >-
+  A set of commits that passed review and CI, landed on a project's default branch, and were
+  later reverted by a commit naming them, published with 54 control changes so that a grader
+  can be measured against known-bad changes without hand-written opinions about what bad code
+  looks like. 68 reverted changes and 54 controls from 11 repositories; 8 of the reverted
+  changes carry a stated reason.
+type: software
+authors:
+  - family-names: "Bollarapu"
+    given-names: "Phanindra Sai"
+    affiliation: "Independent"
+repository-code: "https://github.com/phanindrasai27/undone"
+url: "https://github.com/phanindrasai27/undone"
+license: MIT
+version: "0.2.0"
+date-released: "2026-12-20"
+keywords:
+  - software engineering
+  - reverted commits
+  - benchmark
+  - code review
+  - evaluation
