@@ -150,3 +150,4 @@ that every revert means a bug, which is the assumption this corpus exists to tes
 | `could not fetch the diff ...` | no local clone and no network; clone the repository named in `get_fixture` and use its `reproduce` commands |
 | `none of the submitted verdicts matched a fixture id` | the ids are wrong; `list_fixtures` has the real ones |
 | a tool result with `isError` | the message says which argument was wrong; nothing was written |
+| a client raises where another returns `isError` | clients differ: the reference SDK returns the error in the result, fastmcp raises it as a `ToolError`. Same message, same cause, nothing was written |
