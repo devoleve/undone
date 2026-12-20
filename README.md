@@ -115,20 +115,22 @@ the coverage too: a rate over 12 of 68 reverted changes is not the corpus rate, 
 says so in its own output.
 
     {
-      "catches": {"flagged": 12, "judged": 12, "rate": 100.0},
-      "false_alarms": {"flagged": 0, "judged": 8, "rate": 0.0},
-      "tier_A_catches": {"flagged": 0, "judged": 0, "rate": null},
-      "coverage": {"reverted_changes": "12/68", "clean_changes": "8/54"},
-      "caveats": [
-        "Tier A is 8 fixtures in total and this scored 0 of them.",
-        "Coverage is 12 of 68 reverted changes; this is not the corpus rate.",
-        "..."
-      ]
+      "catches": {"flagged": 5, "judged": 5, "rate": 100.0},
+      "false_alarms": {
+        "controls": {"flagged": 0, "judged": 5, "rate": 0.0},
+        "reverted_but_not_a_defect": {"flagged": 0, "judged": 3, "rate": 0.0},
+        "total": {"flagged": 0, "judged": 8, "rate": 0.0}
+      },
+      "precision": {"flagged": 5, "judged": 5, "rate": 100.0},
+      "coverage": {"reverted_changes": "8/68", "clean_changes": "5/54"},
+      "caveats": ["Tier A is 8 fixtures: 5 ... and 3 that were never defects.", "..."]
     }
 
-That is a real response, from a submission that scored 12 reverted changes and 8 controls and
-touched no tier-A fixture. A grader that flagged all 20 scored 12 catches, 8 false alarms and
-60.0% precision, which is the number to look at first.
+That is a real response: a grader that flagged the five tier-A changes a machine could have
+caught, declined the three that were never defects, and flagged none of five controls. The
+same grader with everything flagged reads 5 catches, 8 false alarms and 38.5% precision. A
+flag on one of the three never-defect reverts is a false alarm, not a catch, because the
+corpus label says that change was not wrong.
 
 More detail, including the argument for each tool and what the server does not do:
 `docs/mcp.md`.
