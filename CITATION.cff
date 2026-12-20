@@ -6,7 +6,8 @@ abstract: >-
   later reverted by a commit naming them, published with 54 control changes so that a grader
   can be measured against known-bad changes without hand-written opinions about what bad code
   looks like. 68 reverted changes and 54 controls from 11 repositories; 8 of the reverted
-  changes carry a stated reason.
+  changes carry a stated reason. Ships an MCP server so an agent can list fixtures, pull one
+  with the commands that reproduce it, and score a grader against the corpus.
 type: software
 authors:
   - family-names: "Bollarapu"
@@ -15,7 +16,7 @@ authors:
 repository-code: "https://github.com/phanindrasai27/undone"
 url: "https://github.com/phanindrasai27/undone"
 license: MIT
-version: "0.2.0"
+version: "0.3.0"
 date-released: "2026-12-20"
 keywords:
   - software engineering
