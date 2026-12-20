@@ -95,24 +95,39 @@ Two fixtures from tier A, one control, judged blind:
     get_diff            -> diff --git a/src/_pytest/fixtures.py b/src/_pytest/fixtures.py
     score_submission    -> {"id": "rev-pytest-dev_pytest-3a85b5ea", "flagged": true}
 
-The score that comes back:
+The score that comes back, for a grader that flags the five tier-A changes a machine could
+have caught, declines the three that were never defects, and flags none of five controls:
 
     {
-      "catches": {"flagged": 12, "judged": 12, "rate": 100.0},
-      "false_alarms": {"flagged": 0, "judged": 8, "rate": 0.0},
-      "tier_A_catches": {"flagged": 0, "judged": 0, "rate": null},
-      "precision": {"flagged": 12, "judged": 12, "rate": 100.0},
-      "coverage": {"reverted_changes": "12/68", "clean_changes": "8/54"},
+      "catches": {"flagged": 5, "judged": 5, "rate": 100.0},
+      "false_alarms": {
+        "controls": {"flagged": 0, "judged": 5, "rate": 0.0},
+        "reverted_but_not_a_defect": {"flagged": 0, "judged": 3, "rate": 0.0},
+        "total": {"flagged": 0, "judged": 8, "rate": 0.0}
+      },
+      "precision": {"flagged": 5, "judged": 5, "rate": 100.0},
+      "coverage": {"reverted_changes": "8/68", "clean_changes": "5/54"},
       "caveats": [
-        "Tier A is 8 fixtures in total and this scored 0 of them.",
-        "Only 8 control changes were scored. The false-alarm rate is a floor on that few.",
-        "Coverage is 12 of 68 reverted changes; this is not the corpus rate.",
+        "Tier A is 8 fixtures: 5 where a machine check could have caught the change and 3 that were never defects. ...",
+        "Only 5 control changes were scored; the false-alarm rate is a floor on that few.",
         "..."
       ]
     }
 
-Flag everything and the same submission reads 12 catches, 8 false alarms, 60.0% precision.
-That is why both columns exist and why precision is in the payload.
+The same submission with everything flagged reads 5 catches, 8 false alarms and 38.5%
+precision. That is why both columns exist and why precision is in the payload.
+
+Three groups decide the arithmetic, and they are not the same thing:
+
+| group | fixtures | a flag on it is |
+|---|---|---|
+| reverted, defect not excluded by the label | 65 | a catch |
+| reverted, `catchable_by=none_not_a_defect` | 3 | a false alarm |
+| control, no revert in its history | 54 | a false alarm |
+
+The three are the ones a project undid for a reason that was not a defect, so a grader that
+stops them would have been wrong. Counting them as catches would reward a grader for guessing
+that every revert means a bug, which is the assumption this corpus exists to test.
 
 ## What it does not do
 
