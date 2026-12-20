@@ -277,18 +277,19 @@ def _diff_payload(row, sha, text, source, cap):
 
 
 def tool_score_submission(corpus, args):
+    """Score verdicts. Flagging a revert that was never a defect is a false alarm, not a catch."""
     verdicts = args.get("verdicts")
     if not isinstance(verdicts, list) or not verdicts:
         return _err("verdicts must be a non-empty array of {\"id\": ..., \"flagged\": true|false}")
 
-    seen, unknown, dupes = {}, [], []
+    seen, rejected, dupes = {}, [], []
     for item in verdicts:
         if not isinstance(item, dict):
-            unknown.append(str(item)[:60])
+            rejected.append("not an object: %s" % (str(item)[:40],))
             continue
         fid = item.get("id")
         if fid not in corpus.index:
-            unknown.append(str(fid)[:80])
+            rejected.append("no such id: %s" % (str(fid)[:60],))
             continue
         flagged = item.get("flagged")
         if isinstance(flagged, bool):
@@ -296,54 +297,60 @@ def tool_score_submission(corpus, args):
         elif flagged in (0, 1):
             flagged = bool(flagged)
         else:
-            unknown.append("%s: flagged is not a boolean" % fid)
+            rejected.append("%s: flagged must be true or false, got %r" % (fid, flagged))
             continue
         if fid in seen:
             dupes.append(fid)
         seen[fid] = flagged
 
     if not seen:
-        return _err("none of the submitted verdicts matched a fixture id, so nothing was "
-                    "scored. Use list_fixtures to get ids.")
-
-    rev = [r for r in corpus.rows if r.get("class") == "reverted_change"]
-    clean = [r for r in corpus.rows if r.get("class") == "clean_change"]
+        return _err("nothing was scored. " + "; ".join(rejected[:3])
+                    + (" (+%d more)" % (len(rejected) - 3) if len(rejected) > 3 else "")
+                    + ". Use list_fixtures to get ids.")
 
     def group(rows):
         judged = [r for r in rows if r["id"] in seen]
-        hit = sum(1 for r in judged if seen[r["id"]])
-        return judged, hit
+        return judged, sum(1 for r in judged if seen[r["id"]])
 
-    judged_rev, caught = group(rev)
-    judged_clean, false_alarms = group(clean)
-
-    tier_a = [r for r in rev if str(r.get("tier")) == "A"]
-    judged_a, caught_a = group(tier_a)
-    catchable = [r for r in rev if r.get("catchable_by") in CATCHABLE]
-    judged_c, caught_c = group(catchable)
+    rev = [r for r in corpus.rows if r.get("class") == "reverted_change"]
+    clean = [r for r in corpus.rows if r.get("class") == "clean_change"]
+    defective = [r for r in rev if r.get("catchable_by") != "none_not_a_defect"]
     not_defect = [r for r in rev if r.get("catchable_by") == "none_not_a_defect"]
-    judged_nd, flagged_nd = group(not_defect)
 
-    flagged_total = caught + false_alarms
+    judged_d, true_pos = group(defective)
+    judged_nd, flagged_nd = group(not_defect)
+    judged_c, flagged_clean = group(clean)
+
+    false_pos = flagged_clean + flagged_nd
+    judged_neg = len(judged_c) + len(judged_nd)
+
+    tier_a = [r for r in defective if str(r.get("tier")) == "A"]
+    judged_a, caught_a = group(tier_a)
+    catchable = [r for r in defective if r.get("catchable_by") in CATCHABLE]
+    judged_ca, caught_ca = group(catchable)
+
     payload = {
         "submitted": len(verdicts),
         "scored": len(seen),
-        "unknown_ids": unknown,
+        "rejected": rejected,
         "duplicate_ids": dupes,
         "coverage": {
-            "reverted_changes": "%d/%d" % (len(judged_rev), len(rev)),
-            "clean_changes": "%d/%d" % (len(judged_clean), len(clean)),
+            "reverted_changes": "%d/%d" % (len(judged_d) + len(judged_nd), len(rev)),
+            "clean_changes": "%d/%d" % (len(judged_c), len(clean)),
         },
-        "catches": _pct(caught, len(judged_rev)),
-        "false_alarms": _pct(false_alarms, len(judged_clean)),
+        "catches": _pct(true_pos, len(judged_d)),
+        "false_alarms": {
+            "controls": _pct(flagged_clean, len(judged_c)),
+            "reverted_but_not_a_defect": _pct(flagged_nd, len(judged_nd)),
+            "total": _pct(false_pos, judged_neg),
+        },
+        "precision": _pct(true_pos, true_pos + false_pos),
         "tier_A_catches": _pct(caught_a, len(judged_a)),
-        "catchable_only_catches": _pct(caught_c, len(judged_c)),
-        "reverted_but_not_a_defect": _pct(flagged_nd, len(judged_nd)),
-        "precision": _pct(caught, flagged_total),
+        "catchable_only_catches": _pct(caught_ca, len(judged_ca)),
         "per_fixture": [],
     }
     if args.get("include_per_fixture"):
-        for r in judged_rev + judged_clean:
+        for r in judged_d + judged_nd + judged_c:
             payload["per_fixture"].append({
                 "id": r["id"], "class": r.get("class"), "tier": r.get("tier"),
                 "flagged": seen[r["id"]], "catchable_by": r.get("catchable_by"),
@@ -351,22 +358,24 @@ def tool_score_submission(corpus, args):
             })
 
     caveats = []
+    n_nd = len(not_defect)
+    caveats.append(
+        "Tier A is %d fixtures: %d where a machine check could have caught the change and %d "
+        "that were never defects. A flag on one of those %d is a false alarm here, because the "
+        "corpus label says the change was not wrong."
+        % (len(tier_a) + n_nd, len(catchable), n_nd, n_nd))
     if len(judged_a) < len(tier_a):
-        caveats.append("Tier A is %d fixtures in total and this scored %d of them."
-                       % (len(tier_a), len(judged_a)))
-    if judged_nd:
-        caveats.append("%d of the scored reverts were never defects (catchable_by="
-                       "none_not_a_defect). Flagging them counts against you here because the "
-                       "corpus label says the change was not wrong; read that bucket on its own."
-                       % len(judged_nd))
-    if len(judged_clean) < 10:
-        caveats.append("Only %d control changes were scored. The false-alarm rate is a floor "
-                       "on that few." % len(judged_clean))
-    if judged_rev and caught == len(judged_rev) and false_alarms == len(judged_clean) and judged_clean:
-        caveats.append("Every judged fixture was flagged. That is why both columns are reported.")
-    if len(judged_rev) < 20:
+        caveats.append("Only %d of the %d catchable tier-A fixtures were scored."
+                       % (len(judged_a), len(tier_a)))
+    if len(judged_c) < 10:
+        caveats.append("Only %d control changes were scored; the false-alarm rate is a floor on "
+                       "that few." % len(judged_c))
+    if judged_neg and false_pos == judged_neg and judged_d and true_pos == len(judged_d):
+        caveats.append("Every judged fixture was flagged. That catches everything and flags "
+                       "everything; precision is the number to read.")
+    if len(judged_d) + len(judged_nd) < 20:
         caveats.append("Coverage is %d of %d reverted changes; this is not the corpus rate."
-                       % (len(judged_rev), len(rev)))
+                       % (len(judged_d) + len(judged_nd), len(rev)))
     caveats.append("The control set is 54 changes with no revert in their history. Absence of a "
                    "revert is weaker evidence than a revert, so the false-alarm rate is a floor.")
     caveats.append("The unit is a reverted change, not an agent run.")
@@ -608,8 +617,14 @@ def selftest():
     bad = tool_score_submission(corpus, {"verdicts": [{"id": "nope", "flagged": True}]})
     assert "__error__" in bad, "a submission with no valid ids should fail loudly"
     mixed = tool_score_submission(corpus, {"verdicts": verdicts + [{"id": "nope", "flagged": True}]})
-    assert mixed["unknown_ids"] == ["nope"], "a mixed submission should report the bad id"
+    assert mixed["rejected"] == ["no such id: nope"], "a mixed submission should report the bad id"
+    nd = [r for r in corpus.rows if r.get("catchable_by") == "none_not_a_defect"]
+    if nd:
+        out = tool_score_submission(corpus, {"verdicts": [{"id": r["id"], "flagged": True} for r in nd]})
+        assert out["catches"]["flagged"] == 0, "flagging a never-defect revert must not count as a catch"
+        assert out["false_alarms"]["reverted_but_not_a_defect"]["flagged"] == len(nd)
     print("bad ids handled: rejected outright when none are valid, listed when mixed")
+    print("not-a-defect flags counted as false alarms, not catches")
     print("selftest ok")
     return 0
 
