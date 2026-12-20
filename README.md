@@ -16,7 +16,7 @@ That prints one change: the commit that was merged, the commit that reverted it,
 
 Every fixture is a commit that passed review, passed CI, landed on the default branch, and was later reverted by a commit whose body names it. The project's own history states the verdict, so the ground truth is a fact in git, not an opinion about what bad code looks like.
 
-**Status: 0.2.0.** 68 reverted changes and 54 controls from 11 repositories. The scorers, the verifier and an MCP server run; the guide is not written yet.
+**Status: 0.2.0.** 68 reverted changes and 54 controls from 11 repositories. The scorers, the verifier and an MCP server run, and [docs/guide.md](docs/guide.md) walks through how to use them to find out whether a review catches anything.
 
 ## What it is for
 
@@ -135,6 +135,7 @@ More detail, including the argument for each tool and what the server does not d
     corpus/mcp_server.py     the corpus as an MCP server, standard library only
     corpus/clones.json       the clones and their pinned HEAD shas
     pyproject.toml           packaging, so the MCP server runs from `uvx`
+    docs/guide.md            how to check whether a review catches anything, worked through
     docs/limits.md           what this corpus cannot support
     docs/mcp.md              the MCP server: tools, arguments, client config, limits
     paper/paper.md           the protocol draft for the audit, results as placeholders
