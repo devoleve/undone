@@ -106,9 +106,12 @@ def check_row(row, base_index, gh, offline):
     if not (row.get("bad_paths") or row.get("paths")):
         problems.append(("shape", "no paths: a fixture needs the files the change touched"))
 
-    # duplicates, by id and by either commit, against the rows already on the base branch
+    # duplicates, by id and by either commit, against the rows already on the base branch.
+    # An id is compared whole; a sha is compared on its first twelve characters, which is what
+    # every fixture in the corpus records.
     for field in ("id", "bad_sha", "revert_sha", "sha"):
-        k = (row.get(field) or "")[:12]
+        k = row.get(field) or ""
+        k = k if field == "id" else k[:12]
         if k and k in base_index.get(field, {}):
             problems.append(("duplicate", "this %s is already a fixture as %s"
                              % (field, base_index[field][k])))
@@ -183,7 +186,8 @@ def index(rows):
     idx = {"id": {}, "bad_sha": {}, "revert_sha": {}, "sha": {}}
     for row in rows.values():
         for field in idx:
-            k = (row.get(field) or "")[:12]
+            k = row.get(field) or ""
+            k = k if field == "id" else k[:12]
             if k:
                 idx[field][k] = row["id"]
     return idx
