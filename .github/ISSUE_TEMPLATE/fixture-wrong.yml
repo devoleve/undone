@@ -1,0 +1,41 @@
+name: A fixture is wrong
+description: A fixture whose record does not match the repository it came from
+title: "fixture: <fixture id> is wrong"
+labels: ["fixture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A fixture is checkable rather than arguable. `python3 corpus/verify.py` re-derives every
+        one from its clone, so paste what it says below if you ran it.
+  - type: input
+    id: fixture_id
+    attributes:
+      label: Fixture id
+      placeholder: rev-pytest-dev_pytest-00d9640a
+    validations:
+      required: true
+  - type: dropdown
+    id: wrong
+    attributes:
+      label: What is wrong
+      options:
+        - the revert body does not name the commit
+        - the commit is not on the default branch
+        - a control has a revert naming it
+        - the truth line describes something else
+        - the tier or catchable_by disagrees with the revert's own words
+        - something else
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: The command that shows it
+      description: What you ran, and what it printed.
+      render: console
+      value: |
+        $ python3 corpus/verify.py
+        $ python3 corpus/show.py <id>
+    validations:
+      required: true

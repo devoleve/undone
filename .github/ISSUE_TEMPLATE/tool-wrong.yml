@@ -1,0 +1,33 @@
+name: The tools disagree with the corpus
+description: A score, a diff, a fixture view or a command that does not match what the data says
+title: "tool: <what it did>"
+labels: ["scoring"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A flag on one of the three `none_not_a_defect` reverts is a false alarm, not a catch: the
+        corpus says that change was not wrong. If you think the label itself is wrong, open
+        **A fixture is wrong** instead.
+  - type: textarea
+    id: what
+    attributes:
+      label: What you ran
+      description: The MCP tool call, or the command, with its arguments.
+      render: console
+    validations:
+      required: true
+  - type: textarea
+    id: said
+    attributes:
+      label: What it said
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and where the corpus says so
+      description: The fixture id, the field, or the file that disagrees.
+    validations:
+      required: true

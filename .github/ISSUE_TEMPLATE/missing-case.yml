@@ -1,0 +1,34 @@
+name: A case we are missing
+description: A public revert that should be a fixture and is not
+title: "missing case: <owner/name> <sha8>"
+labels: ["fixture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The corpus is a curated subset of the reverts its harness finds: `corpus/build.py`
+        currently finds 133 candidates in the eleven pinned repositories and 68 are shipped.
+        `docs/datasheet.md` says so plainly. If the case below is one of the ones left out, the
+        useful thing to say is why it should be in, not only that it is missing.
+  - type: input
+    id: revert_commit
+    attributes:
+      label: The revert commit
+      description: The commit that undid the change. Its body must say `This reverts commit <sha>`.
+      placeholder: https://github.com/owner/name/commit/<sha>
+    validations:
+      required: true
+  - type: input
+    id: reverted_commit
+    attributes:
+      label: The commit it reverts
+      placeholder: <sha>
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it belongs in the corpus
+      description: Optional. What it adds that the 68 do not already cover, or the repository and language it would bring in.
+    validations:
+      required: false

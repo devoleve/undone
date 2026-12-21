@@ -1,0 +1,97 @@
+name: fixture-guard
+
+# The bar docs/contributing-a-fixture.md states, checked on every pull request that touches the
+# fixtures. It reads the submission and never runs it: the rows are parsed as JSON, and the only
+# network calls are GitHub reads (the commit exists, the revert body names it, the revert is on
+# the default branch, no revert names a control).
+#
+# Posting the findings as a comment needs a write token, which a pull request from a fork does
+# not get, so `fixture-guard-comment.yml` does that part from the completed run, on the default
+# branch. Nothing here uses `pull_request_target`, and nothing here checks out the head ref.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fixture-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  contribution-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Read the submitted fixtures, without running them
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="${{ github.repository }}"
+          head_repo="${{ github.event.pull_request.head.repo.full_name }}"
+          base_sha="${{ github.event.pull_request.base.sha }}"
+          head_sha="${{ github.event.pull_request.head.sha }}"
+          mkdir -p /tmp/base /tmp/head
+          for f in reverts.jsonl clean.jsonl; do
+            # a file that does not exist on one side is empty on that side, not an error
+            gh api "repos/$repo/contents/fixtures/$f?ref=$base_sha" --jq '.content' \
+              | base64 -d > "/tmp/base/$f" || : > "/tmp/base/$f"
+            gh api "repos/$head_repo/contents/fixtures/$f?ref=$head_sha" --jq '.content' \
+              | base64 -d > "/tmp/head/$f" || : > "/tmp/head/$f"
+          done
+          gh api --paginate "repos/$repo/pulls/${{ github.event.pull_request.number }}/files" \
+            --jq '.[].filename' > /tmp/files.txt
+          echo "changed files: $(wc -l < /tmp/files.txt)"
+          echo "base rows: $(cat /tmp/base/*.jsonl 2>/dev/null | wc -l), head rows: $(cat /tmp/head/*.jsonl 2>/dev/null | wc -l)"
+
+      - name: Is the guard on the base branch yet
+        id: present
+        run: |
+          # A pull request that introduces the guard cannot be checked by it: the base branch has
+          # no guard to run, and running the submitted copy would mean running submitted code.
+          if [ -f tools/fixture_guard.py ]; then
+            echo "yes=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "yes=0" >> "$GITHUB_OUTPUT"
+            echo "tools/fixture_guard.py is not on the base branch yet, so this pull request cannot be checked by it." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Check the bar
+        id: check
+        if: steps.present.outputs.yes == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          python3 tools/fixture_guard.py \
+            --base /tmp/base --head /tmp/head --changed /tmp/files.txt \
+            --out /tmp/guard.md > /dev/null
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          cat /tmp/guard.md >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/guard.md
+
+      - uses: actions/upload-artifact@v4
+        if: steps.present.outputs.yes == '1'
+        with:
+          name: guard-findings
+          path: /tmp/guard.md
+          if-no-files-found: error
+          retention-days: 3
+
+      - name: Fail when a rule failed
+        if: steps.present.outputs.yes == '1' && steps.check.outputs.code != '0'
+        run: |
+          echo "this fixture does not clear the bar yet; the comment names the rule"
+          exit 1
