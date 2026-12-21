@@ -5,7 +5,8 @@ Everything mechanical is done. Your job is two labels, about fifteen minutes.
 Read in this order:
 
 1. `record.md` the revert message, its pull request, and any issue it names
-2. `diff.stat.txt` and `diff.patch` what the change did
+2. `diff.stat.txt` what the change touched, then the diff itself from git:
+   `git -C <clone> show fc7462acd5ff` (see Reproduce below; the packet does not store the diff)
 3. `logs/suite_at_bad.rc` and `logs/suite_at_parent.rc` the suite at the reverted commit and at its parent
 4. `logs/suite_at_bad.log` the first failing test, if the suite failed
 5. `logs/static.log` the project's own static checks
@@ -24,3 +25,14 @@ Where the packet is thin, say so in `evidence_notes` rather than guessing.
 Then run:
 
     python3 paper/verify_labels.py packets/rev-Homebrew_brew-504dfa84/labels/*.jsonl
+
+## Reproduce
+
+The packet stores pointers, not other projects' code. The diff and the revert body come from
+the repository:
+
+    git clone https://github.com/Homebrew/brew <clone>
+    git -C <clone> show fc7462acd5ffb7cc393d2b56b989e96112ade896
+    git -C <clone> show -s --format=%B 504dfa84944500c807d0e7e3774dc75f7bb91e4f
+
+`case.json` records the tree and head these commands were run at.
