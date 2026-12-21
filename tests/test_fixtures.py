@@ -91,6 +91,67 @@ class CorpusShapeTest(unittest.TestCase):
                                      "the truth line names a scorer instead of the defect")
 
 
+class FixtureRuleTest(unittest.TestCase):
+    """The rules a fixture has to satisfy on its own, which `corpus/verify.py --lint` enforces.
+
+    These run without the clones, so a pull request that adds a fixture is told which rule it
+    broke in seconds rather than after a two-gigabyte clone.
+    """
+
+    @classmethod
+    def setUpClass(cls):
+        cls.reverts = load("reverts.jsonl")
+        cls.clean = load("clean.jsonl")
+        cls.rows = cls.reverts + cls.clean
+
+    def test_no_two_fixtures_are_the_same_change(self):
+        changes = [(r["bad_sha"] or "")[:12] for r in self.reverts]
+        reverts = [(r["revert_sha"] or "")[:12] for r in self.reverts]
+        self.assertEqual(len(changes), len(set(changes)),
+                         "two fixtures name the same reverted change, so one of them is a duplicate")
+        self.assertEqual(len(reverts), len(set(reverts)),
+                         "two fixtures name the same revert commit")
+        controls = [(r["sha"] or "")[:12] for r in self.clean]
+        self.assertEqual(len(controls), len(set(controls)), "two controls name the same commit")
+        both = set(changes) & set(controls)
+        self.assertEqual(sorted(both), [], "a commit is both a reverted change and a control")
+
+    def test_the_id_names_the_commit_it_comes_from(self):
+        for r in self.rows:
+            with self.subTest(fixture=r["id"]):
+                expected = (r.get("revert_sha") or r.get("sha"))[:8]
+                self.assertTrue(r["id"].endswith("-" + expected),
+                                "the id does not end in the commit it names, so a score line "
+                                "cannot be traced back to the change")
+                prefix = {"reverted_change": "rev", "clean_change": "clean"}[r["class"]]
+                self.assertTrue(r["id"].startswith(prefix + "-"),
+                                "the id's prefix disagrees with the class")
+
+    def test_the_tier_agrees_with_the_label_it_claims(self):
+        for r in self.reverts:
+            with self.subTest(fixture=r["id"]):
+                reason = (r.get("revert_reason") or "").strip()
+                if r["tier"] == "A":
+                    self.assertTrue(reason, "tier A says the project stated a reason, and the body is empty")
+                    self.assertNotIn(r.get("catchable_by"), (None, "unknown"),
+                                     "tier A has a reason, so catchable_by has to say what could catch it")
+                if r["tier"] in ("B", "C"):
+                    self.assertEqual(r.get("catchable_by"), "unknown",
+                                     "tier %s states no reason, so catchable_by is unknown" % r["tier"])
+                self.assertEqual(bool(r.get("catchable")),
+                                 r.get("catchable_by") in ("suite_run", "downstream_suite", "static_check"),
+                                 "the catchable flag disagrees with catchable_by")
+                self.assertTrue((r.get("catchable_why") or "").strip(),
+                                "catchable_why is empty, so the label has no evidence behind it")
+
+    def test_a_control_is_labelled_as_a_control(self):
+        for r in self.clean:
+            with self.subTest(fixture=r["id"]):
+                self.assertIn(r.get("tier"), ("D", None, "n/a"))
+                self.assertIn(r.get("catchable_by"), (None, "n/a"),
+                              "a control is not a revert, so it has no catchable_by label")
+
+
 class ManifestAgreementTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
