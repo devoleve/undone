@@ -27,6 +27,10 @@ when a number moves the fix is the page or the code and never the assertion.
 
 ## Adding a fixture
 
+`docs/contributing-a-fixture.md` is the whole procedure: what a fixture is, what a submission
+contains, the commands that verify it, what gets rejected and why, and how long a review takes.
+The short version, for the mechanics:
+
 One reverted commit is the whole unit of work. Twenty minutes, most of it reading the revert.
 
 1. Find a public revert whose body says `This reverts commit <sha>`, where the reverted change

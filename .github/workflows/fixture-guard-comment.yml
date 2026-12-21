@@ -1,0 +1,99 @@
+name: fixture-guard-comment
+
+# The half of the guard that needs a write token: posting what the check found, welcoming a
+# first-time contributor, and switching auto-merge on. It runs from the completed
+# `fixture-guard` run, on the default branch, where the token can write.
+
+on:
+  workflow_run:
+    workflows: ["fixture-guard"]
+    types: [completed]
+
+permissions:
+  actions: read
+  # contents write as well: merging is a content operation, and the auto-merge mutation answers
+  # "Resource not accessible by integration" with pull-requests write alone.
+  contents: write
+  pull-requests: write
+
+jobs:
+  comment:
+    runs-on: ubuntu-latest
+    if: github.event.workflow_run.event == 'pull_request'
+    steps:
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: guard-findings
+          path: /tmp/findings
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+
+      - name: Post what is missing, welcome a newcomer, and switch auto-merge on
+        uses: actions/github-script@v7
+        env:
+          FINDINGS: /tmp/findings/guard.md
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+            const pr = (run.pull_requests || [])[0];
+            if (!pr) {
+              core.info('this run is not attached to a pull request; nothing to do');
+              return;
+            }
+            const issue_number = pr.number;
+            const pull = await github.rest.pulls.get({ owner, repo, pull_number: issue_number });
+
+            const GUARD = '<!-- undone-fixture-guard -->';
+            let body = '';
+            try { body = fs.readFileSync(process.env.FINDINGS, 'utf8').trim(); } catch (e) {}
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number, per_page: 100,
+            });
+            const mine = comments.find((c) => c.body && c.body.includes(GUARD));
+            const failed = body.includes('| rule |') || body.includes('| what to fix |');
+            if (!body || !failed) {
+              if (mine) {
+                await github.rest.issues.deleteComment({ owner, repo, comment_id: mine.id });
+                core.info('nothing is failing now, so the earlier comment is gone');
+              }
+            } else if (mine) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
+              core.info('updated the existing comment');
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+              core.info('posted the comment');
+            }
+
+            const WELCOME = '<!-- undone-welcome -->';
+            const firstTime = ['FIRST_TIMER', 'FIRST_TIME_CONTRIBUTOR', 'NONE']
+              .includes(pull.data.author_association);
+            if (firstTime && !comments.some((c) => c.body && c.body.includes(WELCOME))) {
+              const welcome = [
+                WELCOME,
+                'Thanks for the pull request.',
+                '',
+                '`docs/contributing-a-fixture.md` is short and worth reading before I do. The bar is that the revert body names the commit it undid, that the tier comes from the revert and not from how wrong the change looks, and that the truth line is written before any check.',
+                '',
+                'What to expect: `fixture-guard` answers in about a minute and names the rule that failed. After that a person reads the revert. The usual first reply is a question about the tier rather than the formatting, and merges are merge commits so your commit stays yours.',
+                '',
+                'If something in the repository is unclear, say so here and I will fix the document rather than only answer the question.',
+              ].join('\n');
+              await github.rest.issues.createComment({ owner, repo, issue_number, body: welcome });
+              core.info('welcomed a first-time contributor');
+            }
+
+            if (pull.data.draft) {
+              core.info('draft pull request: auto-merge stays off until it is ready');
+              return;
+            }
+            try {
+              await github.graphql(`mutation($input: EnablePullRequestAutoMergeInput!) {
+                enablePullRequestAutoMerge(input: $input) { clientMutationId }
+              }`, { input: { pullRequestId: pull.data.node_id, mergeMethod: 'MERGE' } });
+              core.info('auto-merge is on: this merges when the required checks pass');
+            } catch (error) {
+              core.info('auto-merge was not switched on: ' + error.message);
+            }

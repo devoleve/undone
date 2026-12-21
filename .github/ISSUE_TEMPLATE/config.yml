@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Contributing a fixture
+    url: https://github.com/phanindrasai27/undone/blob/main/docs/contributing-a-fixture.md
+    about: What a submission contains, the commands that check it, and what gets rejected.
+  - name: A security problem
+    url: https://github.com/phanindrasai27/undone/blob/main/SECURITY.md
+    about: Report it privately, never in a public issue.
