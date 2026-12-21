@@ -49,7 +49,7 @@ Two blockers survive the interpreter change and both have a known fix: a reposit
 
     python3 paper/packet.py --case rev-owner_repo-sha8 --python <interpreter>
 
-It writes `packets/<case_id>/` with the checkout, the suite at the reverted commit and at its parent, the project's own static checks, the record, the diff, the two empty label files and a README. Read `case.json` first: `steps.suite.verdict` tells you whether the suite says anything about this change.
+It writes `packets/<case_id>/` with the checkout, the suite at the reverted commit and at its parent, the project's own static checks, the record, the diff summary, the two empty label files and a README. The diff itself is not stored: the README carries the `git show` commands that re-derive it, because a packet that embedded another project's patch would put that project's code under this repository's licence. Read `case.json` first: `steps.suite.verdict` tells you whether the suite says anything about this change.
 
 If the verdict is `fails_at_both` or `same_failure_at_both`, the environment is the problem, not the case. Spend at most twenty minutes on it, in this order: install the requirements file that exists at the case commit, pin the dependency named in the error to the version current at the case date, then rerun. After twenty minutes, record `inconclusive` with what was tried. Do not record a cause you could not reproduce.
 

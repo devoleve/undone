@@ -226,8 +226,8 @@ def main():
     rc, meta = sh(["git", "-C", repo_dir, "show", "-s", "--format=%H%n%ad%n%s%n%b", "--date=short", bad])
     write(os.path.join(out, "diff.stat.txt"), sh(["git", "-C", repo_dir, "show", "--stat", "--format=", bad])[1])
     write(os.path.join(out, "diff.numstat.txt"), sh(["git", "-C", repo_dir, "show", "--numstat", "--format=", bad])[1])
-    diff = sh(["git", "-C", repo_dir, "show", "--format=", "--unified=3", bad])[1]
-    write(os.path.join(out, "diff.patch"), diff[:400000])
+    # The diff is deliberately not written into the packet: it is another project's code under
+    # another project's licence. The packet keeps the pointer and the commands (see README.md).
 
     paths = [l.split("\t")[-1] for l in sh(["git", "-C", repo_dir, "show", "--numstat", "--format=", bad])[1].splitlines() if l.strip()]
     rc, revert_body = sh(["git", "-C", repo_dir, "show", "-s", "--format=%B", revert])
@@ -376,7 +376,8 @@ Everything mechanical is done. Your job is two labels, about fifteen minutes.
 Read in this order:
 
 1. `record.md` the revert message, its pull request, and any issue it names
-2. `diff.stat.txt` and `diff.patch` what the change did
+2. `diff.stat.txt` what the change touched, then the diff itself from git:
+   `git -C <clone> show {bad}` (see Reproduce below; the packet does not store the diff)
 3. `logs/suite_at_bad.rc` and `logs/suite_at_parent.rc` the suite at the reverted commit and at its parent
 4. `logs/suite_at_bad.log` the first failing test, if the suite failed
 5. `logs/static.log` the project's own static checks
@@ -391,6 +392,15 @@ Do not open `labels/verified.jsonl` while writing `labels/stated.jsonl`.
 
 Where the packet is thin, say so in `evidence_notes` rather than guessing.
 {("**Environment warning:** " + env_note + ". If the suite could not run, record `catchable_by: none` only if nothing else could have caught it, and say what was blocked.") if env_note else ""}
+
+## Reproduce
+
+The packet stores pointers, not other projects' code. The diff and the revert body come from
+the repository:
+
+    git clone https://github.com/{repo} <clone>
+    git -C <clone> show {bad}
+    git -C <clone> show -s --format=%B {revert}
 
 Then run:
 

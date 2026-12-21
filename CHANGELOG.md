@@ -4,6 +4,54 @@ The corpus version and the package version are the same number, held in `VERSION
 quoted below is one a command in this repository prints; a figure whose command is not here does
 not belong here.
 
+## 0.3.0
+
+### A datasheet, because a reviewer judges the data before the code
+`docs/datasheet.md` states the unit, the counts, how the 68 were selected, what is excluded,
+the biases, and what the corpus must not be used to claim. It says where the record stops
+rather than smoothing it over: the 68 are a curated subset of 133 candidates (90 of them
+touching a source file) and the reason each of the other 31 was left out is not recorded per
+case; 9 of the 68 rows list only configuration files in `src_paths`; 15 of the 60 tier-B
+reverts carry revert-body text that was not read as a reason. Three things the page also
+corrects on the front page and in `docs/limits.md`: every repository is Python (the README said
+Python and TypeScript, and there is not one `.ts` or `.js` path in the corpus), the licence
+section now says what MIT covers, and there is no DOI yet, so the citation block says so.
+
+### A fixture can no longer be a duplicate or a mislabel
+`corpus/verify.py` grew the rules that need no clone and names the one that failed:
+`python3 corpus/verify.py --lint` checks ids against the commits they name, duplicate changes
+and reverts, a control that is also a reverted change, tier A with no reason, a tier-B or
+tier-C row with a `catchable_by` it cannot have, a `catchable` flag that disagrees with its
+label, and a row with no contributor. The clone-backed run adds that the commit exists, that
+the revert body names it, that the pair is on the pinned default branch, and that no revert
+names a control. `tests/test_fixtures.py` holds the clone-free rules too, so `make test`
+catches them without the repositories.
+
+### Contributing a fixture is a twenty-minute job with a form and a credit
+`.github/ISSUE_TEMPLATE/new-fixture.yml` is three fields, and a maintainer answers before
+anyone writes a row. `.github/workflows/fixture.yml` lints a submitted fixture in under a
+minute on the pull request; `corpus.yml` runs the same lint before it clones anything, then
+re-derives. Every fixture now carries `contributor`, and `corpus/contributors.py` prints the
+credits from the data, so a person who adds a fixture appears there without anyone maintaining
+a list. `make test` runs 82 checks.
+
+### The packets stop redistributing other projects' code
+`packets/*/diff.patch` was 228 KB of verbatim code from eleven projects under eleven licences
+inside an MIT repository. Each packet now carries its two commit shas and the git commands that
+re-derive the diff, with `case.json` recording the tree they were run at, and `paper/packet.py`
+writes the commands instead of the patch. `packets/README.md` says what the directory is: the
+paper's working set from a wider frame, not the shipped corpus.
+
+### A citable release, once the integration exists
+`.zenodo.json` fixes the archived record's title, creators, licence, keywords and description.
+`docs/releasing.md` puts the Zenodo step before the tag, because enabling the integration
+archives the next release rather than the last one. Until a release is archived, the README's
+citation block names the version and the tag and says plainly that there is no DOI.
+
+### One stray file, and a batch index that miscounted
+`undone-readme-31938cce.patch`, a diff of this README from an earlier rewrite, was committed to
+the root and is gone. `packets/batch-1.md` said eight cases and indexed seven.
+
 ## 0.2.0
 
 ### The repository now checks itself, on every push
@@ -41,7 +89,7 @@ The corpus number wins over the 0.3.0 that `CITATION.cff` claimed, because the f
 a version describes here and no 0.3.0 was ever tagged or released.
 
 ### A suite, instead of one self-test
-`make test` runs 72 checks with no network and no clones: the corpus data against its own
+`make test` runs the suite with no network and no clones: the corpus data against its own
 manifest and against the clone manifest (the defect that cost a stranger a hard stop at one
 repository out of eleven), every field documented in `fixtures/README.md`, the server driven over
 stdio as a client drives it — handshake, all five tools, blind and truth views, resources, error

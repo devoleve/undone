@@ -7,6 +7,7 @@ One JSON object per line. Every field is derived from git except `truth`, `tier`
 |---|---|
 | `id` | stable id, `rev-<repo>-<revert sha8>` or `clean-<repo>-<sha8>` |
 | `class` | `reverted_change` or `clean_change` |
+| `contributor` | the person who added the fixture, named as they asked to be; `corpus/contributors.py` prints the list from this field |
 | `repo` | `owner/name` |
 | `url` | the commit on GitHub |
 | `bad_sha`, `bad_date`, `bad_subject` | the change that was undone (reverts only) |
@@ -30,7 +31,10 @@ One JSON object per line. Every field is derived from git except `truth`, `tier`
    describe the technique that should catch it; that belongs in `catchable_by`.
 4. Set `tier` from the revert's own words, not from how wrong the change looks to you.
 5. Set `catchable_by`. If nothing could have caught it, say `none_not_a_defect` and why.
-6. Run `python3 corpus/verify.py` again. It must stay at 100%.
+6. Set `contributor` to the name you want printed. `python3 corpus/contributors.py` is the
+   credits list, and it is generated from this field rather than kept by hand.
+7. Run `python3 corpus/verify.py --lint` first (seconds, no clone) and then
+   `python3 corpus/verify.py` against the clones. Both must pass.
 
 The rule that makes the corpus worth anything: the truth line is written before the
 scorer, and no scorer may edit it.

@@ -12,20 +12,22 @@ Reverts also skew toward changes that broke something loudly.
 **Tier A is 8 fixtures.** Any headline catch rate over catchable fixtures should be quoted
 with that n. A matrix over 5 catchable fixtures is a pilot, not a ranking.
 
-**Tier B is unclassified.** 60 fixtures are real reverts with no stated reason. They are
-published for completeness, but a catch rate over them would mix defects with design
-reversals.
+**Tier B is unclassified.** 60 fixtures are real reverts with no stated reason, as judged by the
+person who wrote the label. They are published for completeness, but a catch rate over them
+would mix defects with design reversals. Fifteen of them carry revert-body text that was not
+read as a reason, so the field alone does not determine the tier.
 
 **The control set is weak evidence.** `fixtures/clean.jsonl` is 54 changes with no revert
 in their history. That is not proof they were correct, only that nobody undid them. A
 false-alarm rate computed on it is a floor.
 
-**The repositories are 11, and pytest is 27 of 68.** Python and TypeScript dominate. There
-is no Go, Rust or Java repository in the set.
+**The repositories are 11, and pytest is 27 of 68.** Every one of them is a Python project.
+There is no Go, Rust, Java or TypeScript repository in the set.
 
 **History can move.** Fixtures reference immutable commit shas, but a repository can be
 deleted or made private. `corpus/verify.py` detects drift against a local clone; it cannot
 detect a deleted upstream.
 
-**Licensing.** MIT for the repository and the fixture metadata, which are facts about
-public commits (shas, subjects, URLs) rather than copies of the code.
+**Licensing.** MIT for the repository and the fixture metadata, which are facts about public
+commits (shas, subjects, URLs) rather than copies of the code. See the README's licence
+section for what that does and does not cover.

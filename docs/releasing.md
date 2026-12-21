@@ -43,6 +43,25 @@ Until that exists, leave the publish job alone. Nothing in this repository is bl
     # 5. the tag, and the run it starts
     git tag -a v0.3.0 -m "0.3.0" && git push origin v0.3.0
 
+## The DOI
+
+Zenodo archives a GitHub release and mints a DOI for it, and it only archives releases made
+after the repository is switched on. The order matters:
+
+1. The account owner signs in at https://zenodo.org/account/settings/github/ with GitHub, finds
+   `phanindrasai27/undone` in the list and flips it on. `.zenodo.json` is already in the
+   repository, so the archived record takes its title, creators, licence, keywords and
+   description from there rather than from the repository name.
+2. Push the next tag after that. The release it creates is the first one Zenodo archives, and
+   the DOI appears on the record within a minute or two of the release.
+3. Put the DOI in three places, in one commit: the `identifiers` block in `CITATION.cff`, the
+   citation block in the README, and the badge line under the README's title if there is one.
+   `tests/test_version.py` keeps the version in step; nothing checks the DOI, so it is a
+   deliberate edit or it does not happen.
+
+A DOI cannot be backdated onto v0.2.0: enabling the integration today archives the next release,
+not the last one. That is the whole reason this file puts the step before the tag.
+
 ## After the run
 
 - Download the wheel from the release's assets (or from the run's artifacts, which hold the same
