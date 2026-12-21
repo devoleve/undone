@@ -1,3 +1,5 @@
+This is the first half only. The full-corpus numbers, both runs side by side and the intervals, are in [blind-run.md](blind-run.md).
+
 # Blind run 1: a real model, 60 fixtures
 
 The first number for this corpus. One model, one prompt, one run, no tuning.
