@@ -35,7 +35,7 @@ Judging blind is the point. The tools withhold the revert and the truth line unt
 | C | 0 | reverted, but the change looks like housekeeping |
 | D | 54 | control: source changes with no revert in their history |
 
-The 11 repositories are Python and TypeScript: `pytest-dev/pytest` (27 of the 68), `confident-ai/deepeval`, `pydantic/pydantic`, `EleutherAI/lm-evaluation-harness`, `jlowin/fastmcp`, `encode/httpx`, `openai/openai-python`, `simonw/llm`, `pallets/flask`, `modelcontextprotocol/python-sdk`, `openai/evals`. There is no Go, Rust or Java repository in the set.
+The 11 repositories are all Python projects: `pytest-dev/pytest` (27 of the 68), `confident-ai/deepeval`, `pydantic/pydantic`, `EleutherAI/lm-evaluation-harness`, `jlowin/fastmcp`, `encode/httpx`, `openai/openai-python`, `simonw/llm`, `pallets/flask`, `modelcontextprotocol/python-sdk`, `openai/evals`. There is no Go, Rust, Java or TypeScript repository in this set, so nothing here speaks to those ecosystems. The paper's wider sample under `packets/` does include Ruby, Java, Rust and Go repositories; that is a working set, not this corpus.
 
 Tier A is the only part where the project says why it undid the change, and it carries a `catchable_by` field saying whether a machine check could have caught it:
 
@@ -136,10 +136,13 @@ More detail, including the argument for each tool and what the server does not d
     corpus/clones.json       the clones and their pinned HEAD shas
     pyproject.toml           packaging, so the MCP server runs from `uvx`
     docs/guide.md            how to check whether a review catches anything, worked through
+    docs/datasheet.md        what the corpus is, how it was built, and what it must not be used to claim
     docs/limits.md           what this corpus cannot support
     docs/mcp.md              the MCP server: tools, arguments, client config, limits
     paper/paper.md           the protocol draft for the audit, results as placeholders
     paper/SOPs.md            the operating procedures for running that audit
+    packets/                 the paper's working packets: 30 cases, a commit pair and the commands, not copies
+    sampling/                the paper's sampling frame: 147 cases drawn from a wider set of repositories
     tests/                   the suite: the data, the server over stdio, the scoring, this page
     tools/acceptance.py      this README executed in a fresh virtualenv
     .github/workflows/       test, corpus and release
@@ -155,6 +158,25 @@ More detail, including the argument for each tool and what the server does not d
     python3 corpus/build.py --from-file repos.txt --out candidates.jsonl
 
 Nothing in it writes a label. A person writes labels from the revert and the change, before any scorer exists, and `corpus/verify.py` refuses a fixture with no truth line. Scaling the corpus does not change that.
+
+## Adding one fixture
+
+One reverted commit is the whole unit of work, and it takes about twenty minutes:
+
+1. Find a public revert whose body says `This reverts commit <sha>` and whose reverted change
+   touched a source file.
+2. Open "A fixture to add" in the issue templates and fill in the two shas. That is the form; a
+   maintainer answers with whether it is in scope before you write anything.
+3. Add the row to `fixtures/reverts.jsonl` following `fixtures/README.md`, with `contributor`
+   set to the name you want in the corpus.
+4. Run `python3 corpus/verify.py --lint`. It names the rule you broke, if you broke one, and it
+   needs no clone.
+5. Open the pull request. `corpus.yml` clones the repositories and re-derives your fixture, and
+   `fixture.yml` lints it in seconds.
+
+What you get: your name on the fixture, in `fixtures/reverts.jsonl`, and in the contributors
+list `python3 corpus/contributors.py` prints. A dataset is cited by the people who contributed
+to it, which is the only payment this repository can offer.
 
 ## Running the checks
 
@@ -182,8 +204,34 @@ A tag is a version marker until a PyPI trusted publisher exists for this reposit
 
 ## Limits
 
-Read `docs/limits.md` before quoting a number. The short version: the unit is a reverted change, not an agent run; tier A is 8 fixtures; the control set is a floor, because a change with no revert is weaker evidence than a revert; the sample is biased toward changes somebody noticed and undid; Python and TypeScript dominate it.
+Read `docs/datasheet.md` before deciding whether to trust the corpus, and `docs/limits.md` before quoting a number. The short version: the unit is a reverted change, not an agent run; tier A is 8 fixtures; the control set is a floor, because a change with no revert is weaker evidence than a revert; the sample is biased toward changes somebody noticed and undid; every repository in it is Python.
 
-## Licence and citation
+## Licence
 
-MIT for the repository and the fixture metadata, which are facts about public commits (shas, subjects, URLs) rather than copies of the code. See `LICENSE` and `CITATION.cff`.
+MIT, in `LICENSE`, and it covers everything in the repository: the code, the tests, the docs and
+the fixture metadata in `fixtures/`.
+
+The metadata is facts about public commits (shas, subjects, dates, file paths, URLs) plus two
+sentences written here for each fixture, `truth` and `catchable_why`. Facts are not
+copyrightable and no other project's code is copied into `fixtures/`. `packets/` stores a commit
+pair and the commands that re-derive a diff rather than the diff itself, so the repository
+redistributes no third-party source under its own licence.
+
+There is no separate data licence, because there is no separate data corpus to license: what
+ships is a list of pointers to public commits and the labels written for them.
+
+## How to cite it
+
+Cite the version you used, not `main`. The block below is the one in `CITATION.cff`, which is
+the copy tools like GitHub and Zenodo read:
+
+```
+Bollarapu, Phanindra Sai. undone: a corpus of changes projects merged and then undid.
+Version 0.2.0. 2026. https://github.com/phanindrasai27/undone
+```
+
+A release is citable by its tag today: `https://github.com/phanindrasai27/undone/releases/tag/v0.2.0`.
+Zenodo archives each release and mints a DOI once the repository's Zenodo integration is
+switched on, which only the account owner can do; from that release on, `CITATION.cff` carries
+the DOI and this block gains it. Until then, do not cite a DOI for this corpus, because there
+isn't one.
