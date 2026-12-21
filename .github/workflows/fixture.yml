@@ -1,0 +1,37 @@
+name: fixture
+
+# The fast half of the fixture check, on the pull request that adds one. It answers in seconds
+# and names the rule that failed. The clone-backed half (the commit exists, the revert names it,
+# the pair is on the pinned default branch, the control has no revert naming it) is corpus.yml,
+# which needs the eleven repositories and a few minutes.
+
+on:
+  pull_request:
+    paths:
+      - "fixtures/**"
+      - "corpus/verify.py"
+      - "corpus/contributors.py"
+      - "tests/test_fixtures.py"
+      - "CONTRIBUTING.md"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fixture-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: The rules a fixture has to satisfy on its own
+        run: python3 corpus/verify.py --lint
+      - name: The data against its manifest, its data dictionary and its labels
+        run: python3 -m unittest tests.test_fixtures -v
+      - name: The credits list builds from the data
+        run: python3 corpus/contributors.py

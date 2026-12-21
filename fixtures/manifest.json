@@ -1,6 +1,6 @@
 {
- "corpus_version": "0.2.0",
- "generated": "2026-12-20",
+ "corpus_version": "0.3.0",
+ "generated": "2026-12-21",
  "classes": {
   "reverted_change": 68,
   "clean_change": 54

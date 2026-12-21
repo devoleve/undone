@@ -16,7 +16,7 @@ That prints one change: the commit that was merged, the commit that reverted it,
 
 Every fixture is a commit that passed review, passed CI, landed on the default branch, and was later reverted by a commit whose body names it. The project's own history states the verdict, so the ground truth is a fact in git, not an opinion about what bad code looks like.
 
-**Status: 0.2.0.** 68 reverted changes and 54 controls from 11 repositories. The scorers, the verifier and an MCP server run, and [docs/guide.md](docs/guide.md) walks through how to use them to find out whether a review catches anything.
+**Status: 0.3.0.** 68 reverted changes and 54 controls from 11 repositories. The scorers, the verifier and an MCP server run, and [docs/guide.md](docs/guide.md) walks through how to use them to find out whether a review catches anything.
 
 ## What it is for
 
@@ -134,6 +134,7 @@ More detail, including the argument for each tool and what the server does not d
     corpus/score.py          the deterministic scorers and the matrix
     corpus/mcp_server.py     the corpus as an MCP server, standard library only
     corpus/clones.json       the clones and their pinned HEAD shas
+    corpus/contributors.py   the credits list, printed from the fixtures rather than kept by hand
     pyproject.toml           packaging, so the MCP server runs from `uvx`
     docs/guide.md            how to check whether a review catches anything, worked through
     docs/datasheet.md        what the corpus is, how it was built, and what it must not be used to claim
@@ -227,10 +228,10 @@ the copy tools like GitHub and Zenodo read:
 
 ```
 Bollarapu, Phanindra Sai. undone: a corpus of changes projects merged and then undid.
-Version 0.2.0. 2026. https://github.com/phanindrasai27/undone
+Version 0.3.0. 2026. https://github.com/phanindrasai27/undone
 ```
 
-A release is citable by its tag today: `https://github.com/phanindrasai27/undone/releases/tag/v0.2.0`.
+A release is citable by its tag: `https://github.com/phanindrasai27/undone/releases` lists them, and the tag for the version you used is the one to name.
 Zenodo archives each release and mints a DOI once the repository's Zenodo integration is
 switched on, which only the account owner can do; from that release on, `CITATION.cff` carries
 the DOI and this block gains it. Until then, do not cite a DOI for this corpus, because there

@@ -1,0 +1,56 @@
+name: A fixture to add
+description: One public revert you want in the corpus, as a commit pair
+title: "fixture: <owner/name> <sha8>"
+labels: ["fixture"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One reverted commit is the whole unit of work, and it takes about twenty minutes.
+
+        You need a commit that a project merged and later undid with a body that says
+        `This reverts commit <sha>`, and the sha it names. If the revert does not say that,
+        there is no ground truth to check the fixture against, so it cannot go in.
+
+        A maintainer answers with whether the case is in scope before you write the row.
+        The rules a row has to satisfy are in `CONTRIBUTING.md`.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: owner/name, as it appears on GitHub
+      placeholder: pytest-dev/pytest
+    validations:
+      required: true
+  - type: input
+    id: revert_commit
+    attributes:
+      label: The revert commit
+      description: The commit that undid the change. Its body must name the commit below.
+      placeholder: 00d9640abc783e714881a2380af22ed77462ab21
+    validations:
+      required: true
+  - type: input
+    id: reverted_commit
+    attributes:
+      label: The commit it reverts
+      description: The change that was merged and then undone.
+      placeholder: 12b9bd580198edf88a795b692cbd6a1a05fe408a
+    validations:
+      required: true
+  - type: input
+    id: contributor
+    attributes:
+      label: Name for the credits
+      description: The name you want printed by `python3 corpus/contributors.py`. A GitHub handle is fine.
+      placeholder: your name
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything the revert says
+      description: Optional. Quote the revert body if it gives a reason; that decides the tier.
+      render: text
+    validations:
+      required: false

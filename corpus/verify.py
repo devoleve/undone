@@ -63,6 +63,8 @@ def lint(rev, clean):
             fail(problems, r, "required", "repo is empty")
         if not r.get("url"):
             fail(problems, r, "required", "url is empty")
+        if not (r.get("contributor") or "").strip():
+            fail(problems, r, "contributor", "no contributor, so the corpus cannot credit it")
         if not str(r.get("truth", "")).strip():
             fail(problems, r, "required", "no truth line, so the fixture cannot be scored")
         if not r.get("paths") and not r.get("bad_paths"):

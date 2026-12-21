@@ -27,13 +27,38 @@ when a number moves the fix is the page or the code and never the assertion.
 
 ## Adding a fixture
 
-1. Read the revert body. If it does not say `This reverts commit <sha>`, it is not a fixture.
-2. Run `python3 corpus/verify.py` first, so you know the corpus was clean before you touched it.
-3. Append the row. Set `tier` from the revert's own words, and `catchable_by` from what could
-   have caught it. If nothing could, say `none_not_a_defect` and say why.
-4. Document any new field in `fixtures/README.md`; `tests/test_fixtures.py` fails if you do not.
-5. Run `python3 corpus/verify.py` again. It must stay at 100%, and the per-repository counts in
-   `fixtures/manifest.json` must match the rows.
+One reverted commit is the whole unit of work. Twenty minutes, most of it reading the revert.
+
+1. Find a public revert whose body says `This reverts commit <sha>`, where the reverted change
+   touched a source file and no fixture already names either commit.
+2. Open the **A fixture to add** issue form and fill in three fields. A maintainer answers with
+   whether the case is in scope before you write anything, so nobody spends an evening on a
+   revert that will not be accepted.
+3. Append one row to `fixtures/reverts.jsonl`, following `fixtures/README.md`. Set `tier` from
+   the revert's own words and `catchable_by` from what could have caught it; if nothing could,
+   say `none_not_a_defect` and say why. Set `contributor` to the name you want printed.
+4. Run `python3 corpus/verify.py --lint`. Seconds, no clone, and it names the rule you broke.
+5. Open the pull request. `fixture.yml` lints your row in under a minute; `corpus.yml` clones
+   the repositories and re-derives it, which is what proves the commit exists and the revert
+   names it.
+
+### The rules, and the name each one prints
+
+| rule | what it checks |
+|---|---|
+| `id` | `rev-<owner_repo>-<revert sha8>`, and the sha8 matches the commit the row names |
+| `required` | repo, url, truth line, paths, contributor |
+| `duplicate` | neither commit is already a fixture, and no control is also a reverted change |
+| `tier` | tier A has a reason in `revert_reason`; a control is tier D |
+| `catchable` | tier A says what could catch it; tier B and C are `unknown`; the flag agrees |
+| `contributor` | the row names who added it, so the credits list can print it |
+| `repro` | the commands mention the change they re-derive |
+| `clone` | the commit exists in the clone and the revert body names it |
+| `branch` | the commit is on the pinned default branch |
+| `control` | no revert anywhere in the history names a control commit |
+
+The first seven run without the repositories, which is why a pull request gets an answer in
+seconds. The last three are `corpus.yml`'s job.
 
 ## What a pull request needs
 

@@ -144,6 +144,12 @@ class FixtureRuleTest(unittest.TestCase):
                 self.assertTrue((r.get("catchable_why") or "").strip(),
                                 "catchable_why is empty, so the label has no evidence behind it")
 
+    def test_every_fixture_names_who_contributed_it(self):
+        for r in self.rows:
+            with self.subTest(fixture=r["id"]):
+                self.assertTrue((r.get("contributor") or "").strip(),
+                                "no contributor, so corpus/contributors.py cannot credit it")
+
     def test_a_control_is_labelled_as_a_control(self):
         for r in self.clean:
             with self.subTest(fixture=r["id"]):

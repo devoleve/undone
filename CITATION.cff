@@ -16,8 +16,8 @@ authors:
 repository-code: "https://github.com/phanindrasai27/undone"
 url: "https://github.com/phanindrasai27/undone"
 license: MIT
-version: "0.2.0"
-date-released: "2026-12-20"
+version: "0.3.0"
+date-released: "2026-12-21"
 keywords:
   - software engineering
   - reverted commits
