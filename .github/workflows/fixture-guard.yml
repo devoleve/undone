@@ -55,8 +55,21 @@ jobs:
           echo "changed files: $(wc -l < /tmp/files.txt)"
           echo "base rows: $(cat /tmp/base/*.jsonl 2>/dev/null | wc -l), head rows: $(cat /tmp/head/*.jsonl 2>/dev/null | wc -l)"
 
+      - name: Is the guard on the base branch yet
+        id: present
+        run: |
+          # A pull request that introduces the guard cannot be checked by it: the base branch has
+          # no guard to run, and running the submitted copy would mean running submitted code.
+          if [ -f tools/fixture_guard.py ]; then
+            echo "yes=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "yes=0" >> "$GITHUB_OUTPUT"
+            echo "tools/fixture_guard.py is not on the base branch yet, so this pull request cannot be checked by it." >> "$GITHUB_STEP_SUMMARY"
+          fi
+
       - name: Check the bar
         id: check
+        if: steps.present.outputs.yes == '1'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -70,6 +83,7 @@ jobs:
           cat /tmp/guard.md
 
       - uses: actions/upload-artifact@v4
+        if: steps.present.outputs.yes == '1'
         with:
           name: guard-findings
           path: /tmp/guard.md
@@ -77,7 +91,7 @@ jobs:
           retention-days: 3
 
       - name: Fail when a rule failed
-        if: steps.check.outputs.code != '0'
+        if: steps.present.outputs.yes == '1' && steps.check.outputs.code != '0'
         run: |
           echo "this fixture does not clear the bar yet; the comment names the rule"
           exit 1
